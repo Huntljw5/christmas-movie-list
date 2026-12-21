@@ -14,14 +14,14 @@
 <meta property="og:title" content="Elf Bowling '99 — Retro Christmas Bowling Game">
 <meta property="og:description" content="Santa vs. the striking elves! Stop the sweeping arrow, hit the pocket, and bowl 10 frames of retro 1999-style elf bowling. Free, no ads.">
 <meta property="og:url" content="https://christmasmoviearchive.com/elf-bowling/">
-<meta property="og:image" content="https://christmasmoviearchive.com/og-card-v38.png">
+<meta property="og:image" content="https://christmasmoviearchive.com/elf-bowling/og-elf-bowling.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Elf Bowling '99 on the Christmas Movie Archive">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Elf Bowling '99 — Retro Christmas Bowling Game">
 <meta name="twitter:description" content="Santa vs. the striking elves! Stop the sweeping arrow and bowl 10 frames of retro Christmas elf bowling.">
-<meta name="twitter:image" content="https://christmasmoviearchive.com/og-card-v38.png">
+<meta name="twitter:image" content="https://christmasmoviearchive.com/elf-bowling/og-elf-bowling.png">
 <meta name="theme-color" content="#1b1440">
 <style>
   html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#120c2e;overscroll-behavior:none}
@@ -110,13 +110,12 @@ function unlockAudio(){
       try{ var pp = silentEl.play(); if(pp && pp.then){ pp.then(function(){ AUDIO_LOG.elPlays++; }, function(){}); } }catch(e){}
     }
     audioUnlockedOnce = true; AUDIO_LOG.unlocks++;
-    if(screen !== 'game' && soundOn) startTitleMusic();
   }catch(e){ AUDIO_LOG.errors.push(String(e)); }
 }
 ['touchstart','touchend','pointerdown','click','mousedown'].forEach(function(ev){
   window.addEventListener(ev, function(){ unlockAudio(); }, {capture:true, passive:true});
 });
-function setSound(on){ soundOn = on; if(master) master.gain.value = on ? 0.95 : 0; try{ localStorage.setItem('elfBowlingSound', on ? 'on' : 'off'); }catch(e){} if(!on){ if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} } stopTitleMusic(); stopScream(); SFX.rollStop(); } else { if(screen !== 'game') startTitleMusic(); } }
+function setSound(on){ soundOn = on; if(master) master.gain.value = on ? 0.95 : 0; try{ localStorage.setItem('elfBowlingSound', on ? 'on' : 'off'); }catch(e){} if(!on){ if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} } stopScream(); SFX.rollStop(); } }
 function tone(freq, dur, type, vol, slideTo, delay){
   if(!AC || !soundOn) return;
   try{
@@ -210,21 +209,7 @@ var SFX = {
     }catch(e){}
   }
 };
-/* title-screen light jingle only (no gameplay BGM) */
-var titleMusic = null;
-function startTitleMusic(){
-  if(titleMusic || !AC || !soundOn) return;
-  var mel = [659,784,880,784,659,587,523,587, 659,784,880,988,880,784,659,0, 698,880,784,698,659,587,523,494, 523,587,659,784,659,587,523,0];
-  var step = 0;
-  titleMusic = setInterval(function(){
-    if(screen === 'game' || !soundOn){ stopTitleMusic(); return; }
-    var n = mel[step % mel.length];
-    if(n){ tone(n, 0.26, 'triangle', 0.16); if(step % 4 === 0) tone(n/2, 0.4, 'sine', 0.14); }
-    if(step % 2 === 1) noise(0.04, 0.05, 6000, 0, 'highpass');
-    step++;
-  }, 230);
-}
-function stopTitleMusic(){ if(titleMusic){ clearInterval(titleMusic); titleMusic = null; } }
+/* v1.2: no background music anywhere (authentic 1999) — only discrete SFX, voices and the unlock chime */
 function say(text, pitch, rate){
   if(!soundOn || !window.speechSynthesis) return;
   try{
@@ -289,7 +274,7 @@ function resetGame(){
   G.santa = {phase:'idle', t:0};
   G.ball = null; G.deer = null; G.frog = null; G.rabbit = null; G.bird = null; G.dance = 0; G.pinsetter = null;
   G.aimT = Math.random()*2; G.aimLocked = null; G.idleT = 0; G.nextGag = rnd(5, 8); G.moonActive = false;
-  G.deerTimer = rnd(6, 12); G.frogTimer = rnd(8, 16); G.rabbitTimer = rnd(12, 22); G.danceDoneMid = false;
+  G.deerTimer = 1.5; G.frogTimer = rnd(5, 9); G.rabbitTimer = rnd(8, 14); G.danceDoneMid = false;
   G.stats = {throws:0};
 }
 function best(){ try{ return parseInt(localStorage.getItem('elfBowlingBest')||'0',10)||0; }catch(e){ return 0; } }
@@ -347,43 +332,53 @@ function bubble(pinIdx, str, dur, voice){
   G.bubbles.push({pin:pinIdx, text:str, t:0, dur: dur || 2.2});
   if(voice) say(str, voice === 'santa' ? 0.3 : 1.7, 1.05);
 }
-var TAUNTS = ["Hey, Santa.", "Come on, roll the ball already.", "Gee, Santa, you're slow at Christmas.", "Is that all you got, fat man?!", "You call that a hook?!", "Elf union rules!", "Watch the bells!", "I'm telling Mrs. Claus!", "Nice aim, Kris!", "C'mon, big guy!", "My grandma bowls better!", "Fewer toys! Higher wages!", "Ho ho... no!"];
+var TAUNTS = ["Hey, Santa!", "Come on, roll the ball already!", "Gee, Santa, you're slow as Christmas.", "Is that all you got, fat man?!", "You call that a hook?!", "Elf union rules!", "Watch the bells!", "I'm telling Mrs. Claus!", "Nice aim, Kris!", "C'mon, big guy!", "My grandma bowls better!", "Fewer toys, higher wages!", "Ho ho... no!"];
 
 /* ---------------- gags ---------------- */
 function clearActs(){ G.pins.forEach(function(p){ if(p.standing){ p.act = null; p.face = 'normal'; } }); G.moonActive = false; }
 function standingPins(){ return G.pins.filter(function(p){ return p.standing; }); }
+var gagDeck = [];
+function nextGagKind(){
+  if(!gagDeck.length){ gagDeck = ['signs','moon','fart','smoke','dance','taunt']; for(var i=gagDeck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=gagDeck[i]; gagDeck[i]=gagDeck[j]; gagDeck[j]=t; } }
+  return gagDeck.pop();
+}
 function triggerGag(){
   var st = standingPins(); if(!st.length) return;
   clearActs();
-  var r = Math.random();
-  if(r < 0.17){ // picket signs
-    var a = st[0], b = st[st.length-1];
-    a.act = 'sign1'; a.actT = 0; if(b !== a){ b.act = 'sign2'; b.actT = 0; }
-    bubble(a.i, pick(["Fewer toys! Higher wages!", "Elves Local 542 on strike!", "No bowling 'til we get a contract!"]), 2.8);
-  } else if(r < 0.32){ // mooning
+  var kind = nextGagKind();
+  if(kind === 'signs'){ // picket signs: SANTA SUX! / ELVES LOCAL 542 ON STRIKE! / FEWER TOYS! HIGHER WAGES!
+    var order = st.slice().sort(function(p,q){ return p.x - q.x; });
+    var a = order[0], b = order[order.length-1], c = order.length >= 3 ? order[Math.floor(order.length/2)] : null;
+    a.act = 'sign1'; a.actT = 0;
+    if(b !== a){ b.act = 'sign2'; b.actT = 0; }
+    if(c && c !== a && c !== b){ c.act = 'sign3'; c.actT = 0; }
+    bubble(a.i, pick(["Fewer toys, higher wages!", "Elves Local 542 on strike!"]), 2.8, 'elf');
+  } else if(kind === 'moon'){ // mooning
     var m = pick(st); m.act = 'moon'; m.actT = 0; G.moonActive = true;
     setTimeout(function(){ if(m.act === 'moon' && G.state === 'aim') bubble(m.i, "Who's your daddy?", 2.2, 'elf'); }, 700);
-  } else if(r < 0.48){ // Elliot fart
+  } else if(kind === 'fart'){ // Elliot fart
     var e = G.pins[ELLIOT].standing ? G.pins[ELLIOT] : pick(st);
     e.act = 'fart'; e.actT = 0; e.elliot = true;
-  } else if(r < 0.58 && st.length >= 4){ // dance
+  } else if(kind === 'smoke'){ // elves smoking on the picket line
+    var n = Math.min(st.length, 2 + Math.floor(Math.random()*2));
+    for(var k=0;k<n;k++){ var sm = st[(k*3 + 1) % st.length]; sm.act = 'smoke'; sm.actT = Math.random(); }
+    if(Math.random() < 0.5) bubble(st[0].i, pick(["Smoke break!", "Union rules, Santa!"]), 2.0);
+  } else if(kind === 'dance' && st.length >= 4){ // "Elf, elf, baby!" dance
     startDance(3.2);
-  } else if(r < 0.74){
-    var w = pick(st); w.act = 'wave'; w.actT = 0; bubble(w.i, pick(TAUNTS), 2.2, Math.random()<0.5 ? 'elf' : null);
-  } else if(r < 0.86){
-    var h = pick(st); h.act = 'hop'; h.actT = 0; if(Math.random()<0.5) bubble(h.i, pick(TAUNTS), 2.0);
   } else {
-    var c = pick(st); c.act = 'watch'; c.actT = 0; bubble(c.i, pick(["Any day now, Santa...", "We're freezing out here!", "Hey, Santa."]), 2.2);
+    var w = pick(st);
+    if(Math.random() < 0.5){ w.act = 'wave'; } else { w.act = 'hop'; }
+    w.actT = 0; bubble(w.i, pick(TAUNTS), 2.2, 'elf');
   }
 }
 function startDance(dur){
   G.dance = dur; SFX.dance();
   standingPins().forEach(function(p){ p.act = 'dance'; p.actT = 0; });
-  var st = standingPins(); if(st.length) setTimeout(function(){ if(G.dance > 0) bubble(st[Math.floor(st.length/2)].i, "Elf elf, baby!", 2.2, 'elf'); }, 300);
+  var st = standingPins(); if(st.length) setTimeout(function(){ if(G.dance > 0) bubble(st[Math.floor(st.length/2)].i, "Elf, elf, baby!", 2.2, 'elf'); }, 300);
 }
 
 /* ---------------- throwing ---------------- */
-var AIM_SPAN = 1.22, AIM_STEP_T = 0.90 / 14; // 14 steps one way = 0.90s, 1.80s round trip
+var AIM_SPAN = 1.22, AIM_STEP_T = 0.043; // 1999: ~43ms per step, 14 steps one way (~0.60s), ~1.2s round trip
 function aimIndex(t){
   var k = Math.floor(t / AIM_STEP_T) % 28; if(k < 0) k += 28;
   return k <= 14 ? k : 28 - k; // 0..14..1
@@ -582,19 +577,19 @@ function resolveRoll(){
     G.strikeRun++;
     var label = G.strikeRun >= 3 ? (G.strikeRun >= 4 ? 'TURKEY x' + (G.strikeRun-2) + '!' : 'TURKEY!') : (G.strikeRun === 2 ? 'DOUBLE!' : 'STRIKE!');
     if(G.strikeRun >= 4) label = 'TURKEY!';
-    banner(label, '#ffd21f', 2.0); SFX.strike(); SFX.santaHo(); say('Ho ho ho ho!', 0.25, 0.95);
+    banner(label, '#ffd21f', 2.0); SFX.strike(); SFX.santaHo(); 
     G.santaSay = {text:'Ho ho ho ho!', t:2.2};
   } else {
     G.strikeRun = 0;
-    if(gutterBall){ banner('GUTTER BALL!', '#7fd4ff', 1.8); bubble(speaker.i, 'Gutterball!', 2.2, 'elf'); SFX.laugh(); }
-    else if(isSpare){ banner('SPARE!', '#9dff6a', 1.8); SFX.spare(); SFX.santaHo(); G.santaSay = {text: pick(['Ho ho ho ho!', 'Merry Christmas, everyone!']), t:2.2}; say(G.santaSay.text, 0.25, 0.95); }
+    if(gutterBall){ banner('GUTTER BALL!', '#7fd4ff', 1.8); bubble(speaker.i, 'Gutter ball!', 2.2, 'elf'); SFX.laugh(); }
+    else if(isSpare){ banner('SPARE!', '#9dff6a', 1.8); SFX.spare(); SFX.santaHo(); G.santaSay = {text: pick(['Ho ho ho ho!', 'Merry Christmas, everyone!']), t:2.2};  }
     else if(G.ballNo === 1 && left > 0 && f < 9 || (f === 9 && G.tenth.length === 2 && left > 0)){
       if(isSplitPrev()){ banner('SPLIT!', '#ff9a3c', 1.6); }
       bubble(speaker.i, pick(["Is that all the balls you got, Santa?", "Nice split, Kringle!", "Is that all the balls you got, Santa?"]), 2.4, 'elf');
     } else if(G.ballNo === 0 || (f === 9 && G.tenth.length === 1)){
       if(isSplit()){ banner('SPLIT!', '#ff9a3c', 1.6); bubble(speaker.i, 'Nice split, Kringle!', 2.2, 'elf'); }
       else if(knocked === 0){ bubble(speaker.i, pick(TAUNTS), 2.0, 'elf'); }
-      else { bubble(speaker.i, pick(["Watch the bells!", "Lucky shot!", "Hey, Santa.", "You call that a hook?!"]), 2.0); }
+      else { bubble(speaker.i, pick(["Watch the bells!", "Lucky shot!", "Hey, Santa!", "You call that a hook?!"]), 2.0); }
     }
     if(f === 9 && G.tenth.length === 3 && left === 0){ banner('SPARE!', '#9dff6a', 1.6); }
   }
@@ -609,6 +604,7 @@ function finishResult(){
     G.state = 'gameover'; G.stateT = 0; G.gameOver = true;
     var sc = finalScore(); if(sc > best()) setBest(sc);
     banner('GAME OVER!', '#ff5a5a', 2.5);
+    say('Merry Christmas, everyone!', 1.6, 1.0); startDance(6);
     G.pins.forEach(function(p){ p.standing = true; p.onRack = true; p.x = PIN_POS[p.i][0]*SP; p.z = ZPIN + PIN_POS[p.i][1]*SP; p.rot = 0; p.y = 0; p.face = 'laugh'; p.hatOff = false; p.sidestep=0; });
     startDance(99);
     return;
@@ -646,11 +642,14 @@ function update(dt){
   // ambient critters
   if(G.state === 'aim' || G.state === 'roll' || G.state === 'windup'){
     G.deerTimer -= dt;
-    if(!G.deer && G.deerTimer <= 0){ G.deer = {z: rnd(18, 30), dir: 1, state:'walk', t:0}; }
-    if(G.deer){ G.deer.t += dt; if(G.deer.state === 'walk'){ G.deer.z += dt*1.2; if(G.deer.z > 52){ G.deer = null; G.deerTimer = rnd(8, 16); } } else { if(G.deer.t > 4){ G.deer = null; G.deerTimer = rnd(10, 18); } } }
+    if(!G.deer && G.deerTimer <= 0){ G.deer = {z: rnd(26, 34), dir: 1, state:'stand', t:0, wander: rnd(9, 16)}; }
+    if(G.deer){ var dd = G.deer; dd.t += dt;
+      if(dd.state === 'stand'){ if(dd.t > dd.wander){ dd.state = 'walk'; dd.t = 0; } }
+      else if(dd.state === 'walk'){ dd.z += dt*1.4; if(dd.z > 52){ G.deer = null; G.deerTimer = rnd(6, 12); } }
+      else { if(dd.t > 4){ G.deer = null; G.deerTimer = rnd(6, 12); } } }
     G.frogTimer -= dt;
     if(!G.frog && G.frogTimer <= 0 && G.state === 'aim'){ G.frog = {x: -1.6, z: rnd(22, 40), state:'hop', t:0}; }
-    if(G.frog){ G.frog.t += dt; if(G.frog.state === 'hop'){ G.frog.x += dt*0.55; if(G.frog.x > 1.6){ G.frog = null; G.frogTimer = rnd(10, 20); } } else if(G.frog.state === 'carried'){ G.frog.x += dt*0.2; G.frog.z -= dt*6; if(G.frog.z < -5){ G.frog = null; G.frogTimer = rnd(14, 24); } } }
+    if(G.frog){ G.frog.t += dt; if(G.frog.state === 'hop'){ G.frog.x += dt*0.55; if(G.frog.x > 1.6){ G.frog = null; G.frogTimer = rnd(8, 14); } } else if(G.frog.state === 'carried'){ G.frog.x += dt*0.2; G.frog.z -= dt*6; if(G.frog.z < -5){ G.frog = null; G.frogTimer = rnd(14, 24); } } }
     G.rabbitTimer -= dt;
     if(!G.rabbit && G.rabbitTimer <= 0){ G.rabbit = {x: 1.6, z: rnd(15, 40), t:0}; }
     if(G.rabbit){ G.rabbit.t += dt; G.rabbit.x -= dt*0.8; if(G.rabbit.x < -1.6){ G.rabbit = null; G.rabbitTimer = rnd(14, 26); } }
@@ -671,7 +670,7 @@ function update(dt){
         if(p.actT > 3.4){ p.act = null; p.farted = false; p.fartSaid = false; standingPins().forEach(function(q){ if(q.act === 'nose'){ q.act = null; q.face = 'normal'; } }); }
       }
       if(p.act === 'moon' && p.actT > 3.2){ p.act = null; G.moonActive = false; }
-      if((p.act === 'wave' || p.act === 'hop' || p.act === 'watch' || p.act === 'sign1' || p.act === 'sign2') && p.actT > 3.4){ p.act = null; }
+      if((p.act === 'wave' || p.act === 'hop' || p.act === 'watch' || p.act === 'smoke' || p.act === 'sign1' || p.act === 'sign2' || p.act === 'sign3') && p.actT > 3.8){ p.act = null; }
     });
   } else if(G.state === 'windup'){
     if(G.stateT > 0.55) releaseBall();
@@ -780,12 +779,13 @@ function drawElf(x, y, s, e, opts){
   if(!(back && e.pantsDown)){ ctx.fillStyle = '#1b1b1b'; ctx.fillRect(-0.5*H1, -0.86*H1, 1.0*H1, 0.14*H1); ctx.fillStyle = '#f2c21a'; ctx.fillRect(-0.1*H1, -0.88*H1, 0.2*H1, 0.18*H1); }
   // arms
   ctx.strokeStyle = green; ctx.lineWidth = 0.16*H1; ctx.lineCap = 'round';
-  var armUp = (e.act === 'wave') || e.act === 'dance' || e.act === 'sign1' || e.act === 'sign2' || e.face === 'scared';
+  var armUp = (e.act === 'wave') || e.act === 'dance' || e.act === 'sign1' || e.act === 'sign2' || e.act === 'sign3' || e.face === 'scared';
   ctx.beginPath();
   if(e.act === 'wave'){ ctx.moveTo(-0.36*H1, -1.3*H1); ctx.lineTo(-0.55*H1, -1.0*H1); ctx.moveTo(0.36*H1, -1.3*H1); ctx.lineTo(0.62*H1, (-1.75 + Math.sin(t*10)*0.1)*H1); }
   else if(e.face === 'scared'){ ctx.moveTo(-0.36*H1, -1.3*H1); ctx.lineTo(-0.62*H1, -1.8*H1); ctx.moveTo(0.36*H1, -1.3*H1); ctx.lineTo(0.62*H1, -1.8*H1); }
   else if(e.act === 'dance'){ var sw = Math.sin(t*6 + e.phase); ctx.moveTo(-0.36*H1, -1.3*H1); ctx.lineTo((-0.7 + sw*0.1)*H1, (-1.2 - sw*0.3)*H1); ctx.moveTo(0.36*H1, -1.3*H1); ctx.lineTo((0.7 + sw*0.1)*H1, (-1.2 + sw*0.3)*H1); }
   else if(e.act === 'nose'){ ctx.moveTo(-0.36*H1, -1.3*H1); ctx.lineTo(-0.1*H1, -1.62*H1); ctx.moveTo(0.36*H1, -1.3*H1); ctx.lineTo(0.1*H1, -1.62*H1); }
+  else if(e.act === 'smoke'){ ctx.moveTo(-0.36*H1, -1.3*H1); ctx.lineTo(-0.55*H1, -0.85*H1); ctx.moveTo(0.36*H1, -1.3*H1); ctx.lineTo(0.2*H1, -1.45*H1); }
   else if(e.act === 'watch'){ ctx.moveTo(-0.36*H1, -1.3*H1); ctx.lineTo(-0.2*H1, -1.05*H1); ctx.moveTo(0.36*H1, -1.3*H1); ctx.lineTo(0.15*H1, -1.08*H1); }
   else { ctx.moveTo(-0.36*H1, -1.3*H1); ctx.lineTo(-0.55*H1, -0.85*H1); ctx.moveTo(0.36*H1, -1.3*H1); ctx.lineTo(0.55*H1, -0.85*H1); }
   ctx.stroke();
@@ -855,6 +855,19 @@ function mixColor(a, b, t){
   var pa = parseInt(a.slice(1),16), pb = parseInt(b.slice(1),16);
   var r = Math.round(lerp(pa>>16, pb>>16, t)), g = Math.round(lerp((pa>>8)&255, (pb>>8)&255, t)), bl = Math.round(lerp(pa&255, pb&255, t));
   return 'rgb(' + r + ',' + g + ',' + bl + ')';
+}
+function drawSmoke(x, y, s, e){
+  // cigarette + rising puffs (original drawing)
+  var H1 = s*2.2, mx = x + 0.2*H1, my = y - 1.5*H1;
+  ctx.save();
+  ctx.fillStyle = '#f4f1e6'; ctx.fillRect(mx, my - 0.03*H1, 0.26*H1, 0.06*H1);
+  ctx.fillStyle = '#e8862a'; ctx.fillRect(mx + 0.26*H1, my - 0.03*H1, 0.05*H1, 0.06*H1);
+  for(var i=0;i<3;i++){
+    var ph = ((titleT*0.6 + e.phase + i/3) % 1);
+    ctx.globalAlpha = 0.55*(1 - ph);
+    ctx.fillStyle = '#d8d8e0'; ctx.beginPath(); ctx.arc(mx + 0.31*H1 + Math.sin(ph*6 + i)*0.06*H1, my - 0.08*H1 - ph*0.55*H1, (0.04 + ph*0.07)*H1, 0, 6.29); ctx.fill();
+  }
+  ctx.restore();
 }
 function drawSign(x, y, s, lines, tilt){
   ctx.save(); ctx.translate(x, y); ctx.rotate(tilt || 0);
@@ -1010,6 +1023,8 @@ function drawLaneView(){
     ctx.restore();
     if(e.act === 'sign1') drawSign(q.x + s*0.7, q.y - s*1.4, s*0.8, ['SANTA', 'SUX!'], -0.05);
     if(e.act === 'sign2') drawSign(q.x - s*0.8, q.y - s*1.4, s*0.8, ['ELVES LOCAL 542', 'ON STRIKE!'], 0.05);
+    if(e.act === 'sign3') drawSign(q.x + s*0.75, q.y - s*1.4, s*0.8, ['FEWER TOYS!', 'HIGHER WAGES!'], 0.03);
+    if(e.act === 'smoke') drawSmoke(q.x, q.y, s, e);
   });
   // pinsetter claw
   if(G.pinsetter) drawPinsetter();
@@ -1044,10 +1059,11 @@ function drawLaneView(){
 
   // Santa
   if(screen === 'game'){
-    var sq = proj(0.0, -4.2);
+    // v1.2: Santa stands at the lower left (1999 layout) so the doubled center arrows stay visible
+    var sq = proj(-0.92, -4.2);
     var ss = Math.min(p.h * 0.062, sq.s * 0.42);
     var sx = sq.x;
-    if(G.ball && G.state !== 'aim') sx = proj(clamp(G.launchX, -1, 1) * 0.5, -4.2).x;
+    if(G.ball && G.state !== 'aim') sx = proj(-0.92 + clamp(G.launchX, -1, 1) * 0.35, -4.2).x;
     drawSanta(sx, p.y + p.h + ss*0.2, ss, G.santa.phase, titleT);
     if(G.santaSay){ drawBubbleText(sx + ss*1.2, p.y + p.h - ss*4.2, G.santaSay.text, Math.max(12, ss*0.42), 'left'); }
   }
@@ -1071,30 +1087,46 @@ function drawStar(x, y, r, rot, color){
   ctx.closePath(); ctx.fill(); ctx.restore();
 }
 function drawArrowRow(){
-  var n = 15;
   var curIdx = (G.state === 'aim') ? aimIndex(G.aimT) : (G.aimLocked != null ? G.lockedIdx : null);
+  var prevIdx = (G.state === 'aim' && G.aimT > AIM_STEP_T) ? aimIndex(G.aimT - AIM_STEP_T) : null;
+  if(prevIdx === curIdx) prevIdx = null;
   var q0 = proj(0, -2.2);
-  var sz = q0.s * 0.036;
-  for(var i=0;i<n;i++){
-    var ax = aimXForIndex(i);
-    var q = proj(ax, -2.2);
-    drawTri(q.x, q.y, sz, curIdx === i);
+  var sz = q0.s * 0.034;
+  function stateOf(i){ return curIdx === i ? 'on' : (prevIdx === i ? 'half' : 'off'); }
+  for(var i=0;i<15;i++){
+    if(i === 7) continue;
+    var q = proj(aimXForIndex(i), -2.2);
+    drawArrow(q.x, q.y, sz, stateOf(i), false);
   }
-  // stacked reference triangle above the center position (16 visible triangles)
-  var qc = proj(0, -2.2);
-  drawTri(qc.x, qc.y - sz*2.3, sz, curIdx === 7, true);
+  // doubled dead-center arrows: side-by-side pair under the fixed red downward triangle
+  var qc = proj(0, -2.2), cs = stateOf(7);
+  drawArrow(qc.x - sz*0.62, qc.y, sz*0.92, cs, false);
+  drawArrow(qc.x + sz*0.62, qc.y, sz*0.92, cs, false);
+  drawArrow(qc.x, qc.y - sz*5.0, sz*1.2, "ref", true);
 }
-function drawTri(x, y, s, active, ref){
-  // downward-pointing 1999 marker triangle; y = tip
+function drawArrow(x, y, s, st, down){
+  // upward-pointing 1999 lane-marker arrow (down = fixed red reference triangle above center)
   ctx.save();
-  if(active){ ctx.shadowColor = '#ff8a1a'; ctx.shadowBlur = s*3.2; }
-  ctx.fillStyle = active ? '#ffc21f' : (ref ? '#8e1414' : '#6e0d12');
-  ctx.strokeStyle = active ? '#ff8a1a' : '#3a0508'; ctx.lineWidth = Math.max(1, s*0.18);
+  if(down){ ctx.translate(x, y); ctx.scale(1, -1); x = 0; y = 0; }
+  var fill = st === 'on' ? '#ffe02a' : st === 'half' ? '#ff8c1a' : st === 'ref' ? '#c4161c' : '#6e0d12';
+  if(st === 'on'){ ctx.shadowColor = '#ffb020'; ctx.shadowBlur = s*3.2; }
+  ctx.fillStyle = fill; ctx.strokeStyle = st === 'on' ? '#ff9a1a' : '#330407'; ctx.lineWidth = Math.max(1, s*0.18);
   ctx.beginPath();
-  ctx.moveTo(x - s*1.0, y - s*2.1); ctx.lineTo(x + s*1.0, y - s*2.1); ctx.lineTo(x, y); ctx.closePath();
-  ctx.fill(); ctx.stroke();
-  if(active){ ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,240,170,0.8)'; ctx.beginPath(); ctx.moveTo(x - s*0.55, y - s*2.1); ctx.lineTo(x - s*0.2, y - s*2.1); ctx.lineTo(x - s*0.1, y - s*0.9); ctx.closePath(); ctx.fill(); }
+  ctx.moveTo(x, y - s*2.3);
+  ctx.lineTo(x + s*1.0, y - s*0.95);
+  ctx.lineTo(x + s*0.42, y - s*0.95);
+  ctx.lineTo(x + s*0.42, y);
+  ctx.lineTo(x - s*0.42, y);
+  ctx.lineTo(x - s*0.42, y - s*0.95);
+  ctx.lineTo(x - s*1.0, y - s*0.95);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  if(st === 'on'){ ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,250,200,0.75)'; ctx.beginPath(); ctx.moveTo(x, y - s*1.95); ctx.lineTo(x - s*0.45, y - s*1.15); ctx.lineTo(x - s*0.15, y - s*1.15); ctx.closePath(); ctx.fill(); }
   ctx.restore();
+}
+function tappedDeer(x, y){
+  if(!G.deer) return false;
+  var q = proj(-2.05, G.deer.z), s = q.s * 0.55, pad = mobile ? 14 : 6;
+  return x >= q.x - s*0.95 - pad && x <= q.x + s*1.2 + pad && y >= q.y - s*2.75 - pad && y <= q.y + s*0.2 + pad;
 }
 function drawDeer(){
   var d = G.deer, q = proj(-2.05, d.z), s = q.s * 0.55;
@@ -1230,8 +1262,9 @@ function drawElfCam(){
       var noHead = G.pinsetter && G.pinsetter.pin === e.i && G.pinsetter.t > 2.3 && G.pinsetter.t < 3.7;
       var dancing = G.dance > 0;
       drawElf(x, y - (dancing ? Math.abs(Math.sin(titleT*6 + e.phase))*s*0.3 : 0), s, e, {back: back, noHead: noHead, dance: dancing});
-      if(e.act === 'sign1' || e.act === 'sign2'){
-        drawSign(x + (e.act === 'sign1' ? s*0.9 : -s*0.9), y - s*1.6, s*0.9, e.act === 'sign1' ? ['SANTA', 'SUX!'] : ['ELVES LOCAL 542', 'ON STRIKE!'], 0);
+      if(e.act === 'smoke') drawSmoke(x, y, s, e);
+      if(e.act === 'sign1' || e.act === 'sign2' || e.act === 'sign3'){
+        drawSign(x + (e.act === 'sign2' ? -s*0.9 : s*0.9), y - s*1.6, s*0.9, e.act === 'sign1' ? ['SANTA', 'SUX!'] : e.act === 'sign2' ? ['ELVES LOCAL 542', 'ON STRIKE!'] : ['FEWER TOYS!', 'HIGHER WAGES!'], 0);
       }
       if(e.act === 'fart' && e.farted && e.actT < 1.6){
         ctx.fillStyle = 'rgba(150,200,80,0.55)';
@@ -1522,7 +1555,10 @@ var RULES = [
   'Standard 10-frame scoring. Strikes and spares earn',
   'bonus pins from your next rolls. Perfect game: 300.',
   'But watch out — one elf sometimes sidesteps!',
-  'Extreme left can bean a wandering reindeer.',
+  'Extreme left can bean the reindeer on the snowbank',
+  '(or just tap the reindeer!).',
+  'The ETMU (Elf Toy Makers Union), led by chief counsel',
+  'Elliot Elf, is on strike — bowl them back to work!',
   'Time it right to squish the frog in the Santa hat.'
 ];
 function drawRules(){
@@ -1553,6 +1589,7 @@ function drawGameOver(){
   ctx.strokeStyle = '#ffd35a'; ctx.lineWidth = 4; rr(px, py, pw, ph, 12); ctx.stroke();
   var sc = finalScore();
   text('GAME OVER!', px + pw/2, py + 30, mobile ? 26 : 32, '#ffe34a', null, 'center', '#8a1010');
+  text('Merry Christmas, everyone!', px + pw/2, py + (mobile ? ph - 78 : ph - 82), mobile ? 13 : 15, '#ffd9a0', '"Trebuchet MS", sans-serif', 'center');
   text('Santa bowled a ' + sc, px + pw/2, py + 70, mobile ? 20 : 24, '#fff', '"Trebuchet MS", sans-serif', 'center');
   text('Personal Best: ' + best() + (sc >= best() && sc > 0 ? '  ★ New best!' : ''), px + pw/2, py + 98, mobile ? 14 : 16, '#bfe6fb', '"Trebuchet MS", sans-serif', 'center');
   overlayBtns = [];
@@ -1595,21 +1632,23 @@ function onPointer(x, y){
   if(document.getElementById('shareFallback').style.display === 'flex') return;
   for(var i=0;i<buttons.length;i++){ var b = buttons[i]; if(hit(b, x, y)){ SFX.click();
       if(b.id === 'archive' || b.id === 'exit'){ location.href = '../'; }
-      else if(b.id === 'sound'){ setSound(!soundOn); if(soundOn){ SFX.chime(); if(screen !== 'game') startTitleMusic(); } }
+      else if(b.id === 'sound'){ setSound(!soundOn); if(soundOn){ SFX.chime(); } }
       else if(b.id === 'new'){ startGame(); }
       else if(b.id === 'share'){ shareScore(); }
       return; } }
   if(screen === 'title' || screen === 'rules'){
-    startTitleMusic();
     for(var j=0;j<overlayBtns.length;j++){ var o = overlayBtns[j]; if(hit(o, x, y)){ SFX.click();
-        if(o.id === 'play'){ startGame(); SFX.chime(); stopTitleMusic(); } else if(o.id === 'rules') screen = 'rules'; else if(o.id === 'back') screen = 'title';
+        if(o.id === 'play'){ startGame(); SFX.chime(); } else if(o.id === 'rules') screen = 'rules'; else if(o.id === 'back') screen = 'title';
         return; } }
     return;
   }
   if(G.state === 'gameover'){
     for(var k=0;k<overlayBtns.length;k++){ var g = overlayBtns[k]; if(hit(g, x, y)){ SFX.click(); if(g.id === 'share') shareScore(); else startGame(); return; } }
   }
-  if(G.state === 'aim'){ if(ctrlDown && G.deer){ G.forceDeer = true; } throwBall(); }
+  if(G.state === 'aim'){
+    if(G.deer && G.deer.state !== 'hit' && tappedDeer(x, y)){ G.forceDeer = true; throwBall(); return; } // tap the reindeer (mobile + desktop)
+    if(ctrlDown && G.deer){ G.forceDeer = true; } throwBall();
+  }
 }
 cv.addEventListener('pointerdown', function(e){ e.preventDefault(); var r = cv.getBoundingClientRect(); onPointer(e.clientX - r.left, e.clientY - r.top); });
 window.addEventListener('keydown', function(e){
@@ -1622,7 +1661,7 @@ window.addEventListener('keydown', function(e){
   if(e.ctrlKey && (e.key === 'g' || e.key === 'G')){ if(screen === 'game'){ G.forceGutter = true; toast('Gutter ball forced for next throw'); } e.preventDefault(); return; }
   if(e.code === 'Space' || e.key === 'Enter'){
     e.preventDefault(); unlockAudio();
-    if(screen === 'title'){ startGame(); SFX.chime(); stopTitleMusic(); }
+    if(screen === 'title'){ startGame(); SFX.chime(); }
     else if(screen === 'rules') screen = 'title';
     else if(G.state === 'aim') throwBall();
     else if(G.state === 'gameover') startGame();
@@ -1672,7 +1711,8 @@ window.ElfBowling = {
   start: startGame, throwBall: throwBall,
   cheat: function(){ return cheat300; },
   shareText: shareText,
-  audio: function(){ return {ctx: AC ? AC.state : null, unlocked: audioUnlockedOnce, log: AUDIO_LOG, soundOn: soundOn, scream: !!screamNodes, rumble: !!rumble, titleMusic: !!titleMusic, el: !!silentEl}; },
+  audio: function(){ return {ctx: AC ? AC.state : null, unlocked: audioUnlockedOnce, log: AUDIO_LOG, soundOn: soundOn, scream: !!screamNodes, rumble: !!rumble, titleMusic: false, el: !!silentEl}; },
+  deerScreen: function(){ if(!G.deer) return null; var q = proj(-2.05, G.deer.z), s = q.s*0.55; return {x: q.x, y: q.y - s*1.0}; },
   aimIndex: function(){ return aimIndex(G.aimT); },
   overlayBtns: function(){ return overlayBtns; }
 };
