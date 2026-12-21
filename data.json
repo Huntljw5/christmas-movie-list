@@ -3,17 +3,17 @@
   "counts": {
     "movies": 284,
     "specials": 63,
-    "shorts": 54,
+    "shorts": 69,
     "episodes": 324,
-    "verticals": 52
+    "verticals": 67
   },
-  "total": 777,
-  "withImdb": 776,
-  "withImdbId": 767,
-  "withDirectWatch": 126,
+  "total": 807,
+  "withImdb": 804,
+  "withImdbId": 796,
+  "withDirectWatch": 144,
   "withVersionNote": 267,
-  "withExactLinks": 599,
-  "exactLinkTotal": 1424,
+  "withExactLinks": 629,
+  "exactLinkTotal": 1454,
   "themes": [
     "Christmas Eve Classics",
     "Best for Little Kids (Under 8)",
@@ -40,7 +40,7 @@
     {
       "key": "shorts",
       "label": "Christmas Shorts",
-      "count": 54
+      "count": 69
     },
     {
       "key": "episodes",
@@ -50,7 +50,7 @@
     {
       "key": "verticals",
       "label": "Music, Docs & Faith",
-      "count": 52
+      "count": 67
     }
   ],
   "items": [
@@ -29541,6 +29541,936 @@
       "id": "h:le-pupille:2022"
     },
     {
+      "tab": "shorts",
+      "title": "The Christmas Dream",
+      "year": "1900",
+      "yearNum": 1900,
+      "director": "Georges Méliès",
+      "studio": "Georges Méliès",
+      "runtime": 4.0,
+      "imdb": 5.8,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Silent Live-Action Short",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "Not Rated",
+      "age": 5.0,
+      "moods": [
+        "Nostalgic Classic",
+        "Kids Magic"
+      ],
+      "watchout": "Early trick-film effects in dark settings",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Christmas",
+      "themes": [
+        "Classic Black & White"
+      ],
+      "hook": "Look up at the chimneys for a rooftop delivery crew of angels in this French Christmas fantasy.",
+      "imdbId": "tt0224039",
+      "watchUrl": "https://www.youtube.com/watch?v=yG7AVfOK3gY",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=yG7AVfOK3gY",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt0224039/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:the-christmas-dream:1900"
+    },
+    {
+      "tab": "shorts",
+      "title": "The Night Before Christmas",
+      "year": "1905",
+      "yearNum": 1905,
+      "director": "Edwin S. Porter",
+      "studio": "Edwin S. Porter",
+      "runtime": 9.0,
+      "imdb": 6.2,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Silent Live-Action Short",
+      "free": [
+        "Internet Archive",
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "Not Rated",
+      "age": 5.0,
+      "moods": [
+        "Nostalgic Classic",
+        "Kids Magic"
+      ],
+      "watchout": "Silent-era staging",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Christmas",
+      "themes": [
+        "Classic Black & White",
+        "Under 30 Minutes (Bedtime)"
+      ],
+      "hook": "While Santa feeds the reindeer, the children in this silent version of the poem are wide awake and having a pillow fight.",
+      "imdbId": "tt0000565",
+      "watchUrl": "https://archive.org/details/silent-the-night-before-christmas",
+      "linkSource": "IMDb + Internet Archive",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "Internet Archive"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on Internet Archive",
+          "url": "https://archive.org/details/silent-the-night-before-christmas",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Search YouTube",
+          "url": "https://www.youtube.com/results?search_query=The+Night+Before+Christmas+1905",
+          "kind": "free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt0000565/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:the-night-before-christmas:1905"
+    },
+    {
+      "tab": "shorts",
+      "title": "The Little Match Girl",
+      "year": "1937",
+      "yearNum": 1937,
+      "director": "Arthur Davis and Sid Marcus",
+      "studio": "Arthur Davis and Sid Marcus",
+      "runtime": 9.0,
+      "imdb": 7.0,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Animated Short",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "Approved",
+      "age": 8.0,
+      "moods": [
+        "Tearjerker",
+        "Nostalgic Classic"
+      ],
+      "watchout": "Heartbreaking ending in which the child dies",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Christmas",
+      "themes": [
+        "Classic Black & White"
+      ],
+      "hook": "Listen for the bells as a child selling matches dreams of warmth on a New York street. The ending is heartbreaking.",
+      "imdbId": "tt0029151",
+      "watchUrl": "https://www.youtube.com/watch?v=x-kVcPCW0-Q",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=x-kVcPCW0-Q",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt0029151/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:the-little-match-girl:1937"
+    },
+    {
+      "tab": "shorts",
+      "title": "The Art of Skiing",
+      "year": "1941",
+      "yearNum": 1941,
+      "director": "Jack Kinney",
+      "studio": "Jack Kinney",
+      "runtime": 8.0,
+      "imdb": 7.1,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Animated Short",
+      "free": [],
+      "paid": [
+        "Disney+"
+      ],
+      "rent": [],
+      "status": "Paid Subscription",
+      "rating": "TV-G",
+      "age": 5.0,
+      "moods": [
+        "Laugh-Out-Loud",
+        "Nostalgic Classic"
+      ],
+      "watchout": "Slapstick ski crashes",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Winter",
+      "themes": [
+        "Classic Black & White",
+        "Under 30 Minutes (Bedtime)"
+      ],
+      "hook": "A calm narrator explains ski technique while Goofy demonstrates every way it can go wrong. Listen for his famous yell.",
+      "imdbId": "tt0033356",
+      "watchUrl": "",
+      "linkSource": "IMDb + Disney+",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "Disney+"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch on Disney+",
+          "url": "https://www.disneyplus.com/browse/entity-3df001ac-2bc3-4d0e-9243-919505b959d3",
+          "kind": "direct-offer",
+          "access": "Subscription"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt0033356/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:the-art-of-skiing:1941"
+    },
+    {
+      "tab": "shorts",
+      "title": "Rudolph the Red-Nosed Reindeer",
+      "year": "1948",
+      "yearNum": 1948,
+      "director": "Max Fleischer",
+      "studio": "Max Fleischer",
+      "runtime": 9.0,
+      "imdb": 6.5,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Animated Short",
+      "free": [
+        "YouTube",
+        "Tubi"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "TV-G",
+      "age": 4.0,
+      "moods": [
+        "Nostalgic Classic",
+        "Kids Magic"
+      ],
+      "watchout": "None significant",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Christmas",
+      "themes": [
+        "Classic Black & White",
+        "Best for Little Kids (Under 8)",
+        "Under 30 Minutes (Bedtime)"
+      ],
+      "hook": "Meet the hand-drawn Rudolph in a 35mm scan of the cartoon that reached theaters before Johnny Marks wrote the song.",
+      "imdbId": "tt0156031",
+      "watchUrl": "https://www.youtube.com/watch?v=MkLO9PWdDz4",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=MkLO9PWdDz4",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Search Tubi",
+          "url": "https://tubitv.com/search/Rudolph+the+Red-Nosed+Reindeer",
+          "kind": "free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt0156031/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:rudolph-the-red-nosed-reindeer:1948"
+    },
+    {
+      "tab": "shorts",
+      "title": "The Great Toy Robbery",
+      "year": "1963",
+      "yearNum": 1963,
+      "director": "Jeff Hale",
+      "studio": "Jeff Hale",
+      "runtime": 7.0,
+      "imdb": 6.9,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Animated Short",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "G",
+      "age": 6.0,
+      "moods": [
+        "Laugh-Out-Loud",
+        "Kids Magic"
+      ],
+      "watchout": "Cartoon gunplay in a Western spoof",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Christmas",
+      "themes": [
+        "Under 30 Minutes (Bedtime)",
+        "British & International Gems"
+      ],
+      "hook": "A gang of outlaws picks the wrong man to rob when Santa rides into this Canadian spoof of a Hollywood Western.",
+      "imdbId": "tt0223400",
+      "watchUrl": "https://www.youtube.com/watch?v=fqI8Axe_nPk",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=fqI8Axe_nPk",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt0223400/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:the-great-toy-robbery:1963"
+    },
+    {
+      "tab": "shorts",
+      "title": "A Christmas Carol",
+      "year": "1971",
+      "yearNum": 1971,
+      "director": "Richard Williams",
+      "studio": "Richard Williams",
+      "runtime": 26.0,
+      "imdb": 7.5,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Animated Short",
+      "free": [
+        "Tubi",
+        "Hoopla"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "TV-PG",
+      "age": 8.0,
+      "moods": [
+        "Nostalgic Classic",
+        "Spooky/Dark"
+      ],
+      "watchout": "Ghostly apparitions and the death of Tiny Tim",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Christmas",
+      "themes": [
+        "Christmas Eve Classics"
+      ],
+      "hook": "Alastair Sim and Michael Hordern reprise Scrooge and Marley from the 1951 film in this Oscar-winning ghost story.",
+      "imdbId": "tt0068373",
+      "watchUrl": "",
+      "linkSource": "IMDb + Tubi",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "Tubi"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch on Tubi",
+          "url": "https://tubitv.com/movies/697590/a-christmas-carol",
+          "kind": "direct-offer",
+          "access": "Free"
+        },
+        {
+          "label": "Search Hoopla",
+          "url": "https://www.hoopladigital.com/search?q=A+Christmas+Carol",
+          "kind": "free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt0068373/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:a-christmas-carol:1971"
+    },
+    {
+      "tab": "shorts",
+      "title": "The Sweater",
+      "year": "1980",
+      "yearNum": 1980,
+      "director": "Sheldon Cohen",
+      "studio": "Sheldon Cohen",
+      "runtime": 10.0,
+      "imdb": 7.2,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Animated Short",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "Not Rated",
+      "age": 5.0,
+      "moods": [
+        "Nostalgic Classic",
+        "Laugh-Out-Loud"
+      ],
+      "watchout": "A child is teased by friends",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Winter",
+      "themes": [
+        "Under 30 Minutes (Bedtime)",
+        "British & International Gems"
+      ],
+      "hook": "Roch Carrier remembers the horror of being a Montreal Canadiens fan whose new hockey sweater arrives in Toronto Maple Leafs blue.",
+      "imdbId": "tt0134127",
+      "watchUrl": "https://www.youtube.com/watch?v=ZZyDsF-Gp3o",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=ZZyDsF-Gp3o",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt0134127/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:the-sweater:1980"
+    },
+    {
+      "tab": "shorts",
+      "title": "The Little Matchgirl",
+      "year": "2006",
+      "yearNum": 2006,
+      "director": "Roger Allers",
+      "studio": "Roger Allers",
+      "runtime": 6.0,
+      "imdb": 7.8,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Animated Short",
+      "free": [],
+      "paid": [
+        "Disney+",
+        "Amazon Video",
+        "Fandango at Home"
+      ],
+      "rent": [],
+      "status": "Paid Subscription",
+      "rating": "G",
+      "age": 8.0,
+      "moods": [
+        "Tearjerker"
+      ],
+      "watchout": "Sad ending dealing with a child's death",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Christmas",
+      "themes": [
+        "Under 30 Minutes (Bedtime)"
+      ],
+      "hook": "Borodin’s strings do the storytelling as each flame gives a freezing girl a glimpse of home. The ending deals with a child’s death.",
+      "imdbId": "tt0816562",
+      "watchUrl": "",
+      "linkSource": "IMDb + Disney+",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "Disney+"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch on Disney+",
+          "url": "https://www.disneyplus.com/browse/entity-6947e7b0-e642-42c6-a76b-1d0f57ffd103",
+          "kind": "direct-offer",
+          "access": "Subscription"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt0816562/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:the-little-matchgirl:2006"
+    },
+    {
+      "tab": "shorts",
+      "title": "The Smurfs: A Christmas Carol",
+      "year": "2011",
+      "yearNum": 2011,
+      "director": "Troy Quane",
+      "studio": "Troy Quane",
+      "runtime": 23.0,
+      "imdb": 6.1,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Animated Short",
+      "free": [
+        "Tubi"
+      ],
+      "paid": [
+        "Apple TV",
+        "Amazon Video",
+        "Fandango at Home"
+      ],
+      "rent": [],
+      "status": "Both Free & Paid",
+      "rating": "G",
+      "age": 5.0,
+      "moods": [
+        "Kids Magic",
+        "Laugh-Out-Loud"
+      ],
+      "watchout": "Mild ghost scares",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Christmas",
+      "themes": [
+        "Best for Little Kids (Under 8)",
+        "Under 30 Minutes (Bedtime)"
+      ],
+      "hook": "Grouchy Smurf takes the Scrooge role, and three ghosts have one night to get him into the Christmas spirit.",
+      "imdbId": "tt2062677",
+      "watchUrl": "",
+      "linkSource": "IMDb + Tubi",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "Tubi"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch on Tubi",
+          "url": "https://tubitv.com/movies/100065852/the-smurfs-a-christmas-carol",
+          "kind": "direct-offer",
+          "access": "Free"
+        },
+        {
+          "label": "Search Apple TV",
+          "url": "https://tv.apple.com/search?term=The+Smurfs%3A+A+Christmas+Carol",
+          "kind": "paid"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt2062677/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:the-smurfs-a-christmas-carol:2011"
+    },
+    {
+      "tab": "shorts",
+      "title": "The Bear and the Hare",
+      "year": "2013",
+      "yearNum": 2013,
+      "director": "Elliot Dear and Yves Geleyn",
+      "studio": "Elliot Dear and Yves Geleyn",
+      "runtime": 2.0,
+      "imdb": 8.5,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Animated Short (John Lewis ad)",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "Not Rated",
+      "age": 4.0,
+      "moods": [
+        "Cozy & Warm",
+        "Kids Magic"
+      ],
+      "watchout": "None significant",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Christmas",
+      "themes": [
+        "Best for Little Kids (Under 8)",
+        "Under 30 Minutes (Bedtime)",
+        "British & International Gems"
+      ],
+      "hook": "Lily Allen sings as a hand-drawn hare finds a way for a hibernating bear to see his first Christmas.",
+      "imdbId": "tt6630642",
+      "watchUrl": "https://www.youtube.com/watch?v=XqWig2WARb0",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=XqWig2WARb0",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt6630642/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:the-bear-and-the-hare:2013"
+    },
+    {
+      "tab": "shorts",
+      "title": "Christmas Truce of 1914",
+      "year": "2014",
+      "yearNum": 2014,
+      "director": "Ringan Ledwidge",
+      "studio": "Ringan Ledwidge",
+      "runtime": 4.0,
+      "imdb": 8.7,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Live-Action Short (Sainsbury's ad)",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "Not Rated",
+      "age": 8.0,
+      "moods": [
+        "Tearjerker",
+        "Nostalgic Classic"
+      ],
+      "watchout": "World War I trench warfare setting",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Christmas",
+      "themes": [
+        "British & International Gems"
+      ],
+      "hook": "A carol crosses the trenches before the soldiers do in this dramatization of the First World War Christmas truce.",
+      "imdbId": "tt6406650",
+      "watchUrl": "https://www.youtube.com/watch?v=NWF2JBb1bvM",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=NWF2JBb1bvM",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt6406650/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:christmas-truce-of-1914:2014"
+    },
+    {
+      "tab": "shorts",
+      "title": "From Our Family to Yours: Lola",
+      "year": "2020",
+      "yearNum": 2020,
+      "director": "Angela Affinita",
+      "studio": "Angela Affinita",
+      "runtime": 3.0,
+      "imdb": 7.0,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Animated Short (Disney ad)",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [
+        "Disney+"
+      ],
+      "rent": [],
+      "status": "Both Free & Paid",
+      "rating": "TV-G",
+      "age": 4.0,
+      "moods": [
+        "Cozy & Warm",
+        "Tearjerker"
+      ],
+      "watchout": "A grandmother's passing is implied",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Christmas",
+      "themes": [
+        "Best for Little Kids (Under 8)",
+        "Under 30 Minutes (Bedtime)",
+        "Cozy Fireplace & Cocoa"
+      ],
+      "hook": "A well-loved Mickey Mouse and handmade Filipino star lanterns connect a grandmother and granddaughter across the years.",
+      "imdbId": "tt13681410",
+      "watchUrl": "https://www.youtube.com/watch?v=tl57Gy5X_Kg",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=tl57Gy5X_Kg",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Search Disney+",
+          "url": "https://www.disneyplus.com/search?q=From+Our+Family+to+Yours%3A+Lola",
+          "kind": "paid"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt13681410/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:from-our-family-to-yours-lola:2020"
+    },
+    {
+      "tab": "shorts",
+      "title": "The Shepherd",
+      "year": "2023",
+      "yearNum": 2023,
+      "director": "Iain Softley",
+      "studio": "Iain Softley",
+      "runtime": 39.0,
+      "imdb": 6.3,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Live-Action Short",
+      "free": [],
+      "paid": [
+        "Disney+"
+      ],
+      "rent": [],
+      "status": "Paid Subscription",
+      "rating": "TV-PG",
+      "age": 10.0,
+      "moods": [
+        "Spooky/Dark",
+        "Action/Thriller"
+      ],
+      "watchout": "A pilot in peril and eerie supernatural moments",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Christmas",
+      "themes": [
+        "Spooky & Offbeat Christmas"
+      ],
+      "hook": "An RAF pilot loses his radio over the North Sea on Christmas Eve. Then another plane appears in the fog.",
+      "imdbId": "tt10075766",
+      "watchUrl": "",
+      "linkSource": "IMDb + Disney+",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "Disney+"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch on Disney+",
+          "url": "https://www.disneyplus.com/browse/entity-be1658ba-661f-4015-a339-6591c1733ae5",
+          "kind": "direct-offer",
+          "access": "Subscription"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt10075766/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:the-shepherd:2023"
+    },
+    {
+      "tab": "shorts",
+      "title": "War Is Over! Inspired by the Music of John & Yoko",
+      "year": "2023",
+      "yearNum": 2023,
+      "director": "Dave Mullins",
+      "studio": "Dave Mullins",
+      "runtime": 11.0,
+      "imdb": 6.4,
+      "letterboxd": null,
+      "audience": "Family",
+      "category": "Animated Short",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "Not Rated",
+      "age": 10.0,
+      "moods": [
+        "Tearjerker"
+      ],
+      "watchout": "War violence and a character's death",
+      "why": "",
+      "notes": "",
+      "edited": "",
+      "bestSource": "",
+      "holiday": "Christmas-Adjacent",
+      "themes": [
+        "Spooky & Offbeat Christmas"
+      ],
+      "hook": "A pigeon carries chess moves across enemy lines in this Oscar winner inspired by John Lennon and Yoko Ono’s “Happy Xmas.”",
+      "imdbId": "tt29795707",
+      "watchUrl": "https://www.youtube.com/watch?v=W68-XaFepOg",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=W68-XaFepOg",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt29795707/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "h:war-is-over-inspired-by-the-music-of-john-yoko:2023"
+    },
+    {
       "tab": "episodes",
       "title": "'Twas the Night Before Christmas",
       "show": "The Honeymooners",
@@ -51794,6 +52724,965 @@
         }
       ],
       "id": "v:dean-martin-christmas-special:1967"
+    },
+    {
+      "tab": "verticals",
+      "title": "The Alcoa Hour: The Stingiest Man in Town",
+      "year": "1956",
+      "yearNum": 1956,
+      "director": "Daniel Petrie",
+      "runtime": 81.0,
+      "imdb": 7.9,
+      "letterboxd": null,
+      "blended": 79.0,
+      "audience": "Family",
+      "category": "Music & Variety Special",
+      "subGenre": "",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "Not Rated",
+      "age": 7.0,
+      "moods": [
+        "Nostalgic Classic",
+        "Spooky/Dark"
+      ],
+      "watchout": "Scrooge ghost scenes may startle young children",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas",
+      "themes": [
+        "Classic Black & White",
+        "Music & Faith"
+      ],
+      "hook": "Basil Rathbone plays Scrooge, Vic Damone sings as his younger self, and the Four Lads lead the caroling in this live TV musical.",
+      "imdbId": "tt0227561",
+      "watchUrl": "https://www.youtube.com/watch?v=LraEjZ1lsRg",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Music & Variety Special",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=LraEjZ1lsRg",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt0227561/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "v:the-alcoa-hour-the-stingiest-man-in-town:1956"
+    },
+    {
+      "tab": "verticals",
+      "title": "The Frank Sinatra Show: Happy Holidays with Bing and Frank",
+      "year": "1957",
+      "yearNum": 1957,
+      "director": "Frank Sinatra and Bing Crosby",
+      "runtime": 26.0,
+      "imdb": 7.9,
+      "letterboxd": null,
+      "blended": 79.0,
+      "audience": "Family",
+      "category": "Music & Variety Special",
+      "subGenre": "",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "Not Rated",
+      "age": 4.0,
+      "moods": [
+        "Nostalgic Classic",
+        "Cozy & Warm"
+      ],
+      "watchout": "None significant",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas",
+      "themes": [
+        "Classic Black & White",
+        "Under 30 Minutes (Bedtime)",
+        "Music & Faith"
+      ],
+      "hook": "Bing and Frank go caroling in Victorian England before settling in for a duet on “White Christmas.”",
+      "imdbId": "tt1330767",
+      "watchUrl": "https://www.youtube.com/watch?v=QLcTEg4ybWQ",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Music & Variety Special",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=QLcTEg4ybWQ",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt1330767/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "v:the-frank-sinatra-show-happy-holidays-with-bing-and-frank:1957"
+    },
+    {
+      "tab": "verticals",
+      "title": "The Bob Hope Christmas Special: Around the World with the USO",
+      "year": "1969",
+      "yearNum": 1969,
+      "director": "Bob Hope",
+      "runtime": 75.0,
+      "imdb": 8.2,
+      "letterboxd": null,
+      "blended": 82.0,
+      "audience": "Family",
+      "category": "Music & Variety Special",
+      "subGenre": "",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "Not Rated",
+      "age": 8.0,
+      "moods": [
+        "Nostalgic Classic",
+        "Laugh-Out-Loud"
+      ],
+      "watchout": "Variety-show humor and references to troops serving overseas",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas",
+      "themes": [
+        "Music & Faith"
+      ],
+      "hook": "Watch the crowd when Ann-Margret and football star Rosey Grier join Bob Hope on his Christmas tour for troops overseas.",
+      "imdbId": "tt0757169",
+      "watchUrl": "https://www.youtube.com/watch?v=FKV38MSmepo",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Music & Variety Special",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=FKV38MSmepo",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt0757169/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "v:the-bob-hope-christmas-special-around-the-world-with-the-uso:1969"
+    },
+    {
+      "tab": "verticals",
+      "title": "The Carpenters: A Christmas Portrait",
+      "year": "1978",
+      "yearNum": 1978,
+      "director": "Karen and Richard Carpenter",
+      "runtime": 49.0,
+      "imdb": 8.6,
+      "letterboxd": null,
+      "blended": 86.0,
+      "audience": "Family",
+      "category": "Music & Variety Special",
+      "subGenre": "",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "Not Rated",
+      "age": 4.0,
+      "moods": [
+        "Nostalgic Classic",
+        "Cozy & Warm"
+      ],
+      "watchout": "Long musical numbers may test younger kids' patience",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas",
+      "themes": [
+        "Cozy Fireplace & Cocoa",
+        "Music & Faith"
+      ],
+      "hook": "Gene Kelly joins the party, but save a quiet moment for Karen singing “Merry Christmas Darling.”",
+      "imdbId": "tt0327548",
+      "watchUrl": "https://www.youtube.com/watch?v=Rzaxs_QD5TU",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Music & Variety Special",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=Rzaxs_QD5TU",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt0327548/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "v:the-carpenters-a-christmas-portrait:1978"
+    },
+    {
+      "tab": "verticals",
+      "title": "The 10th Anniversary Johnny Cash Christmas Special",
+      "year": "1985",
+      "yearNum": 1985,
+      "director": "Johnny Cash",
+      "runtime": 49.0,
+      "imdb": 6.8,
+      "letterboxd": null,
+      "blended": 68.0,
+      "audience": "Family",
+      "category": "Music & Variety Special",
+      "subGenre": "",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "Not Rated",
+      "age": 6.0,
+      "moods": [
+        "Nostalgic Classic",
+        "Cozy & Warm"
+      ],
+      "watchout": "None significant",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas",
+      "themes": [
+        "Music & Faith"
+      ],
+      "hook": "Johnny duets with Jerry Lee Lewis on “Big Train” and with June Carter Cash on “It Ain’t Me Babe” in his final CBS Christmas special.",
+      "imdbId": "tt7378948",
+      "watchUrl": "https://www.youtube.com/watch?v=Eps-rqSOJDU",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Music & Variety Special",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=Eps-rqSOJDU",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt7378948/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "v:the-10th-anniversary-johnny-cash-christmas-special:1985"
+    },
+    {
+      "tab": "verticals",
+      "title": "Christmas in Vienna: The Three Tenors Christmas",
+      "year": "1999",
+      "yearNum": 1999,
+      "director": "José Carreras, Plácido Domingo and Luciano Pavarotti",
+      "runtime": 86.0,
+      "imdb": 8.5,
+      "letterboxd": null,
+      "blended": 85.0,
+      "audience": "Family",
+      "category": "Music & Variety Special",
+      "subGenre": "",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "Not Rated",
+      "age": 6.0,
+      "moods": [
+        "Cozy & Warm",
+        "Nostalgic Classic"
+      ],
+      "watchout": "Long concert for younger kids",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas",
+      "themes": [
+        "Music & Faith",
+        "British & International Gems"
+      ],
+      "hook": "Stay for the encores, when the Three Tenors follow “Feliz Navidad” with “Stille Nacht” in Vienna.",
+      "imdbId": "tt0304821",
+      "watchUrl": "https://www.youtube.com/watch?v=lTe0aQjuqdc",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Music & Variety Special",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=lTe0aQjuqdc",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt0304821/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "v:christmas-in-vienna-the-three-tenors-christmas:1999"
+    },
+    {
+      "tab": "verticals",
+      "title": "Happy Holidays: The Best of the Andy Williams Christmas Specials",
+      "year": "2001",
+      "yearNum": 2001,
+      "director": "John Scheinfeld",
+      "runtime": 60.0,
+      "imdb": 8.2,
+      "letterboxd": null,
+      "blended": 82.0,
+      "audience": "Family",
+      "category": "Documentary / Making-Of",
+      "subGenre": "",
+      "free": [
+        "YouTube",
+        "Tubi",
+        "Hoopla"
+      ],
+      "paid": [
+        "fuboTV",
+        "Apple TV"
+      ],
+      "rent": [],
+      "status": "Both Free & Paid",
+      "rating": "G",
+      "age": 5.0,
+      "moods": [
+        "Nostalgic Classic",
+        "Cozy & Warm"
+      ],
+      "watchout": "Mostly archive performance footage",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas",
+      "themes": [
+        "Music & Faith"
+      ],
+      "hook": "Hear Andy slip back into harmony with his brothers in a look back at 24 numbers from the family’s Christmas shows.",
+      "imdbId": "tt0398094",
+      "watchUrl": "https://www.youtube.com/watch?v=w8TMGZiVfoU",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Documentary / Making-Of",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=w8TMGZiVfoU",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Search Tubi",
+          "url": "https://tubitv.com/search/Happy+Holidays%3A+The+Best+of+the+Andy+Williams+Christmas+Specials",
+          "kind": "free"
+        },
+        {
+          "label": "Search Hoopla",
+          "url": "https://www.hoopladigital.com/search?q=Happy+Holidays%3A+The+Best+of+the+Andy+Williams+Christmas+Specials",
+          "kind": "free"
+        },
+        {
+          "label": "Search Apple TV",
+          "url": "https://tv.apple.com/search?term=Happy+Holidays%3A+The+Best+of+the+Andy+Williams+Christmas+Specials",
+          "kind": "paid"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt0398094/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "v:happy-holidays-the-best-of-the-andy-williams-christmas-specials:2001"
+    },
+    {
+      "tab": "verticals",
+      "title": "Christmas Under the Stars: Gladys Knight and Friends",
+      "year": "2017",
+      "yearNum": 2017,
+      "director": "Gladys Knight, Smokey Robinson, Patti LaBelle and Yolanda Adams",
+      "runtime": 54.0,
+      "imdb": null,
+      "letterboxd": null,
+      "blended": null,
+      "audience": "Family",
+      "category": "Music & Variety Special",
+      "subGenre": "",
+      "free": [
+        "YouTube"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "Not Rated",
+      "age": 6.0,
+      "moods": [
+        "Cozy & Warm",
+        "Nostalgic Classic"
+      ],
+      "watchout": "None significant",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas",
+      "themes": [
+        "Music & Faith"
+      ],
+      "hook": "Gladys Knight brings Smokey Robinson, Patti LaBelle and Yolanda Adams to Washington’s Lincoln Theatre for a night of soul and gospel.",
+      "imdbId": "tt8975374",
+      "watchUrl": "https://www.youtube.com/watch?v=YkCEShmEhTQ",
+      "linkSource": "IMDb + YouTube",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Music & Variety Special",
+      "exactProviders": [
+        "YouTube"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch Free on YouTube",
+          "url": "https://www.youtube.com/watch?v=YkCEShmEhTQ",
+          "kind": "direct-free",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt8975374/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "v:christmas-under-the-stars-gladys-knight-and-friends:2017"
+    },
+    {
+      "tab": "verticals",
+      "title": "Decorating Disney: Holiday Magic",
+      "year": "2017",
+      "yearNum": 2017,
+      "director": "Whoopi Goldberg",
+      "runtime": 42.0,
+      "imdb": 6.7,
+      "letterboxd": null,
+      "blended": 67.0,
+      "audience": "Family",
+      "category": "Documentary / Making-Of",
+      "subGenre": "",
+      "free": [],
+      "paid": [
+        "Disney+"
+      ],
+      "rent": [],
+      "status": "Paid Subscription",
+      "rating": "TV-PG",
+      "age": 5.0,
+      "moods": [
+        "Kids Magic",
+        "Nostalgic Classic"
+      ],
+      "watchout": "None significant",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas",
+      "themes": [
+        "Cozy Fireplace & Cocoa"
+      ],
+      "hook": "Go backstage with Whoopi Goldberg to see how the crews deck out Disneyland and Walt Disney World for Christmas.",
+      "imdbId": "tt7775248",
+      "watchUrl": "",
+      "linkSource": "IMDb + Disney+",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Documentary / Making-Of",
+      "exactProviders": [
+        "Disney+"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch on Disney+",
+          "url": "https://www.disneyplus.com/browse/entity-180efe30-3d1f-4e28-823e-17e04b5a7580",
+          "kind": "direct-offer",
+          "access": "Subscription"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt7775248/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "v:decorating-disney-holiday-magic:2017"
+    },
+    {
+      "tab": "verticals",
+      "title": "Lauren Daigle: Christmas Under the Stars",
+      "year": "2020",
+      "yearNum": 2020,
+      "director": "Lauren Daigle",
+      "runtime": 55.0,
+      "imdb": 7.0,
+      "letterboxd": null,
+      "blended": 70.0,
+      "audience": "Family",
+      "category": "Music & Variety Special",
+      "subGenre": "",
+      "free": [
+        "BYUtv"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "TV-G",
+      "age": 5.0,
+      "moods": [
+        "Cozy & Warm"
+      ],
+      "watchout": "None significant",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas",
+      "themes": [
+        "Music & Faith"
+      ],
+      "hook": "Daigle sings “White Christmas” and shares family memories in a jazz concert built around her holiday favorites.",
+      "imdbId": "tt13348550",
+      "watchUrl": "",
+      "linkSource": "IMDb + BYUtv",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Music & Variety Special",
+      "exactProviders": [
+        "BYUtv"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch on BYUtv",
+          "url": "https://www.byutv.org/9e5bf758-7d16-447f-965c-a0539d28c032/christmas-under-the-stars-featuring-lauren-daigle",
+          "kind": "direct-offer",
+          "access": "Free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt13348550/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "v:lauren-daigle-christmas-under-the-stars:2020"
+    },
+    {
+      "tab": "verticals",
+      "title": "The Disney Holiday Singalong",
+      "year": "2020",
+      "yearNum": 2020,
+      "director": "Hamish Hamilton and James B. Merryman",
+      "runtime": 43.0,
+      "imdb": 5.9,
+      "letterboxd": null,
+      "blended": 59.0,
+      "audience": "Family",
+      "category": "Music & Variety Special",
+      "subGenre": "",
+      "free": [],
+      "paid": [
+        "Disney+"
+      ],
+      "rent": [],
+      "status": "Paid Subscription",
+      "rating": "TV-G",
+      "age": 4.0,
+      "moods": [
+        "Kids Magic",
+        "Laugh-Out-Loud"
+      ],
+      "watchout": "None significant",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas",
+      "themes": [
+        "Best for Little Kids (Under 8)",
+        "Music & Faith"
+      ],
+      "hook": "Follow the animated lyrics and listen for RM’s Santa impression when BTS sings “Santa Claus Is Coming to Town.”",
+      "imdbId": "tt13392122",
+      "watchUrl": "",
+      "linkSource": "IMDb + Disney+",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Music & Variety Special",
+      "exactProviders": [
+        "Disney+"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch on Disney+",
+          "url": "https://www.disneyplus.com/browse/entity-4faa442c-3e90-4b9a-af80-b74140c28de0",
+          "kind": "direct-offer",
+          "access": "Subscription"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt13392122/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "v:the-disney-holiday-singalong:2020"
+    },
+    {
+      "tab": "verticals",
+      "title": "A Disturbance in the Force",
+      "year": "2023",
+      "yearNum": 2023,
+      "director": "Jeremy Coon and Steve Kozak",
+      "runtime": 85.0,
+      "imdb": 6.8,
+      "letterboxd": null,
+      "blended": 68.0,
+      "audience": "Adult",
+      "category": "Documentary / Making-Of",
+      "subGenre": "",
+      "free": [
+        "Hoopla"
+      ],
+      "paid": [
+        "Apple TV",
+        "Amazon Video",
+        "Fandango at Home"
+      ],
+      "rent": [],
+      "status": "Both Free & Paid",
+      "rating": "Unrated",
+      "age": 13.0,
+      "moods": [
+        "Nostalgic Classic",
+        "Laugh-Out-Loud"
+      ],
+      "watchout": "Adult language and irreverent behind-the-scenes stories",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas-Adjacent",
+      "themes": [
+        "Spooky & Offbeat Christmas"
+      ],
+      "hook": "How did Bea Arthur wind up tending bar in a Star Wars cantina? The filmmakers retrace the making of the 1978 Holiday Special.",
+      "imdbId": "tt13021790",
+      "watchUrl": "",
+      "linkSource": "IMDb + Apple TV",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Documentary / Making-Of",
+      "exactProviders": [
+        "Apple TV"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch on Apple TV",
+          "url": "https://tv.apple.com/us/movie/a-disturbance-in-the-force/umc.cmc.52514u2v9821e9tldawu4vcgc",
+          "kind": "direct-offer",
+          "access": "Rent or buy"
+        },
+        {
+          "label": "Search Hoopla",
+          "url": "https://www.hoopladigital.com/search?q=A+Disturbance+in+the+Force",
+          "kind": "free"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt13021790/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "v:a-disturbance-in-the-force:2023"
+    },
+    {
+      "tab": "verticals",
+      "title": "A Carpool Karaoke Christmas",
+      "year": "2024",
+      "yearNum": 2024,
+      "director": "Lady Gaga, Dua Lipa and Chappell Roan",
+      "runtime": 59.0,
+      "imdb": 6.8,
+      "letterboxd": null,
+      "blended": 68.0,
+      "audience": "Adult",
+      "category": "Music & Variety Special",
+      "subGenre": "",
+      "free": [],
+      "paid": [
+        "Apple TV"
+      ],
+      "rent": [],
+      "status": "Paid Subscription",
+      "rating": "TV-PG",
+      "age": 12.0,
+      "moods": [
+        "Laugh-Out-Loud",
+        "Tearjerker"
+      ],
+      "watchout": "Some lyrics and humor aimed at adults",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas",
+      "themes": [
+        "Music & Faith"
+      ],
+      "hook": "Watch the back seat when Chappell Roan sings “Pink Pony Club” with her parents along for the ride in Missouri.",
+      "imdbId": "tt35046370",
+      "watchUrl": "",
+      "linkSource": "IMDb + Apple TV",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Music & Variety Special",
+      "exactProviders": [
+        "Apple TV"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch on Apple TV",
+          "url": "https://tv.apple.com/us/movie/a-carpool-karaoke-christmas/umc.cmc.750u3qv5wz0d41pn1v2rvn7oe",
+          "kind": "direct-offer",
+          "access": "Subscription"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt35046370/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "v:a-carpool-karaoke-christmas:2024"
+    },
+    {
+      "tab": "verticals",
+      "title": "Snoop's Holiday Halftime Party",
+      "year": "2025",
+      "yearNum": 2025,
+      "director": "Snoop Dogg",
+      "runtime": 12.0,
+      "imdb": 6.3,
+      "letterboxd": null,
+      "blended": 63.0,
+      "audience": "Family",
+      "category": "Music & Variety Special",
+      "subGenre": "",
+      "free": [],
+      "paid": [
+        "Netflix"
+      ],
+      "rent": [],
+      "status": "Paid Subscription",
+      "rating": "TV-PG",
+      "age": 10.0,
+      "moods": [
+        "Laugh-Out-Loud"
+      ],
+      "watchout": "Some humor aimed at adults",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas",
+      "themes": [
+        "Music & Faith"
+      ],
+      "hook": "HUNTR/X takes on “The Twelve Days of Christmas” before Andrea and Matteo Bocelli close the show with “White Christmas.”",
+      "imdbId": "tt39282701",
+      "watchUrl": "",
+      "linkSource": "IMDb + Netflix",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Music & Variety Special",
+      "exactProviders": [
+        "Netflix"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch on Netflix",
+          "url": "https://www.netflix.com/title/82645182",
+          "kind": "direct-offer",
+          "access": "Subscription"
+        },
+        {
+          "label": "Open on IMDb",
+          "url": "https://www.imdb.com/title/tt39282701/",
+          "kind": "imdb"
+        }
+      ],
+      "id": "v:snoop-s-holiday-halftime-party:2025"
+    },
+    {
+      "tab": "verticals",
+      "title": "Peace on Earth: Christmas with The Tabernacle Choir",
+      "year": "2026",
+      "yearNum": 2026,
+      "director": "The Tabernacle Choir, Stephanie J. Block and Sebastian Arcelus",
+      "runtime": 86.0,
+      "imdb": null,
+      "letterboxd": null,
+      "blended": null,
+      "audience": "Family",
+      "category": "Music & Variety Special",
+      "subGenre": "",
+      "free": [
+        "BYUtv",
+        "PBS"
+      ],
+      "paid": [],
+      "rent": [],
+      "status": "Free",
+      "rating": "TV-G",
+      "age": 5.0,
+      "moods": [
+        "Cozy & Warm",
+        "Tearjerker"
+      ],
+      "watchout": "Long concert for younger kids",
+      "why": "",
+      "format": "",
+      "language": "",
+      "rtCritic": null,
+      "rtAudience": null,
+      "holiday": "Christmas",
+      "themes": [
+        "Music & Faith"
+      ],
+      "hook": "The choir pairs carols with the story of three Apollo 8 astronauts who spoke to Earth from lunar orbit on Christmas Eve.",
+      "imdbId": "",
+      "watchUrl": "",
+      "linkSource": "BYUtv",
+      "versionStatus": "",
+      "versionNote": "",
+      "bestUncut": "",
+      "vertical": "Music & Variety Special",
+      "exactProviders": [
+        "BYUtv"
+      ],
+      "exactCount": 1,
+      "links": [
+        {
+          "label": "Watch on BYUtv",
+          "url": "https://www.byutv.org/598ad4b3-f5f7-4fda-a436-7fb580b9d0f7/peace-on-earth-stephanie-j-block-and-sebastian-arcelus",
+          "kind": "direct-offer",
+          "access": "Free"
+        }
+      ],
+      "id": "v:peace-on-earth-christmas-with-the-tabernacle-choir:2026"
     }
   ]
 }
