@@ -366,8 +366,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .tag.watched-dot{background:var(--greenSoft);color:var(--ink);border-color:var(--green2)}
 .card-foot{
   margin-top:auto;padding-top:6px;border-top:1px solid var(--lineSoft);
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;
 }
+/* V3.7.1: keep the streaming CTA and Details on one row on every card */
+.card-foot > .offer-btn{
+  min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:20px;
+}
+.card-foot > .offer-btn > .nowrap{white-space:nowrap}
+.card-foot > .card-meta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-foot > .btn-sm{flex-shrink:0;white-space:nowrap}
 
 /* High-Contrast Streaming Offer Buttons (Bug #1 Fix: 12.69:1 light mode + crisp dark mode) */
 .offer-btn,.links a{
@@ -1796,6 +1803,42 @@ a.note-src { font-weight: 600; text-decoration: underline; text-decoration-color
   }
 
   // L1 fix: keep external arrow ↗ glued to preceding word via nowrap span
+  // V3.7.1: shorter access labels for card buttons only; the full wording stays in the Details modal and the button title
+  const CARD_ACCESS_SHORT = {
+    "Prime subscription / Channel / Rent or buy": "Sub / Rent",
+    "Prime subscription / Rent or buy": "Sub / Rent",
+    "Prime subscription / Channel / Buy": "Sub / Buy",
+    "Prime subscription / Buy": "Sub / Buy",
+    "Subscription or bundle": "Sub / Bundle",
+    "Subscription (Hulu bundle-dependent)": "Sub / Bundle",
+    "Channel / Rent or buy": "Channel / Rent",
+    "Availability unconfirmed": "Check",
+    "Source listing (availability unconfirmed)": "Check",
+    "HBO Max add-on (availability unconfirmed)": "HBO Max add-on"
+  };
+  function shortAccess(a) {
+    if (!a) return a;
+    if (CARD_ACCESS_SHORT[a]) return CARD_ACCESS_SHORT[a];
+    let s = a.replace(/\s*\((?:availability unconfirmed|as [^)]*)\)\s*$/i, "");
+    s = s.replace(/^TV provider \(.*\)$/i, "TV provider");
+    s = s.replace(/^Free \(.*\)$/i, "Free");
+    s = s.replace(/ \((?:shorter cut|unrated cut|abridged[^)]*)\)$/i, "");
+    return s;
+  }
+  function cardOfferBtnHtml(o) {
+    if (!o) return "";
+    const fullAcc = o.access ? " · " + o.access : (o.kind === "direct-free" ? " · Free" : "");
+    const sa = shortAccess(o.access);
+    const shortAcc = sa ? " · " + sa : (o.kind === "direct-free" ? " · Free" : "");
+    const prov = o.kind === "direct-page" ? "Check " + o.provider : o.provider;
+    const full = prov + fullAcc, label = prov + shortAcc;
+    const cls = "offer-btn " + o.kind;
+    const words = label.split(" ");
+    const last = words.pop() || "";
+    const prefix = words.length ? esc(words.join(" ")) + " " : "";
+    return '<a class="' + cls + '" href="' + esc(o.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(full + " ↗") + '">' +
+      prefix + '<span class="nowrap">' + esc(last) + ' ↗</span></a>';
+  }
   function offerBtnHtml(o, extraCls = "") {
     if (!o) return "";
     const acc = o.access ? " · " + o.access : (o.kind === "direct-free" ? " · Free" : "");
@@ -2542,7 +2585,7 @@ a.note-src { font-weight: 600; text-decoration: underline; text-decoration-color
       santaNoteHtml(it) +
       (badges.length ? '<div class="badges">' + badges.join("") + '</div>' : '') +
       '<div class="card-foot">' +
-        (off ? offerBtnHtml(off) : '<span class="card-meta">Check availability in details</span>') +
+        (off ? cardOfferBtnHtml(off) : '<span class="card-meta">Check availability in details</span>') +
         '<button type="button" class="btn-sm" data-open="' + esc(it.id) + '">Details</button>' +
       '</div>' +
     '</article>';
@@ -2623,7 +2666,7 @@ a.note-src { font-weight: 600; text-decoration: underline; text-decoration-color
         '</div>' +
         '<p class="cd-why">' + esc(d.why) + '</p>' +
         (op ? '<div class="cd-opener">Opener: <button type="button" data-open="' + esc(op.id) + '">' + esc(op.title) + '</button> (' + Math.round(op.runtime || 0) + 'm)</div>' : '') +
-        '<div class="card-foot">' + (off ? offerBtnHtml(off) : '') + '<button type="button" class="btn-sm" data-open="' + esc(it.id) + '">Details</button></div>' +
+        '<div class="card-foot">' + (off ? cardOfferBtnHtml(off) : '') + '<button type="button" class="btn-sm" data-open="' + esc(it.id) + '">Details</button></div>' +
       '</article>';
     }).join("");
 
