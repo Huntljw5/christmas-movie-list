@@ -1,6 +1,6 @@
 # Ultimate Christmas Movie List
 
-Interactive, mobile-friendly catalog of Christmas movies, standalone TV specials, Christmas shorts, TV Christmas episodes, and music, documentary and faith titles.
+V3.0 (853 titles): adds a 25 Days of Christmas Countdown view with four shareable tracks (?view=countdown&track=family|cozy|comedy|grownup), family-night metadata and Kids age / Mood / Audience filters for all 338 TV Christmas episodes, and a social share preview card (og-card.png) with favicon.
 
 Live site: https://huntljw5.github.io/christmas-movie-list/
 
