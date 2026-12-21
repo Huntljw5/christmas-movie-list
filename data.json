@@ -1,5 +1,5 @@
 {
-  "version": "3.4",
+  "version": "3.5",
   "updated": "December 20, 2026",
   "counts": {
     "movies": 327,
@@ -1249,6 +1249,22 @@
   ],
   "editorialShelvesCount": 10,
   "editorialPicksCount": 80,
+  "collectorEditionsV35": 33,
+  "collectorEditionsV35Unmatched": [
+    "Frosty Returns (1992)",
+    "Scrooge (1935)"
+  ],
+  "santaAuditedV35": 257,
+  "santaCountsV35": {
+    "Santa-Safe": 198,
+    "Mild Doubt": 28,
+    "Santa Spoiler": 31
+  },
+  "scareCountsV35": {
+    "Watch-Out for Young Kids": 102,
+    "Mild": 133,
+    "None": 22
+  },
   "items": [
     {
       "tab": "movies",
@@ -1435,7 +1451,16 @@
       "trailerChannel": "Paramount Movies",
       "trailerType": "Official Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Original black-and-white feature. It’s a Wonderful Life, US 4K Ultra HD Combo Pack, on the UHD disc.",
+      "collectorDist": "Paramount Home Media Distribution, 2019",
+      "collectorStream": "On Prime Video look for Black & White and avoid “Abridged” or “condensed ending.” Apple TV lists a 2-hour-10-minute edition under 1947.",
+      "collectorTip": "The standard Blu-ray bundled in this particular set is colorized. For the original picture and the full Pottersville sequence, play the 4K disc.",
+      "collectorEdited": "Prime Video has offered an Abridged edition that skips George’s visit to Pottersville. Colorized editions also circulate.",
+      "collectorSource": "https://www.blu-ray.com/news/?id=25516",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "An adult hits a child early on, and George later considers suicide on a bridge."
     },
     {
       "tab": "movies",
@@ -1661,7 +1686,10 @@
       "moreLikeReason": "Compare three more snowy origin stories for the man who puts presents under the tree.",
       "trailerUrl": "https://www.youtube.com/watch?v=taE3PwurhYM",
       "trailerChannel": "Netflix",
-      "trailerType": "Official Trailer"
+      "trailerType": "Official Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The axe-wielding stranger and a sleigh chase near a cliff may scare younger kids."
     },
     {
       "tab": "movies",
@@ -1902,7 +1930,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=sDdrTIp8mxs",
       "trailerChannel": "Киноконцерн \"Мосфильм\"",
       "trailerType": "Official Trailer (Russian)",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A drunk man wanders into a stranger’s apartment, leading to some heated arguments."
     },
     {
       "tab": "movies",
@@ -2515,7 +2546,10 @@
       "moreLikeReason": "A father’s journey home, a longed-for tree or a servant’s fate can weigh on a whole family at Christmas.",
       "trailerUrl": "https://www.youtube.com/watch?v=AST2-4db4ic",
       "trailerChannel": "Sony Pictures Entertainment",
-      "trailerType": "Official Trailer"
+      "trailerType": "Official Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A fall through the ice and a sister’s illness can be tough for younger viewers."
     },
     {
       "tab": "movies",
@@ -2678,7 +2712,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=wr6N_hZyBCk",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
       "trailerType": "Theatrical Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A villain made of bugs holds Santa captive in a dungeon full of traps."
     },
     {
       "tab": "movies",
@@ -2816,7 +2853,10 @@
       "trailerChannel": "Filmzie",
       "trailerType": "Official Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Loud clanking builds as the door bursts open to reveal Marley’s ghost."
     },
     {
       "tab": "movies",
@@ -3020,7 +3060,16 @@
       "trailerChannel": "Chelsea Rialto Studios",
       "trailerType": "Theatrical Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Complete black-and-white Laurel and Hardy feature. March of the Wooden Soldiers, US MGM DVD, about 77 minutes.",
+      "collectorDist": "Metro-Goldwyn-Mayer, 2008",
+      "collectorStream": "No verified streaming shortcut. The reissue title is also used for shorter copies.",
+      "collectorTip": "The MGM box says March of the Wooden Soldiers even though the disc contains the complete film. Check for Mother Goose opening the book and the cave song.",
+      "collectorEdited": "The shorter Lippert reissue lost Mother Goose’s storybook introduction and Tom-Tom’s cave lullaby to Bo Peep. Colorized copies also circulate.",
+      "collectorSource": "https://chelsearialtostudios.com/toyland/toyland.htm",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The furry Bogeymen invade Toyland before the wooden soldiers fight back."
     },
     {
       "tab": "movies",
@@ -3258,7 +3307,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=FD7ONauhqsg",
       "trailerChannel": "avids | network",
       "trailerType": "Trailer",
-      "streamingUpdatedV34": true
+      "streamingUpdatedV34": true,
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Adults discuss affairs and a former lover’s fatal car crash."
     },
     {
       "tab": "movies",
@@ -3395,7 +3447,16 @@
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
       "trailerType": "Theatrical Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Original black-and-white feature. Miracle on 34th Street, single-disc US Region A Blu-ray with Maureen O’Hara and Edmund Gwenn.",
+      "collectorDist": "Twentieth Century Fox Home Entertainment, 2009",
+      "collectorStream": "No verified streaming option for both the original picture and mono track.",
+      "collectorTip": "The picture is black and white despite the color cover. Choose English Mono (Dolby 2.0) from the audio menu.",
+      "collectorEdited": "A colorized TV edition and a 5.1 remix change the picture and sound. No missing story scene verified for the Fox disc.",
+      "collectorSource": "https://www.theaterbyte.com/miracle-on-34th-street-1947-blu-ray-review/",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Susan’s mother teaches her to doubt Santa, and Kris strikes a man with his cane."
     },
     {
       "tab": "movies",
@@ -3564,7 +3625,10 @@
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
       "trailerType": "Theatrical Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The Halloween costumes and a little girl’s distress about moving may upset younger kids."
     },
     {
       "tab": "movies",
@@ -3889,7 +3953,10 @@
       "trailerChannel": "Sony Pics at Home",
       "trailerType": "Official Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A child nearly drowns while skating, and the family later faces a painful loss."
     },
     {
       "tab": "movies",
@@ -4203,7 +4270,10 @@
       "trailerChannel": "STUDIOCANAL",
       "trailerType": "Official Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Bitter family arguments escalate to a father threatening his sons with a sword."
     },
     {
       "tab": "movies",
@@ -4390,7 +4460,10 @@
       "trailerChannel": "MDB trailers",
       "trailerType": "Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The ghostly visitors and a vision of two starving children can be especially unsettling."
     },
     {
       "tab": "movies",
@@ -4530,7 +4603,16 @@
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
       "trailerType": "Official Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Original black-and-white film with the number intact. Holiday Inn: 80th Anniversary Edition, US 4K Ultra HD + Blu-ray, on the UHD disc.",
+      "collectorDist": "Universal Pictures Home Entertainment, 2022",
+      "collectorStream": "No specific stream verified to retain the number.",
+      "collectorTip": "The warning before the film signals that the scene remains. The separate Reassessing “Abraham” featurette provides historical context.",
+      "collectorEdited": "Some TV prints remove “Abraham,” the Lincoln’s Birthday number featuring Bing Crosby in blackface.",
+      "collectorSource": "https://www.blu-ray.com/movies/Holiday-Inn-4K-Blu-ray/322733/",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "One dance features exploding firecrackers, and the original film includes a blackface number."
     },
     {
       "tab": "movies",
@@ -4735,7 +4817,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=qANokrm8Mcw",
       "trailerChannel": "YouTube Movies",
       "trailerType": "Official Trailer",
-      "streamingUpdatedV34": true
+      "streamingUpdatedV34": true,
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "None",
+      "parentHeadsUp": "A passing joke about a business setback flatly denies that Santa exists."
     },
     {
       "tab": "movies",
@@ -4850,7 +4935,10 @@
       "trailerChannel": "Warner On Demand",
       "trailerType": "Official Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Mom hints that the parents hid a gift, and a gruff store Santa scares Ralphie."
     },
     {
       "tab": "movies",
@@ -4951,7 +5039,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=cT7x4HpCICc",
       "trailerChannel": "Lionsgate Movies",
       "trailerType": "Official Trailer",
-      "streamingUpdatedV34": true
+      "streamingUpdatedV34": true,
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Watch for bullying and a chaotic evacuation after someone shouts fire in church."
     },
     {
       "tab": "movies",
@@ -5569,7 +5660,10 @@
       "trailerChannel": "SecondRunDVD",
       "trailerType": "Restoration Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Animal lovers may want to skip the fox hunt that begins with dogs racing through the snow."
     },
     {
       "tab": "movies",
@@ -5681,7 +5775,10 @@
       "moreLikeReason": "A struggling family gets an unexpected helping hand in these gentle, small-town tearjerkers.",
       "trailerUrl": "https://www.youtube.com/watch?v=rkMc2oSnfDk",
       "trailerChannel": "Hallmark Channel",
-      "trailerType": "Hallmark TV Promo"
+      "trailerType": "Hallmark TV Promo",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Adults arrange a stand-in Santa, and a mother’s overdose puts her children at risk of separation."
     },
     {
       "tab": "movies",
@@ -5881,7 +5978,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=ZT_7rOkvNKU",
       "trailerChannel": "Klokline Cinema",
       "trailerType": "Theatrical Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A woman tearfully recalls the death of a teenage sweetheart."
     },
     {
       "tab": "movies",
@@ -6082,7 +6182,10 @@
       "moreLikeReason": "A lean Christmas makes every small gesture feel like a lavish gift in these family dramas.",
       "trailerUrl": "https://www.youtube.com/watch?v=-v2gRs1nCUw",
       "trailerChannel": "EdsReview",
-      "trailerType": "Unofficial Trailer"
+      "trailerType": "Unofficial Trailer",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A child says the parents invented Santa, and a bus crash raises fears for Dad."
     },
     {
       "tab": "movies",
@@ -6354,7 +6457,16 @@
       "trailerUrl": "https://www.youtube.com/watch?v=pNo-Q0IDJi0",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
       "trailerType": "Theatrical Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Both cuts on The Muppet Christmas Carol: Kermit’s 50th Anniversary Edition, US DVD. Full Screen includes the song. Widescreen is the theatrical cut.",
+      "collectorDist": "Walt Disney Home Entertainment, 2005 (DVD) / Disney+, 2022 (restored extended stream)",
+      "collectorStream": "Disney+ → Extras → The Muppet Christmas Carol (Full Length Version), about 89 minutes. This is the widescreen option with the song in place.",
+      "collectorTip": "For family viewing, choose the full movie in Extras. A standalone song clip won’t put the scene back into the story.",
+      "collectorEdited": "Belle’s “When Love Is Gone” is absent from the original theatrical cut, the Disney+ main feature and the 2012 Blu-ray. It plays within the extended version.",
+      "collectorSource": "https://press.disneyplus.com/news/disney-plus-holiday-collection-with-exclusive-new-originals-and-beloved-holiday-classics",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The silent, hooded Ghost of Christmas Yet to Come may frighten younger Muppet fans."
     },
     {
       "tab": "movies",
@@ -6643,7 +6755,10 @@
       "trailerChannel": "Warner Bros. Classics",
       "trailerType": "Theatrical Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Adults mention a child’s doubts, and an angel says he knows Santa personally."
     },
     {
       "tab": "movies",
@@ -6775,7 +6890,10 @@
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
       "trailerType": "Theatrical Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "An early torpedo attack leaves two sailors stranded on a raft."
     },
     {
       "tab": "movies",
@@ -7144,7 +7262,10 @@
       "moreLikeReason": "Give romance a second shot with another clever twist on time, memory and Christmas wishes.",
       "trailerUrl": "https://www.youtube.com/watch?v=rXfPyGW0VJA",
       "trailerChannel": "Hallmark Channel",
-      "trailerType": "Hallmark TV Preview"
+      "trailerType": "Hallmark TV Preview",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "The main worries are a lost job and a Christmas Eve that keeps repeating."
     },
     {
       "tab": "movies",
@@ -7277,7 +7398,10 @@
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
       "trailerType": "Theatrical Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Marley’s ghost and the nighttime graveyard scene may frighten sensitive children."
     },
     {
       "tab": "movies",
@@ -8013,7 +8137,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=F2vlPkv0tQU",
       "trailerChannel": "Warner Bros. Classics",
       "trailerType": "Theatrical Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The playful banter gives way to murder and gunfire, with little visible blood."
     },
     {
       "tab": "movies",
@@ -8143,7 +8270,16 @@
       "trailerUrl": "https://www.youtube.com/watch?v=4K2C0gcEV3Q",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
       "trailerType": "Theatrical Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Theatrical musical with restored mono. Irving Berlin’s White Christmas, 70th Anniversary 4K Ultra HD + Blu-ray + Digital, US.",
+      "collectorDist": "Paramount Home Media Distribution, 2024",
+      "collectorStream": "No verified stream selector for restored mono.",
+      "collectorTip": "Select English Restored Mono on the UHD. Listen for all four leads singing “Snow” on the train.",
+      "collectorEdited": "A viewer documented a 2008 Lifetime airing missing “Snow” and the train-station arrival. The 5.1 soundtrack is a later remix.",
+      "collectorSource": "https://whysoblu.com/white-christmas-70th-anniversary-4k-uhd-blu-ray-review/",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The opening wartime bombardment includes loud explosions and a collapsing wall."
     },
     {
       "tab": "movies",
@@ -8257,7 +8393,10 @@
       "moreLikeReason": "Slip behind the scenes at the North Pole, where keeping Santa on schedule is a comedy in itself.",
       "trailerUrl": "https://www.youtube.com/watch?v=7tk-WZSqIGQ",
       "trailerChannel": "Sony Pictures Entertainment",
-      "trailerType": "Official Trailer"
+      "trailerType": "Official Trailer",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Gwen asks if Santa is real, and a sleigh stop puts Arthur face to face with growling lions."
     },
     {
       "tab": "movies",
@@ -8377,7 +8516,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=WeNVftiefOE",
       "trailerChannel": "Amblin Entertainment",
       "trailerType": "Theatrical Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The chimney story explicitly gives away the Santa secret, and the creatures attack people."
     },
     {
       "tab": "movies",
@@ -8546,7 +8688,10 @@
         "v:the-christmas-miracle-of-jonathan-toomey:2007",
         "m:the-homecoming-a-christmas-story:1971"
       ],
-      "moreLikeReason": "A child’s stubborn hope carries another family through a Christmas shadowed by loss or worry."
+      "moreLikeReason": "A child’s stubborn hope carries another family through a Christmas shadowed by loss or worry.",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A girl explains why she secretly labeled a donated tree as a gift from Santa."
     },
     {
       "tab": "movies",
@@ -8636,7 +8781,10 @@
       "moreLikeReason": "Keep tissues handy as a child’s needs bring out the generosity of strangers.",
       "trailerUrl": "https://www.youtube.com/watch?v=GIoN0VCDe4c",
       "trailerChannel": "Hallmark Channel",
-      "trailerType": "Hallmark TV Preview"
+      "trailerType": "Hallmark TV Preview",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A little girl’s cancer diagnosis leaves her family afraid she may miss Christmas."
     },
     {
       "tab": "movies",
@@ -8717,7 +8865,10 @@
       "moreLikeReason": "Put the kids in charge for another Christmas caper full of close calls and ingenious escapes.",
       "trailerUrl": "https://www.youtube.com/watch?v=_GSMmXz0bHA",
       "trailerChannel": "Prime Video",
-      "trailerType": "Official Trailer"
+      "trailerType": "Official Trailer",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The opening song identifies Dad as Santa, and a dark chase may frighten younger children."
     },
     {
       "tab": "movies",
@@ -9103,7 +9254,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=gW9wRNqQ_P8",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
       "trailerType": "Theatrical Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Kids suggest parents supply the gifts, and Buddy fights a store Santa before belief wins out."
     },
     {
       "tab": "movies",
@@ -9291,7 +9445,10 @@
       ],
       "moreLikeReason": "Going home for Christmas gets complicated when the family takes a keen interest in who’s dating whom.",
       "trailerUrl": "https://www.youtube.com/watch?v=VDAqYCOsITc",
-      "trailerChannel": "Lifetime"
+      "trailerChannel": "Lifetime",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "None",
+      "parentHeadsUp": "Adults recruit a stand-in to play Santa for children at a holiday breakfast."
     },
     {
       "tab": "movies",
@@ -9413,7 +9570,10 @@
       "moreLikeReason": "Listen to another grown-up looking back on a childhood Christmas full of mischief and longing.",
       "trailerUrl": "https://www.youtube.com/watch?v=bp6zLE67OU4",
       "trailerChannel": "YouTube Movies",
-      "trailerType": "Official Trailer (Sign-In Required)"
+      "trailerType": "Official Trailer (Sign-In Required)",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Grandpa reassures a boy about Father Christmas and recalls a brief fire scare."
     },
     {
       "tab": "movies",
@@ -9485,7 +9645,10 @@
       "moreLikeReason": "A radio shift, a seaside outing or a shopping trip turns into a master class in deadpan disaster.",
       "trailerUrl": "https://www.youtube.com/watch?v=8CZZO9CAcl4",
       "trailerChannel": "Video Boom",
-      "trailerType": "Fan-Made Trailer"
+      "trailerType": "Fan-Made Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Masked men attack an ice cream van with crowbars in a scene played for laughs."
     },
     {
       "tab": "movies",
@@ -9559,7 +9722,10 @@
       "moreLikeReason": "Snow piles up, plans fall apart and the unlikeliest helpers get to save the day in these animated towns.",
       "trailerUrl": "https://www.youtube.com/watch?v=SiCTXSwqzkw",
       "trailerChannel": "Netflix",
-      "trailerType": "Official Trailer"
+      "trailerType": "Official Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Santa braves a blizzard, and the search for a missing little girl gets tense."
     },
     {
       "tab": "movies",
@@ -9678,7 +9844,10 @@
       "moreLikeReason": "Meet the man behind Scrooge, then watch how much a new actor can change that famous scowl.",
       "trailerUrl": "https://www.youtube.com/watch?v=nx3ctBjG6yI",
       "trailerChannel": "Bleecker Street",
-      "trailerType": "Official Trailer"
+      "trailerType": "Official Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The chained ghost and flashbacks to Dickens working in a grim factory may frighten younger kids."
     },
     {
       "tab": "movies",
@@ -10180,7 +10349,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=nsJxyUvkB_E",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
       "trailerType": "Theatrical Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "An early mugging leaves a man on the tracks as a train approaches."
     },
     {
       "tab": "movies",
@@ -10685,7 +10857,10 @@
       "moreLikeReason": "See what it takes to be a winter legend when even Santa and Jack Frost have something to prove.",
       "trailerUrl": "https://www.youtube.com/watch?v=aPLiBxhoug0",
       "trailerChannel": "Universal Kids",
-      "trailerType": "Official Trailer"
+      "trailerType": "Official Trailer",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Children lose faith in the Guardians, and Pitch turns dreams into terrifying black horses."
     },
     {
       "tab": "movies",
@@ -10758,7 +10933,10 @@
       "moreLikeReason": "Follow another young adventurer or gifted toymaker into a snowy world where presents have a history.",
       "trailerUrl": "https://www.youtube.com/watch?v=aFI_aiidke0",
       "trailerChannel": "Netflix",
-      "trailerType": "Official Trailer"
+      "trailerType": "Official Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A frightening cliff scene and the loss of a parent make this Santa origin story intense."
     },
     {
       "tab": "movies",
@@ -10853,7 +11031,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=rzBQzMV4F6c",
       "trailerChannel": "Warner Bros. Classics",
       "trailerType": "Official Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Adults identify who bought the toy train that came with a note signed by Santa."
     },
     {
       "tab": "movies",
@@ -10935,7 +11116,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=Yfmrf8NcZyU",
       "trailerChannel": "W. David Lindholm",
       "trailerType": "Theatrical Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The comedy starts with a baby left on an orphanage doorstep."
     },
     {
       "tab": "movies",
@@ -11023,7 +11207,10 @@
       ],
       "moreLikeReason": "Revisit Ralphie’s neighborhood or chase another must-have gift on a trip back to childhood Christmases.",
       "trailerUrl": "https://www.youtube.com/watch?v=mZILRPjsaew",
-      "trailerChannel": "Warner Bros."
+      "trailerChannel": "Warner Bros.",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Parents shop for the toys on their children’s wish lists while the family grieves Grandpa."
     },
     {
       "tab": "movies",
@@ -11118,7 +11305,16 @@
       "trailerUrl": "https://www.youtube.com/watch?v=EDWxqmEBG_s",
       "trailerChannel": "Paramount Movies",
       "trailerType": "Official Anniversary Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "For the overture and the Hell sequence, Scrooge, US widescreen DVD starring Albert Finney.",
+      "collectorDist": "Paramount, 2003 (DVD)",
+      "collectorStream": "No stream verified with the overture and the full Hell sequence.",
+      "collectorTip": "Pick the 2003 DVD if the opening music matters to you. Look for Alec Guinness returning as Marley in Hell.",
+      "collectorEdited": "Syndicated TV prints cut Scrooge’s visit to Hell with Marley. The 2011 Paramount Blu-ray keeps that scene but omits the overture.",
+      "collectorSource": "https://www.dvdtalk.com/reviews/7770/scrooge-1970/",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Children spot Scrooge under the Father Christmas costume, and a trip to hell may scare little ones."
     },
     {
       "tab": "movies",
@@ -11347,7 +11543,10 @@
       "moreLikeReason": "A winter travel snag brings strangers close enough for sparks to fly.",
       "trailerUrl": "https://www.youtube.com/watch?v=P7rP2xvaOKU",
       "trailerChannel": "Lifetime",
-      "trailerType": "Official Trailer"
+      "trailerType": "Official Trailer",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "One adult flatly denies Santa exists, even though the innkeepers hint at Christmas magic."
     },
     {
       "tab": "movies",
@@ -11567,7 +11766,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=cvXyEiIoH2c",
       "trailerChannel": "Miramax",
       "trailerType": "Official Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Save this one for adults because the fake Santa’s scenes include sex, profanity and violence."
     },
     {
       "tab": "movies",
@@ -11668,7 +11870,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=bjP4s7UUnK8",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
       "trailerType": "Theatrical Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "A stalled elevator scene plays for laughs, and the grown-up romance drives the story."
     },
     {
       "tab": "movies",
@@ -11760,7 +11965,16 @@
       "trailerUrl": "https://www.youtube.com/watch?v=jEDaVHmw7r4",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
       "trailerType": "Theatrical Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Full theatrical feature. Home Alone: 30th Anniversary Edition, US 4K Ultra HD + Blu-ray + Digital. The earlier US Home Alone Blu-ray offers Dolby Surround.",
+      "collectorDist": "20th Century Studios / Disney, 2020 (UHD) / 20th Century Fox Home Entertainment, 2008 (Blu-ray)",
+      "collectorStream": "Disney+ lists the feature separately from TV airings. No original stereo selector verified there.",
+      "collectorTip": "Choose the 2008 Blu-ray for English Dolby Surround. The 2020 UHD offers 5.1 and the higher-resolution picture.",
+      "collectorEdited": "A documented TBS cut removes about six minutes across 14 trims, including suitcase dialogue and the warning to Fuller about soda.",
+      "collectorSource": "https://www.highdefwatch.com/post/fox-favorite-home-alone-30th-anniversary-edition-makes-it-to-4k-uhd",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Kevin calls the local Santa a helper, and the burglars’ threats and painful traps can feel real."
     },
     {
       "tab": "movies",
@@ -11872,7 +12086,16 @@
       "trailerUrl": "https://www.youtube.com/watch?v=tLVd4ipC5Lc",
       "trailerChannel": "Warner Bros. Rewind",
       "trailerType": "Theatrical Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "US theatrical version. National Lampoon’s Christmas Vacation, 4K Ultra HD + Blu-ray + Digital, on the US UHD disc.",
+      "collectorDist": "Warner Bros. Home Entertainment, 2022",
+      "collectorStream": "No verified stream selector for the original mix or UK dialogue change.",
+      "collectorTip": "Choose the US PG-13 release. Select Original Stereo (DTS-HD MA 2.0) for the original audio presentation.",
+      "collectorEdited": "The UK PG edit, including the 2003 Region 2 DVD, substitutes “dancing” for the profanity in Clark’s Danny Kaye line.",
+      "collectorSource": "https://ultrahd.highdefdigest.com/109280/nationallampoonschristmasvacation4kultrahdbluray.html",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Ruby Sue repeats a blunt claim about Santa being made up, and a pet dies in a sudden electrical gag."
     },
     {
       "tab": "movies",
@@ -11953,7 +12176,10 @@
       "moreLikeReason": "Old Hollywood gives its schemers a chance to do a good deed almost by accident.",
       "trailerUrl": "https://www.youtube.com/watch?v=eWM1o42mhVQ",
       "trailerChannel": "HuntleyFilmArchives",
-      "trailerType": "Archival Trailer"
+      "trailerType": "Archival Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Crooks dress as sidewalk Santas to collect money, and gangsters make threats."
     },
     {
       "tab": "movies",
@@ -12132,7 +12358,10 @@
       ],
       "moreLikeReason": "A newcomer shakes up a busy household and makes an excellent case for finding time for romance.",
       "trailerUrl": "https://www.youtube.com/watch?v=ZB97CnVDGvE",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A boy repeats a claim that Santa isn’t real, and an adult fakes a rooftop visit."
     },
     {
       "tab": "movies",
@@ -12558,7 +12787,10 @@
       "moreLikeReason": "Time travel turns the history of a beautiful old home or seaside town into a very personal love story.",
       "trailerUrl": "https://www.youtube.com/watch?v=cxnKuP0xLSY",
       "trailerChannel": "Hallmark Channel",
-      "trailerType": "Hallmark TV Preview"
+      "trailerType": "Hallmark TV Preview",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The time-travel romance includes sad news about an actor’s death."
     },
     {
       "tab": "movies",
@@ -12637,7 +12869,10 @@
       ],
       "moreLikeReason": "Keep the living room concert going with stars who bring plenty of comic timing to their Christmas songs.",
       "trailerUrl": "https://www.youtube.com/watch?v=oOOdswIJJYU",
-      "trailerChannel": "Disney Plus"
+      "trailerChannel": "Disney Plus",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A plane crash and a wolf attack put the brothers in danger during their magical trip home."
     },
     {
       "tab": "movies",
@@ -12717,7 +12952,10 @@
       "moreLikeReason": "In these winter fairy tales, a little enchantment can help with a quest or make it twice as tricky.",
       "trailerUrl": "https://www.youtube.com/watch?v=tvLUn2kVnQE",
       "trailerChannel": "PeterShop.com - Russian Movie",
-      "trailerType": "Trailer"
+      "trailerType": "Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A blacksmith rides the devil through the sky in this live-action folktale."
     },
     {
       "tab": "movies",
@@ -12820,7 +13058,10 @@
       "moreLikeReason": "Look for the people putting on a show when the rich and the broke cross paths at Christmas.",
       "trailerUrl": "https://www.youtube.com/watch?v=TL9cIQhEJqU",
       "trailerChannel": "Unseen Trailers",
-      "trailerType": "Original Trailer"
+      "trailerType": "Original Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Gangsters kidnap reporters, though the film plays the mix-up for laughs."
     },
     {
       "tab": "movies",
@@ -12911,7 +13152,10 @@
       ],
       "moreLikeReason": "An unexpected detour makes the journey home for Christmas the most romantic part of the trip.",
       "trailerUrl": "https://www.youtube.com/watch?v=MErV93NjgDs",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Passengers lose contact with the outside world when their train gets stuck in the snow."
     },
     {
       "tab": "movies",
@@ -12988,7 +13232,10 @@
         "m:the-dead:1987",
         "m:the-lion-in-winter:1968"
       ],
-      "moreLikeReason": "Listen for what goes unsaid as a formal family gathering slowly gives way to uncomfortable truths."
+      "moreLikeReason": "Listen for what goes unsaid as a formal family gathering slowly gives way to uncomfortable truths.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Family arguments include talk of a young child’s death and a mother’s drinking."
     },
     {
       "tab": "movies",
@@ -13092,7 +13339,13 @@
       "moreLikeReason": "Hop between households for a whole town’s worth of crushes, heartbreaks and Christmas reunions.",
       "trailerUrl": "https://www.youtube.com/watch?v=r3mJrSA1x5s",
       "trailerChannel": "STUDIOCANAL",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "UK soundtrack on Love Actually, 2009 US Blu-ray. North American soundtrack on Love Actually: 10th Anniversary Edition, 2013 US Blu-ray.",
+      "collectorDist": "Universal Studios Home Entertainment, 2009 and 2013",
+      "collectorStream": "Listen at about 1:04:04 to identify a stream’s mix. No regional soundtrack switch verified.",
+      "collectorTip": "Listen for Sugababes’ “Too Lost in You” on the 2009 disc and Kelly Clarkson’s “The Trouble with Love Is” on the 2013 disc. The office party is the easiest place to check.",
+      "collectorEdited": "The UK and North American theatrical releases have different songs at the office party and in the credits. Both are original regional versions.",
+      "collectorSource": "https://bluray.highdefdigest.com/10086/love_actually_10th.html"
     },
     {
       "tab": "movies",
@@ -13181,7 +13434,10 @@
       "moreLikeReason": "A spy, a superhero and an airport agent each race to foil a plot hiding behind the holiday rush.",
       "trailerUrl": "https://www.youtube.com/watch?v=dOLq5Rg9N-c",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The PG rating covers gunfire, car crashes and an especially upsetting ending."
     },
     {
       "tab": "movies",
@@ -13359,7 +13615,10 @@
       ],
       "moreLikeReason": "A kid’s impossible wish list suddenly makes perfect sense when you remember your own favorite toy.",
       "trailerUrl": "https://www.youtube.com/watch?v=CI-YWRK0VPo",
-      "trailerChannel": "Warner Bros."
+      "trailerChannel": "Warner Bros.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A girl asks her parents for a gift after Santa let her down, and a falling TV injures a dog."
     },
     {
       "tab": "movies",
@@ -13439,7 +13698,10 @@
       ],
       "moreLikeReason": "Make it a musical night with elaborate sets, big voices and a little help for someone losing hope.",
       "trailerUrl": "https://www.youtube.com/watch?v=aYPUYVgwLWY",
-      "trailerChannel": "Netflix"
+      "trailerChannel": "Netflix",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Children fleeing a factory fire have to get past spinning blades."
     },
     {
       "tab": "movies",
@@ -13590,7 +13852,10 @@
       ],
       "moreLikeReason": "See how an ordinary boy or a solitary craftsman might grow into the Santa everyone knows.",
       "trailerUrl": "https://www.youtube.com/watch?v=w7myK0W0vPY",
-      "trailerChannel": "Snapper Films"
+      "trailerChannel": "Snapper Films",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "This Santa origin story opens with young Nikolas losing his parents and baby sister."
     },
     {
       "tab": "movies",
@@ -13769,7 +14034,10 @@
         "h:toy-tinkers:1949"
       ],
       "moreLikeReason": "Mickey’s circle of friends can turn a familiar Christmas ritual into a full-scale cartoon emergency.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "In the middle story, Pete calls Santa a myth and Max catches his dad in the suit."
     },
     {
       "tab": "movies",
@@ -14195,7 +14463,13 @@
       "moreLikeReason": "Listen for the next creak upstairs in these vintage horror films that turn Christmas rituals sinister.",
       "trailerUrl": "https://www.youtube.com/watch?v=k6JuJHmVsh4",
       "trailerChannel": "ScreamFactoryTV",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Restored original mix. Black Christmas [Collector’s Edition], US 4K UHD + Blu-ray, directed by Bob Clark.",
+      "collectorDist": "Scream Factory / Shout! Factory, 2022",
+      "collectorStream": "No stream verified with the specific 2022 mono restoration.",
+      "collectorTip": "Check the packaging for the 2022 mono restoration and choose DTS-HD MA 2.0 mono. This edition also repairs the 5.1 mix.",
+      "collectorEdited": "Some UK screenings shortened the obscene calls. An earlier 5.1 mix lost dialogue, effects and music, and the initial 2016 Blu-ray had distorted mono.",
+      "collectorSource": "https://gruv.com/collections/shout-factory-all/products/black-christmas-collectors-edition-uhd-_1000821522"
     },
     {
       "tab": "movies",
@@ -14406,7 +14680,10 @@
         "m:christmas-getaway:2017",
         "m:the-most-wonderful-time-of-the-year:2008"
       ],
-      "moreLikeReason": "An extra pair of hands around the house can be the start of a very promising Christmas romance."
+      "moreLikeReason": "An extra pair of hands around the house can be the start of a very promising Christmas romance.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A boy asks Santa for time with his busy dad after his mother’s death."
     },
     {
       "tab": "movies",
@@ -14496,7 +14773,10 @@
       ],
       "moreLikeReason": "Golden Age stars juggle crushes and rivals against a backdrop of dances, dates and holiday music.",
       "trailerUrl": "https://www.youtube.com/watch?v=44fK6FXSzcw",
-      "trailerChannel": "Rotten Tomatoes Classic Trailers"
+      "trailerChannel": "Rotten Tomatoes Classic Trailers",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Andy worries about his seriously ill grandmother amid the Christmas dance plans."
     },
     {
       "tab": "movies",
@@ -14640,7 +14920,10 @@
         "m:a-child-s-christmas-in-wales:1987",
         "m:the-house-without-a-christmas-tree:1972"
       ],
-      "moreLikeReason": "Small rituals loom large in these tender memories of childhood Christmases before the age of television."
+      "moreLikeReason": "Small rituals loom large in these tender memories of childhood Christmases before the age of television.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Buddy faces a tearful goodbye when his family decides to send him to military school."
     },
     {
       "tab": "movies",
@@ -14741,7 +15024,10 @@
       ],
       "moreLikeReason": "Travel between Christmases decades apart to see which old-fashioned gestures still work on a date.",
       "trailerUrl": "https://www.youtube.com/watch?v=0V4s-WVU14w",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A character remembers the first Christmas after losing a father at age 13."
     },
     {
       "tab": "movies",
@@ -14859,7 +15145,10 @@
       "moreLikeReason": "A little animal or a cherished wish gives a determined child a reason to brave a difficult Christmas.",
       "trailerUrl": "https://www.youtube.com/watch?v=_zWL0DcRrsw",
       "trailerChannel": "Amazon MGM Studios",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A friend questions Santa, and Jessica fears her father will shoot the injured reindeer."
     },
     {
       "tab": "movies",
@@ -14931,7 +15220,10 @@
       ],
       "moreLikeReason": "Santa’s in a jam, and his unlikely rescue crew has a whole holiday riding on its next move.",
       "trailerUrl": "https://www.youtube.com/watch?v=YaeDa_Uempk",
-      "trailerChannel": "Netflix"
+      "trailerChannel": "Netflix",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Teddy teases his sister about believing in Santa, and a sleigh crash adds to the scares."
     },
     {
       "tab": "movies",
@@ -15210,7 +15502,10 @@
       ],
       "moreLikeReason": "A film set, a stage or a small-town job leaves room for romance away from the big city.",
       "trailerUrl": "https://www.youtube.com/watch?v=5wj6jKxNcmk",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A little girl talks about her mother going to heaven when she was younger."
     },
     {
       "tab": "movies",
@@ -15400,7 +15695,10 @@
       ],
       "moreLikeReason": "From a church choir to a sold-out concert, music brings two people together just in time for Christmas.",
       "trailerUrl": "https://www.youtube.com/watch?v=z74O1MIn6Bk",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A dad plays Santa at an office party for adults, and the story touches on adoption."
     },
     {
       "tab": "movies",
@@ -15502,7 +15800,10 @@
       ],
       "moreLikeReason": "A borrowed identity or a cover story gets considerably harder to keep up once romance enters the picture.",
       "trailerUrl": "https://www.youtube.com/watch?v=aouKVBdA6XQ",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Twin sisters trade places and remember their late mother through her Christmas gifts."
     },
     {
       "tab": "movies",
@@ -15725,7 +16026,10 @@
       "moreLikeReason": "Unexpected childcare duty turns even the best-laid adult plans upside down in these gentle comedies.",
       "trailerUrl": "https://www.youtube.com/watch?v=7waiQkKDGD4",
       "trailerChannel": "Hallmark Channel",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A baby left at a fire station finds care with three brothers."
     },
     {
       "tab": "movies",
@@ -15805,7 +16109,10 @@
       ],
       "moreLikeReason": "Matchmaking relatives and pretend relationships keep the real sparks just below the surface.",
       "trailerUrl": "https://www.youtube.com/watch?v=kCQxxqdowOg",
-      "trailerChannel": "Netflix"
+      "trailerChannel": "Netflix",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Someone mentions a man dying in a fall while hanging Christmas lights."
     },
     {
       "tab": "movies",
@@ -16083,7 +16390,10 @@
       ],
       "moreLikeReason": "Spend the evening in royal company as a Christmas romance upends centuries of palace etiquette.",
       "trailerUrl": "https://www.youtube.com/watch?v=oRZf8-SoQ6I",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A young princess misses her late mother and worries about being sent away."
     },
     {
       "tab": "movies",
@@ -16287,7 +16597,10 @@
       "moreLikeReason": "A little interference from the other side gives these earthly romances an extra spark.",
       "trailerUrl": "https://www.youtube.com/watch?v=q0K8wsyql2A",
       "trailerChannel": "MVD Entertainment Group",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Three friends return as ghosts after a fatal plane crash."
     },
     {
       "tab": "movies",
@@ -16386,7 +16699,10 @@
       ],
       "moreLikeReason": "Watch a group of charming opportunists talk their way into the most unlikely Christmas celebrations.",
       "trailerUrl": "https://www.youtube.com/watch?v=COGLBSB7Fwg",
-      "trailerChannel": "Paramount Movies Digital"
+      "trailerChannel": "Paramount Movies Digital",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A joke about losing faith in Santa and fatal snakebites make this a dark comedy."
     },
     {
       "tab": "movies",
@@ -16777,7 +17093,10 @@
       ],
       "moreLikeReason": "A stray cat or a kid in need of care can do more for a budding romance than any matchmaker.",
       "trailerUrl": "https://www.youtube.com/watch?v=Z-JAvnLoCLw",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A firefighter recalls being trapped in a burning bedroom as a child."
     },
     {
       "tab": "movies",
@@ -16891,7 +17210,10 @@
       "moreLikeReason": "Let the kids weigh the evidence for Santa, from a mysterious train to a reindeer in the barn.",
       "trailerUrl": "https://www.youtube.com/watch?v=leDD6Y-Nyqg",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A mother and daughter doubt Santa, and a man goads Kris into striking him with a cane."
     },
     {
       "tab": "movies",
@@ -16993,7 +17315,10 @@
       ],
       "moreLikeReason": "A missing keepsake, a family clue or a stranger’s kindness gives a struggling family a fresh start.",
       "trailerUrl": "https://www.youtube.com/watch?v=TDFF5IIJOHU",
-      "trailerChannel": "Hallmark Mystery"
+      "trailerChannel": "Hallmark Mystery",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A heart attack, threatened eviction and a custody dispute may worry sensitive kids."
     },
     {
       "tab": "movies",
@@ -17085,7 +17410,16 @@
       "moreLikeReason": "Who gets to wear the red suit, and how do you convince the world you’re the real thing?",
       "trailerUrl": "https://www.youtube.com/watch?v=Bx8FX7etF_8",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "No uncut modern US disc or stream verified. Seek the first US pressing of The Santa Clause, VHS #3633, for the theatrical dialogue.",
+      "collectorDist": "Walt Disney Home Video, 1995 (VHS)",
+      "collectorStream": "No verified streaming workaround for the exchange.",
+      "collectorTip": "Ask the seller to check the early drop-off scene. Later tapes can lack the joke even when the case looks right.",
+      "collectorEdited": "Later copies, including the Widescreen Special Edition DVD, The Complete 3-Movie Collection Blu-ray and Disney+, cut Scott’s joke about the phone number Laura hands him.",
+      "collectorSource": "https://geektyrant.com/news/the-santa-clause-and-the-1-800-spank-me-controversy-a-joke-that-backfired-big-time",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Adults repeat a schoolkid’s claim that Santa isn’t real before Santa falls from the roof."
     },
     {
       "tab": "movies",
@@ -17496,7 +17830,13 @@
       "moreLikeReason": "Keep the gore and the punch lines coming as Christmas turns into a fight for survival.",
       "trailerUrl": "https://www.youtube.com/watch?v=IGLmeXEBZm4",
       "trailerChannel": "Shudder",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Anna and the Apocalypse Double Disc Edition, UK Blu-ray. Disc 1 has the UK theatrical cut and Disc 2 has the Extended Cut with the duet.",
+      "collectorDist": "Second Sight Films, 2019 (UK)",
+      "collectorStream": "No verified stream selector for both cuts.",
+      "collectorTip": "A disc review confirms region-free playback. Choose Disc 2 (108 minutes) for the extra music or Disc 1 (97 minutes) for the UK theatrical arrangement.",
+      "collectorEdited": "The shorter US cut trims music. The international theatrical and extended versions differ too, including a duet between Savage and Anna’s father in the longer cut.",
+      "collectorSource": "https://www.thebigmoviehouse.com/2019/12/anna-and-apocalypse-2018.html"
     },
     {
       "tab": "movies",
@@ -17598,7 +17938,10 @@
       ],
       "moreLikeReason": "A holiday trip gives a busy professional a chance to fall for someone far from home.",
       "trailerUrl": "https://www.youtube.com/watch?v=QpcpZ_AHy8M",
-      "trailerChannel": "Hybrid LLC"
+      "trailerChannel": "Hybrid LLC",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A reindeer sprains an ankle, and a father needs medical attention for chest pain."
     },
     {
       "tab": "movies",
@@ -17761,7 +18104,10 @@
         "e:m-a-s-h:death-takes-a-holiday:1980",
         "e:m-a-s-h:dear-sis:1978"
       ],
-      "moreLikeReason": "A brief act of mercy takes on enormous weight for people spending Christmas at war."
+      "moreLikeReason": "A brief act of mercy takes on enormous weight for people spending Christmas at war.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A soldier jokingly hands out gifts as Santa amid a tense wartime standoff that threatens a mother."
     },
     {
       "tab": "movies",
@@ -17854,7 +18200,10 @@
       "moreLikeReason": "See Bethlehem through the eyes of Mary, Joseph and a shepherd called away from his flock.",
       "trailerUrl": "https://www.youtube.com/watch?v=UiSfup00uZY",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The opening shows soldiers forcing their way into homes to hunt for babies."
     },
     {
       "tab": "movies",
@@ -17943,7 +18292,10 @@
       ],
       "moreLikeReason": "A ghost, a time traveler or a snowman makes an unlikely but irresistible Christmas date.",
       "trailerUrl": "https://www.youtube.com/watch?v=JrwC1NdRZw8",
-      "trailerChannel": "MarVista Entertainment"
+      "trailerChannel": "MarVista Entertainment",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The ghost story includes a fatal blow to the head and blood in the snow."
     },
     {
       "tab": "movies",
@@ -18186,7 +18538,10 @@
       ],
       "moreLikeReason": "When Santa gets in a jam far from the workshop, he has to recruit some unlikely local help.",
       "trailerUrl": "https://www.youtube.com/watch?v=_2EFmDpNqd8",
-      "trailerChannel": "Warner Bros. UK & Ireland"
+      "trailerChannel": "Warner Bros. UK & Ireland",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Dad doubts Santa at first, and prison intimidation and police chases may unsettle little ones."
     },
     {
       "tab": "movies",
@@ -18624,7 +18979,10 @@
       "moreLikeReason": "An angel drops in just as a family starts to buckle under the weight of everyday worries.",
       "trailerUrl": "https://www.youtube.com/watch?v=TYcvQTNG_7E",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A store robbery includes a gunshot through a window, and a neighborhood boy is blamed."
     },
     {
       "tab": "movies",
@@ -18811,7 +19169,10 @@
         "m:holiday-affair:1949",
         "m:three-wise-men-and-a-baby:2022"
       ],
-      "moreLikeReason": "Add a baby or a little boy to the mix and watch the grown-ups scramble to sort out their love lives."
+      "moreLikeReason": "Add a baby or a little boy to the mix and watch the grown-ups scramble to sort out their love lives.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "An abandoned baby and an argument over who gets to keep him may worry sensitive children."
     },
     {
       "tab": "movies",
@@ -19093,7 +19454,10 @@
       ],
       "moreLikeReason": "Try another chance meeting in New York or watch a dancer race to put on her own Christmas show.",
       "trailerUrl": "https://www.youtube.com/watch?v=QdGiO-zZC_o",
-      "trailerChannel": "Netflix"
+      "trailerChannel": "Netflix",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A concert features a costumed Santa, and a woman uses pepper spray in a separate scene."
     },
     {
       "tab": "movies",
@@ -19512,7 +19876,10 @@
       ],
       "moreLikeReason": "One twist of fate puts the wrong people in exactly the right place for a holiday romance.",
       "trailerUrl": "https://www.youtube.com/watch?v=G5u8oySXNTk",
-      "trailerChannel": "Prime Video"
+      "trailerChannel": "Prime Video",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A car hits a pedestrian, who goes to the hospital with memory loss."
     },
     {
       "tab": "movies",
@@ -19624,7 +19991,10 @@
       "moreLikeReason": "Head north for a magical adventure that gives kids a peek at Santa’s world.",
       "trailerUrl": "https://www.youtube.com/watch?v=f0oyHtZiJJs",
       "trailerChannel": "Warner Bros. Entertainment",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The boy’s doubts give way to belief after some eerie puppets and a wild ride across ice."
     },
     {
       "tab": "movies",
@@ -20050,7 +20420,10 @@
       ],
       "moreLikeReason": "Playing along with a romantic misunderstanding gets trickier once the whole family gets involved.",
       "trailerUrl": "https://www.youtube.com/watch?v=D7_YphNOzyE",
-      "trailerChannel": "Mill Creek Entertainment"
+      "trailerChannel": "Mill Creek Entertainment",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "Two adults pretend to be a couple to get through a family visit."
     },
     {
       "tab": "movies",
@@ -20161,7 +20534,16 @@
       "moreLikeReason": "For a mischievous scare, try a Christmas where the monsters get some of the best jokes.",
       "trailerUrl": "https://www.youtube.com/watch?v=dpG4UfhgR1Y",
       "trailerChannel": "Universal Pictures",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "For the restored scenes, Krampus: The Naughty Cut [Collector’s Edition], US 4K UHD + Blu-ray. For the theatrical film, Krampus, US Blu-ray Combo Pack.",
+      "collectorDist": "Scream Factory / Shout! Factory, 2021 (Naughty Cut) / Universal Pictures Home Entertainment, 2016 (theatrical)",
+      "collectorStream": "No verified stream selector for both cuts.",
+      "collectorTip": "Choose the Scream Factory set for the longer edit. It omits the original theatrical version, so keep the Universal disc if you want both.",
+      "collectorEdited": "Dialogue and scenes were trimmed for the PG-13 release. The Naughty Cut brings back stronger language and material such as Max offering his cousins Halloween candy.",
+      "collectorSource": "https://bloody-disgusting.com/reviews/3694900/review-krampus-naughty-cut-belongs-santas-nice-list/",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A boy repeats a claim that Santa was invented to sell soda before a monster terrorizes the family."
     },
     {
       "tab": "movies",
@@ -20365,7 +20747,10 @@
       "moreLikeReason": "Root for the underdogs in a vintage Christmas comedy where a little ingenuity goes a long way.",
       "trailerUrl": "https://www.youtube.com/watch?v=jnGUF_n4-Uc",
       "trailerChannel": "Filmzie",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The dancing squirrel comedy takes a sharp turn when a house catches fire."
     },
     {
       "tab": "movies",
@@ -20465,7 +20850,10 @@
       ],
       "moreLikeReason": "A touch of Christmas magic reaches a family dealing with troubles that feel painfully real.",
       "trailerUrl": "https://www.youtube.com/watch?v=tIXv3LwHE2c",
-      "trailerChannel": "Jawwy TV Home"
+      "trailerChannel": "Jawwy TV Home",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Kids ask who buys the gifts before a shooting and a car crash that puts two children in a river."
     },
     {
       "tab": "movies",
@@ -20625,7 +21013,10 @@
       ],
       "moreLikeReason": "Trade the usual sleigh ride for a rescue mission packed with chases and close calls.",
       "trailerUrl": "https://www.youtube.com/watch?v=U8XH3W0cMss",
-      "trailerChannel": "Amazon MGM Studios"
+      "trailerChannel": "Amazon MGM Studios",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A boy shows kids hidden gifts to disprove Santa, and menacing snowmen attack later."
     },
     {
       "tab": "movies",
@@ -20773,7 +21164,10 @@
         "m:the-nightmare-before-christmas:1993"
       ],
       "moreLikeReason": "Where else can an organ, a snowman, a frog and a skeleton get a chance to sing at Christmas?",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The Beast’s rage and a near-drowning under the ice can be frightening despite the G rating."
     },
     {
       "tab": "movies",
@@ -20935,7 +21329,10 @@
       "moreLikeReason": "Compare two more Scrooges or see Jim Carrey give the Grinch an equally spectacular temper.",
       "trailerUrl": "https://www.youtube.com/watch?v=_fYOIO84eV4",
       "trailerChannel": "Disney UK",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The Ghost of Christmas Yet to Come sends Scrooge tumbling down a flight of stairs."
     },
     {
       "tab": "movies",
@@ -21116,7 +21513,10 @@
       "moreLikeReason": "Visit Whoville again or watch a reluctant postman and a famous miser warm to the season.",
       "trailerUrl": "https://www.youtube.com/watch?v=vjnqABgxfO0",
       "trailerChannel": "Illumination",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The Grinch dresses as Santa, and a flashback shows his lonely childhood in an orphanage."
     },
     {
       "tab": "movies",
@@ -21293,7 +21693,10 @@
       ],
       "moreLikeReason": "A brush with royalty turns an ordinary Christmas into a fairy-tale courtship.",
       "trailerUrl": "https://www.youtube.com/watch?v=tG4Fbj1B1bY",
-      "trailerChannel": "Netflix"
+      "trailerChannel": "Netflix",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A fall from a horse leads to a brief, tense encounter with a wolf."
     },
     {
       "tab": "movies",
@@ -21373,7 +21776,10 @@
       ],
       "moreLikeReason": "An elf in Manhattan or a rookie in the red suit brings North Pole family problems into the real world.",
       "trailerUrl": "https://www.youtube.com/watch?v=UwJmCWASt-s",
-      "trailerChannel": "Disney Australia & New Zealand"
+      "trailerChannel": "Disney Australia & New Zealand",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A child doubts Santa, and the family talks about the death of Noelle’s dad, the previous Santa."
     },
     {
       "tab": "movies",
@@ -21445,7 +21851,10 @@
       ],
       "moreLikeReason": "A borrowed identity or a palace job lets an ordinary woman try on a very different life.",
       "trailerUrl": "https://www.youtube.com/watch?v=-WBhj57fHeI",
-      "trailerChannel": "Netflix"
+      "trailerChannel": "Netflix",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "The balcony fall is a quick gag with a soft landing in the snow."
     },
     {
       "tab": "movies",
@@ -21537,7 +21946,10 @@
       "moreLikeReason": "From the Grinch to Scrooge to Santa’s brother, these Christmas grouches steal every scene.",
       "trailerUrl": "https://www.youtube.com/watch?v=YQV5Pr7pWtM",
       "trailerChannel": "Universal Pictures At Home",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The live-action Grinch nearly lets a package sorter crush Cindy Lou."
     },
     {
       "tab": "movies",
@@ -21616,7 +22028,10 @@
       ],
       "moreLikeReason": "A fancy title is just one more complication when you find yourself falling for a duke or prince.",
       "trailerUrl": "https://www.youtube.com/watch?v=T_JbFba2i6s",
-      "trailerChannel": "Netflix"
+      "trailerChannel": "Netflix",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "An author jokes about ways to kill off a fictional character in an otherwise gentle romance."
     },
     {
       "tab": "movies",
@@ -21716,7 +22131,10 @@
       ],
       "moreLikeReason": "Follow a little donkey to Bethlehem, then see the same bright star through the eyes of the Magi.",
       "trailerUrl": "https://www.youtube.com/watch?v=9NjvYZtwk00",
-      "trailerChannel": "Sony Pictures Animation"
+      "trailerChannel": "Sony Pictures Animation",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Two attack dogs pursue the animals, and a hunter threatens Mary and her baby."
     },
     {
       "tab": "movies",
@@ -21905,7 +22323,16 @@
       "moreLikeReason": "Quick-thinking kids and frantic grown-ups turn the Christmas rush into a slapstick obstacle course.",
       "trailerUrl": "https://www.youtube.com/watch?v=5h9VDUNtoto",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Theatrical feature. Home Alone 2: Lost in New York, 25th Anniversary Edition, US Blu-ray + DVD + Digital HD.",
+      "collectorDist": "20th Century Fox Home Entertainment, 2017",
+      "collectorStream": "Disney+ lists the movie. No separate broadcast or original-audio selector verified.",
+      "collectorTip": "Kevin should ask Donald Trump for directions in the Plaza. Choose Dolby Surround on the Blu-ray for the original mix.",
+      "collectorEdited": "CBC’s shortened Canadian broadcast version omits the Plaza Hotel directions cameo along with other footage.",
+      "collectorSource": "https://www.theaterbyte.com/home-alone-2-lost-in-new-york-25th-anniversary-edition-theaterbyte-blu-ray-review/",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "An electric shock briefly turns Marv’s face into a skull, and Harry threatens Kevin with a gun."
     },
     {
       "tab": "movies",
@@ -21978,7 +22405,10 @@
       ],
       "moreLikeReason": "Even the laws of nature get a little flexible when a lonely heart needs a date for Christmas.",
       "trailerUrl": "https://www.youtube.com/watch?v=Dmi794YO-0w",
-      "trailerChannel": "Netflix"
+      "trailerChannel": "Netflix",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A doctor suggests Santa and his reindeer are imaginary, and the snowman risks melting."
     },
     {
       "tab": "movies",
@@ -22673,7 +23103,10 @@
       ],
       "moreLikeReason": "Santa’s crew ventures into the big city, where North Pole rules are hilariously hard to explain.",
       "trailerUrl": "https://www.youtube.com/watch?v=NnVXfBP-_D4",
-      "trailerChannel": "My French Stories"
+      "trailerChannel": "My French Stories",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Adults doubt Santa, and a little girl gets trapped in his magical sack."
     },
     {
       "tab": "movies",
@@ -22785,7 +23218,13 @@
       "moreLikeReason": "A familiar voice or a friendly red suit hides the danger in these Christmas stalker stories.",
       "trailerUrl": "https://www.youtube.com/watch?v=hNBJfv5pIdY",
       "trailerChannel": "ScreamFactoryTV",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Silent Night, Deadly Night [40th Anniversary Edition], US three-disc 4K UHD + Blu-ray set. Disc 3 contains the Unrated Version.",
+      "collectorDist": "Scream Factory / Shout! Factory, 2024",
+      "collectorStream": "No verified streaming workaround for the unrated cut.",
+      "collectorTip": "Play the third disc, a Blu-ray, for the extra footage. The UHD and the other Blu-ray carry the theatrical version.",
+      "collectorEdited": "The R-rated theatrical cut shortens violent scenes. The unrated version restores the extra footage using standard-definition inserts.",
+      "collectorSource": "https://screen-connections.com/2024/12/17/4k-ultra-hd-review-silent-night-deadly-night/"
     },
     {
       "tab": "movies",
@@ -22862,7 +23301,10 @@
       ],
       "moreLikeReason": "Neighborhood rivalry and parental pride turn a simple Christmas tradition into a competitive sport.",
       "trailerUrl": "https://www.youtube.com/watch?v=Y9d2G3l3UO4",
-      "trailerChannel": "Prime Video"
+      "trailerChannel": "Prime Video",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "An elf threatens to turn Dad into a tiny figurine, and the danger feels real to his daughter."
     },
     {
       "tab": "movies",
@@ -23063,7 +23505,10 @@
       ],
       "moreLikeReason": "An accident, a blizzard or a change of scenery puts romance back on the itinerary.",
       "trailerUrl": "https://www.youtube.com/watch?v=bsNIJd45jYM",
-      "trailerChannel": "Netflix"
+      "trailerChannel": "Netflix",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A skiing accident causes memory loss, and a little girl misses her mother."
     },
     {
       "tab": "movies",
@@ -23267,7 +23712,10 @@
       "moreLikeReason": "Go behind the workshop doors to see how Santa built his operation and who really keeps it running.",
       "trailerUrl": "https://www.youtube.com/watch?v=M_P4Bz_go5o",
       "trailerChannel": "StudiocanalUK",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Kids question Santa’s authenticity, and an early blizzard threatens the sleigh riders."
     },
     {
       "tab": "movies",
@@ -23354,7 +23802,10 @@
       ],
       "moreLikeReason": "Adults with plans of their own get an unexpected crash course in caring for kids.",
       "trailerUrl": "https://www.youtube.com/watch?v=5iBuf0Sq-cw",
-      "trailerChannel": "Hulu"
+      "trailerChannel": "Hulu",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Four brothers grieve both parents after a crash and come dangerously close to a passing truck."
     },
     {
       "tab": "movies",
@@ -23553,7 +24004,10 @@
       ],
       "moreLikeReason": "A little faith goes a long way when neighbors rally around a family in need of a Christmas miracle.",
       "trailerUrl": "https://www.youtube.com/watch?v=TqsJbJ1pu_U",
-      "trailerChannel": "VMI Worldwide"
+      "trailerChannel": "VMI Worldwide",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A church fire and a carriage overturning in a storm make this village story unexpectedly tense."
     },
     {
       "tab": "movies",
@@ -24044,7 +24498,10 @@
       ],
       "moreLikeReason": "A big Christmas performance gives these couples a deadline for sorting out their feelings.",
       "trailerUrl": "https://www.youtube.com/watch?v=G80Q8-MJM1A",
-      "trailerChannel": "Netflix"
+      "trailerChannel": "Netflix",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "The main attraction is a shirtless dance show aimed at adults."
     },
     {
       "tab": "movies",
@@ -24243,7 +24700,10 @@
       ],
       "moreLikeReason": "Santa needs backup, and the strangest recruits get the most exciting rescue missions.",
       "trailerUrl": "https://www.youtube.com/watch?v=PEVkJHLq4rQ",
-      "trailerChannel": "Prime Video"
+      "trailerChannel": "Prime Video",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Dad initially doubts Santa, and a witch takes over a character’s body during the action."
     },
     {
       "tab": "movies",
@@ -24360,7 +24820,10 @@
       "moreLikeReason": "Go behind the beard to meet the relatives and teachers trying to keep Santa in business.",
       "trailerUrl": "https://www.youtube.com/watch?v=gf-dbfqmN-k",
       "trailerChannel": "Warner Bros. Rewind",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A boy mocks Santa after hearing Fred criticize him, and a fight leaves Santa hurt."
     },
     {
       "tab": "movies",
@@ -24488,7 +24951,16 @@
       "moreLikeReason": "One must-have item sends kids and grown-ups scrambling through increasingly ridiculous obstacles.",
       "trailerUrl": "https://www.youtube.com/watch?v=jhJYMEzQA-Q",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Original theatrical soundtrack and ending. Jingle All the Way: Family Fun Edition, US DVD, includes both cuts.",
+      "collectorDist": "20th Century Fox Home Entertainment, 2007",
+      "collectorStream": "No stream verified to offer both cuts.",
+      "collectorTip": "Choose Theatrical Version (89:33) and stay through the credits. The 93:45 Extended Cut moves the punch line.",
+      "collectorEdited": "The Extended Cut changes music during Howard’s shopping trip and the warehouse fight and moves the last joke ahead of the credits.",
+      "collectorSource": "https://dvdizzy.com/jinglealltheway.html",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A mailman links Santa’s gifts to Dad’s job, and a bomb scare ends in an explosion."
     },
     {
       "tab": "movies",
@@ -24777,7 +25249,10 @@
       ],
       "moreLikeReason": "An otherworldly visitor with a wicked sense of humor gives Christmas a mischievous edge.",
       "trailerUrl": "https://www.youtube.com/watch?v=3n1GUmAhoTs",
-      "trailerChannel": "Paramount Plus"
+      "trailerChannel": "Paramount Plus",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A boy doubts Santa out loud, and the story involves the devil and a child’s death."
     },
     {
       "tab": "movies",
@@ -24982,7 +25457,10 @@
       "moreLikeReason": "These suburban comedies catch perfectly sensible adults losing their minds over Christmas.",
       "trailerUrl": "https://www.youtube.com/watch?v=KTzyGuB9V6c",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A rooftop fall leaves Dad dangling from a rope, and a cat freezes stiff in a gag."
     },
     {
       "tab": "movies",
@@ -25193,7 +25671,10 @@
       "moreLikeReason": "A front yard full of lights can make or break your reputation in these suburban comedies.",
       "trailerUrl": "https://www.youtube.com/watch?v=g1A2uWWF1ZU",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Dad dresses as Santa for a family photo and winds up on a runaway sleigh."
     },
     {
       "tab": "movies",
@@ -25541,7 +26022,10 @@
       "moreLikeReason": "Take Christmas into outer space with rubber masks, miniature aliens and curious visitors from afar.",
       "trailerUrl": "https://www.youtube.com/watch?v=PG1YxXE7fUw",
       "trailerChannel": "Monarch Films",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Martians kidnap Santa and two children, who also encounter a polar bear."
     },
     {
       "tab": "movies",
@@ -25689,7 +26173,10 @@
       ],
       "moreLikeReason": "An unexpected invitation or clue opens the door to a whole new family at Christmas.",
       "trailerUrl": "https://www.youtube.com/watch?v=vMZiXbRuTPM",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A surprise DNA match and doubts about belonging may stir questions about absent parents."
     },
     {
       "tab": "movies",
@@ -25847,7 +26334,10 @@
       ],
       "moreLikeReason": "A little help from the beyond makes an already complicated courtship delightfully unpredictable.",
       "trailerUrl": "https://www.youtube.com/watch?v=_tMGoJUBm9M",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The ghosts are friendly guides, though their stories touch on death and lost loved ones."
     },
     {
       "tab": "movies",
@@ -25930,7 +26420,10 @@
       ],
       "moreLikeReason": "A familiar face or a spectacular accident gives holiday romance a funny head start.",
       "trailerUrl": "https://www.youtube.com/watch?v=8IYZ_gt-j2k",
-      "trailerChannel": "Hallmark+"
+      "trailerChannel": "Hallmark+",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A decorating mishap sends Ted to urgent care, and the film plays his bad luck for laughs."
     },
     {
       "tab": "movies",
@@ -26004,7 +26497,10 @@
       ],
       "moreLikeReason": "The best laughs happen just offstage as these small productions take on outsized ambitions.",
       "trailerUrl": "https://www.youtube.com/watch?v=aX3of3WAJoQ",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A child watches a brief action scene, and the town stages its own version of Scrooge’s story."
     },
     {
       "tab": "movies",
@@ -26088,7 +26584,10 @@
       ],
       "moreLikeReason": "The Rockettes share the bill with vintage showbiz romances in this trip behind the curtain.",
       "trailerUrl": "https://www.youtube.com/watch?v=VTBN2bQP0wY",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "The main tension comes from a dancer hiding her plans from her family."
     },
     {
       "tab": "movies",
@@ -26221,7 +26720,10 @@
         "m:christmas-by-starlight:2020",
         "m:desk-set:1957"
       ],
-      "moreLikeReason": "The best part of these office rivalries is catching the moment the sparring turns to flirting."
+      "moreLikeReason": "The best part of these office rivalries is catching the moment the sparring turns to flirting.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "Two coworkers compete for a promotion while planning a Christmas scavenger hunt."
     },
     {
       "tab": "movies",
@@ -26304,7 +26806,10 @@
       ],
       "moreLikeReason": "A tricky business deal or assignment makes a fine excuse to spend the holidays together.",
       "trailerUrl": "https://www.youtube.com/watch?v=YhYYwF9J-P4",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "The story’s main worry is whether the family can save their café from demolition."
     },
     {
       "tab": "movies",
@@ -26368,7 +26873,10 @@
       ],
       "moreLikeReason": "A household in need of a little care brings two people together, sometimes with help from a cat.",
       "trailerUrl": "https://www.youtube.com/watch?v=Pn9rNfPe7pA",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Three children who have lost their parents worry about being sent to boarding school."
     },
     {
       "tab": "movies",
@@ -26431,7 +26939,10 @@
       ],
       "moreLikeReason": "A shared ride or an unplanned stay gives strangers time to get past the small talk.",
       "trailerUrl": "https://www.youtube.com/watch?v=6oH4h0IXa1I",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A snowbound trip includes a worried conversation about a boy meeting his birth mother."
     },
     {
       "tab": "movies",
@@ -26504,7 +27015,10 @@
       ],
       "moreLikeReason": "A Christmas do-over gives these sweethearts another shot at a choice they wish they could change.",
       "trailerUrl": "https://www.youtube.com/watch?v=ZqNYAcRlx9g",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Adults doubt a mysterious Santa encounter when a dad wakes up without his wife and children."
     },
     {
       "tab": "movies",
@@ -26586,7 +27100,10 @@
       ],
       "moreLikeReason": "A century-old setting and a jump through time give each romance a touch of local history.",
       "trailerUrl": "https://www.youtube.com/watch?v=2SASGrMMk54",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A sudden jump from 1905 to the present leaves a young woman far from everyone she knows."
     },
     {
       "tab": "movies",
@@ -26649,7 +27166,10 @@
       ],
       "moreLikeReason": "Tour a grand old property with a date who remembers it in a different century.",
       "trailerUrl": "https://www.youtube.com/watch?v=QOqaQPge6EA",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A time traveler wakes up to find his home is a museum and his old life is gone."
     },
     {
       "tab": "movies",
@@ -26741,7 +27261,10 @@
       ],
       "moreLikeReason": "Snow and a roof to share do most of the matchmaking in these cozy winter getaways.",
       "trailerUrl": "https://www.youtube.com/watch?v=xhS8yV0O784",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A widowed dad helps his daughter celebrate, and she stays up waiting for Santa."
     },
     {
       "tab": "movies",
@@ -26851,7 +27374,10 @@
       ],
       "moreLikeReason": "A child tries to make sense of loss in these Christmas stories that take grief seriously.",
       "trailerUrl": "https://www.youtube.com/watch?v=_as3XLiVKX4",
-      "trailerChannel": "Inception Media Group"
+      "trailerChannel": "Inception Media Group",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A boy loses both parents in an accident and struggles with guilt over what happened."
     },
     {
       "tab": "movies",
@@ -26934,7 +27460,10 @@
       ],
       "moreLikeReason": "A detour through time gives these sweethearts a second look at what they want from love.",
       "trailerUrl": "https://www.youtube.com/watch?v=ghZ2MuAV93I",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A woman recognizes a friend in a Santa suit, and her parents’ divorce comes up."
     },
     {
       "tab": "movies",
@@ -27008,7 +27537,10 @@
       ],
       "moreLikeReason": "Trying on a different life for Christmas reveals the little things most worth missing.",
       "trailerUrl": "https://www.youtube.com/watch?v=W1ZkpRv7_go",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A Christmas wish changes a marriage and brings up grief over a mother’s death."
     },
     {
       "tab": "movies",
@@ -27078,7 +27610,10 @@
       ],
       "moreLikeReason": "A child facing an empty place at Christmas finds someone who understands the ache.",
       "trailerUrl": "https://www.youtube.com/watch?v=ekgJs0D0RYQ",
-      "trailerChannel": "Netflix Nordic"
+      "trailerChannel": "Netflix Nordic",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A family grieves a child, and a frightening swimming scene may upset younger viewers."
     },
     {
       "tab": "movies",
@@ -27152,7 +27687,10 @@
       ],
       "moreLikeReason": "One small lie about a relationship snowballs as soon as the family starts asking questions.",
       "trailerUrl": "https://www.youtube.com/watch?v=soVeiBupn3k",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "Two adults hide a breakup during a family visit, with a toppling tree played for laughs."
     },
     {
       "tab": "movies",
@@ -27241,7 +27779,10 @@
       ],
       "moreLikeReason": "Letters, emails and a missing keepsake turn these romances into little mysteries to solve.",
       "trailerUrl": "https://www.youtube.com/watch?v=5AeipeVqnKI",
-      "trailerChannel": "Universal TV DE"
+      "trailerChannel": "Universal TV DE",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Putting the star on the tree brings back painful memories of a mother who died."
     },
     {
       "tab": "movies",
@@ -27304,7 +27845,10 @@
       ],
       "moreLikeReason": "A royal meets a commoner, and suddenly palace protocol gets in the way of a perfect date.",
       "trailerUrl": "https://www.youtube.com/watch?v=N0dltFCdNXM",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A blizzard strands a family, and the prince talks about losing his father."
     },
     {
       "tab": "movies",
@@ -27378,7 +27922,10 @@
       ],
       "moreLikeReason": "An apprentice Santa or an ambitious elf gives the North Pole a crash course in training new recruits.",
       "trailerUrl": "https://www.youtube.com/watch?v=YKMwHx2yvgE",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Adults debate whether a visitor with memory loss is the real Santa at a school for stand-ins."
     },
     {
       "tab": "movies",
@@ -27462,7 +28009,10 @@
       ],
       "moreLikeReason": "A simple mix-up introduces each heroine to someone she might never have met on purpose.",
       "trailerUrl": "https://www.youtube.com/watch?v=llpTYlMZzzo",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "An early car crash lands two characters in the hospital before the comic mix-up unfolds."
     },
     {
       "tab": "movies",
@@ -27604,7 +28154,10 @@
         "m:a-christmas-carol:2009",
         "m:it-s-a-wonderful-life:1946"
       ],
-      "moreLikeReason": "A visitor from beyond gives a family a chance to change a frightening future."
+      "moreLikeReason": "A visitor from beyond gives a family a chance to change a frightening future.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Child ghosts and a deliberately set house fire make this a tense rescue story."
     },
     {
       "tab": "movies",
@@ -27667,7 +28220,10 @@
       ],
       "moreLikeReason": "Nothing tests a grown-up’s composure like a Christmas show spinning gloriously out of control.",
       "trailerUrl": "https://www.youtube.com/watch?v=d_lLpFYdKj8",
-      "trailerChannel": "Freestyle Digital Media"
+      "trailerChannel": "Freestyle Digital Media",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A rival school’s Herod scene uses a doll and red cloth to suggest a baby’s death."
     },
     {
       "tab": "movies",
@@ -27798,7 +28354,10 @@
         "m:the-best-christmas-pageant-ever:2024",
         "h:le-pupille:2022"
       ],
-      "moreLikeReason": "A Christmas play or a forbidden dessert gives headstrong kids a reason to challenge the grown-ups."
+      "moreLikeReason": "A Christmas play or a forbidden dessert gives headstrong kids a reason to challenge the grown-ups.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A boy jumps from a height using balloons as a parachute and needs an ambulance."
     },
     {
       "tab": "movies",
@@ -27899,7 +28458,10 @@
       ],
       "moreLikeReason": "Stick with the reindeer team for another youngster’s big dream or a dog who thinks she can fly.",
       "trailerUrl": "https://www.youtube.com/watch?v=ADbg3jfBtQ0",
-      "trailerChannel": "Anima Vitae"
+      "trailerChannel": "Anima Vitae",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Wolves hunt the reindeer and talk about eating Santa too."
     },
     {
       "tab": "movies",
@@ -28009,7 +28571,10 @@
       ],
       "moreLikeReason": "Look at Christmas from a toy’s point of view, from a well-loved rabbit to a roomful of dinosaurs.",
       "trailerUrl": "https://www.youtube.com/watch?v=sump3Z1NSvg",
-      "trailerChannel": "Sola Media"
+      "trailerChannel": "Sola Media",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A boy links a gift from Dad to his Santa letter and suggests Santa doesn’t exist."
     },
     {
       "tab": "movies",
@@ -28139,7 +28704,10 @@
         "m:get-santa:2014",
         "m:that-christmas:2024"
       ],
-      "moreLikeReason": "When Santa’s plans fall apart, the kids take charge of the rescue."
+      "moreLikeReason": "When Santa’s plans fall apart, the kids take charge of the rescue.",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A mother says Santa is real only in their hearts, and dynamite threatens his workshop."
     },
     {
       "tab": "movies",
@@ -28274,7 +28842,10 @@
         "m:a-christmas-carol-scrooge:1951",
         "s:the-stingiest-man-in-town:1978"
       ],
-      "moreLikeReason": "Compare the different ways a miser tries to stand his ground against three Christmas spirits."
+      "moreLikeReason": "Compare the different ways a miser tries to stand his ground against three Christmas spirits.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The Ghost of Christmas Future shows Slade a neglected grave and talks about being forgotten."
     },
     {
       "tab": "movies",
@@ -28341,7 +28912,10 @@
         "m:a-child-s-christmas-in-wales:1987",
         "m:the-house-without-a-christmas-tree:1972"
       ],
-      "moreLikeReason": "A child’s memories of homemade traditions bring a vanished Christmas back into focus."
+      "moreLikeReason": "A child’s memories of homemade traditions bring a vanished Christmas back into focus.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The gentle kite-flying scene includes a surprisingly frank conversation about death."
     },
     {
       "tab": "movies",
@@ -28409,7 +28983,10 @@
         "v:rocky-mountain-christmas:1975",
         "m:the-homecoming-a-christmas-story:1971"
       ],
-      "moreLikeReason": "Country songs and mountain homes give these old-fashioned TV Christmases their fireside warmth."
+      "moreLikeReason": "Country songs and mountain homes give these old-fashioned TV Christmases their fireside warmth.",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Dan poses as Santa for a child at the orphanage, and a witch lures Lorna toward a cliff."
     },
     {
       "tab": "movies",
@@ -28477,7 +29054,10 @@
         "m:niko-and-the-way-to-the-stars:2008",
         "m:a-boy-called-christmas:2021"
       ],
-      "moreLikeReason": "Pull on your boots for a young hero’s outdoor Christmas quest with animals close at hand."
+      "moreLikeReason": "Pull on your boots for a young hero’s outdoor Christmas quest with animals close at hand.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Five children get lost and run out of food while tracking horse thieves."
     },
     {
       "tab": "movies",
@@ -28555,7 +29135,10 @@
       "id": "m:holiday:1938",
       "trailerUrl": "https://www.youtube.com/watch?v=nSyrZ3ma8r8",
       "trailerChannel": "YouTube Movies",
-      "trailerType": "Official Trailer"
+      "trailerType": "Official Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "The family argues about an engagement, and one brother drinks heavily."
     },
     {
       "tab": "movies",
@@ -28689,7 +29272,10 @@
       "id": "m:meet-john-doe:1941",
       "trailerUrl": "https://www.youtube.com/watch?v=L-zvyNBUjSY",
       "trailerChannel": "Classic Movies Public Domain",
-      "trailerType": "Reissue Trailer"
+      "trailerType": "Reissue Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A suicide threat drives the story and leads to a tense Christmas Eve rooftop scene."
     },
     {
       "tab": "movies",
@@ -28797,7 +29383,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=iy9RjPeyFy0",
       "trailerChannel": "Eurekaentertainment",
       "trailerType": "Theatrical Trailer",
-      "streamingUpdatedV34": true
+      "streamingUpdatedV34": true,
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The narrator mentions Santa doubters and jokes about a sleigh being shot down amid wartime violence."
     },
     {
       "tab": "movies",
@@ -28867,7 +29456,10 @@
       "trivia": "",
       "id": "m:bell-book-and-candle:1958",
       "trailerUrl": "https://www.youtube.com/watch?v=VqtxPF9CVe8",
-      "trailerChannel": "HD Retro Trailers"
+      "trailerChannel": "HD Retro Trailers",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "A witch casts a love spell in a romantic comedy with little to frighten children."
     },
     {
       "tab": "movies",
@@ -28935,7 +29527,10 @@
       "id": "m:make-way-for-tomorrow:1937",
       "trailerUrl": "https://www.youtube.com/watch?v=AeKsY3Kg2OU",
       "trailerChannel": "lonelyplace2009",
-      "trailerType": "Trailer"
+      "trailerType": "Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Older parents lose their home and have to live apart, which can be upsetting."
     },
     {
       "tab": "movies",
@@ -29422,7 +30017,10 @@
       "trivia": "",
       "id": "m:illusion-travels-by-streetcar:1954",
       "trailerUrl": "https://www.youtube.com/watch?v=OoeBHpFbh24",
-      "trailerChannel": "Cineteca Nacional"
+      "trailerChannel": "Cineteca Nacional",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Drunken driving and slabs of raw meat hanging inside the streetcar may unsettle children."
     },
     {
       "tab": "movies",
@@ -29498,7 +30096,10 @@
       "id": "m:the-snow-queen:1957",
       "trailerUrl": "https://www.youtube.com/watch?v=yAzbpz7gwUY",
       "trailerChannel": "Classic Movies Public Domain",
-      "trailerType": "US Trailer (1959 Dub)"
+      "trailerType": "US Trailer (1959 Dub)",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "An icy queen takes a boy away, and armed robbers threaten the girl who searches for him."
     },
     {
       "tab": "movies",
@@ -29566,7 +30167,10 @@
       "trivia": "",
       "id": "m:the-christmas-card:2006",
       "trailerUrl": "https://www.youtube.com/watch?v=FZoW8y_bF20",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "An early combat scene shows a soldier trying to help a mortally wounded friend."
     },
     {
       "tab": "movies",
@@ -29637,7 +30241,10 @@
       "trivia": "",
       "id": "m:five-more-minutes:2021",
       "trailerUrl": "https://www.youtube.com/watch?v=ji3XYnVct_I",
-      "trailerChannel": "Hallmark Mystery"
+      "trailerChannel": "Hallmark Mystery",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A granddaughter’s wish for more time with her late grandfather may resonate with grieving kids."
     },
     {
       "tab": "movies",
@@ -29708,7 +30315,10 @@
       "trivia": "",
       "id": "m:time-for-him-to-come-home-for-christmas:2022",
       "trailerUrl": "https://www.youtube.com/watch?v=nb2cQoRyMfo",
-      "trailerChannel": "Hallmark Mystery"
+      "trailerChannel": "Hallmark Mystery",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A mysterious phone message leads friends to revisit a fatal car accident and their guilt."
     },
     {
       "tab": "movies",
@@ -29779,7 +30389,10 @@
       "trivia": "",
       "id": "m:to-all-a-good-night:2023",
       "trailerUrl": "https://www.youtube.com/watch?v=k0aLlE1priI",
-      "trailerChannel": "Hallmark Mystery"
+      "trailerChannel": "Hallmark Mystery",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A motorcycle crash in the woods leads to a rescue and a hospital visit."
     },
     {
       "tab": "movies",
@@ -29850,7 +30463,10 @@
       "trivia": "",
       "id": "m:my-christmas-guide:2023",
       "trailerUrl": "https://www.youtube.com/watch?v=ml4pvN634tw",
-      "trailerChannel": "STUDIO TF1 AMERICA MOVIE HUB"
+      "trailerChannel": "STUDIO TF1 AMERICA MOVIE HUB",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The guide dog story touches on a mother’s death and trouble with a classmate."
     },
     {
       "tab": "movies",
@@ -30058,7 +30674,10 @@
       "trivia": "",
       "id": "m:a-reason-for-the-season:2024",
       "trailerUrl": "https://www.youtube.com/watch?v=6Dn6EmQA4s8",
-      "trailerChannel": "Hallmark Mystery"
+      "trailerChannel": "Hallmark Mystery",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Adults recall a snowstorm birth and the emergency surgery that saved a newborn."
     },
     {
       "tab": "movies",
@@ -30125,7 +30744,10 @@
       "trivia": "",
       "id": "m:crashing-through-the-snow:2021",
       "trailerUrl": "https://www.youtube.com/watch?v=nquoEDZ3Zxg",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "An adult credits Santa’s elves while moving presents, and a new engagement upsets a child."
     },
     {
       "tab": "movies",
@@ -30239,7 +30861,10 @@
       "id": "m:little-women:1933",
       "trailerUrl": "https://www.youtube.com/watch?v=wCp29qUv4sY",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A baby’s death is discussed, and a sister’s serious illness brings more grief."
     },
     {
       "tab": "movies",
@@ -30290,7 +30915,10 @@
       "trivia": "",
       "id": "m:in-the-good-old-summertime:1949",
       "trailerUrl": "https://www.youtube.com/watch?v=H8TnZ80lmdM",
-      "trailerChannel": "Rotten Tomatoes Classic Trailers"
+      "trailerChannel": "Rotten Tomatoes Classic Trailers",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "Expect comic bickering and a violin mishap, with Santa mentioned in a song."
     },
     {
       "tab": "movies",
@@ -30341,7 +30969,10 @@
         }
       ],
       "trivia": "",
-      "id": "m:journey-to-the-christmas-star:1976"
+      "id": "m:journey-to-the-christmas-star:1976",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A princess goes missing in the woods, and a scheming count chases Sonja."
     },
     {
       "tab": "movies",
@@ -30394,7 +31025,10 @@
       "trivia": "",
       "id": "m:sleepless-in-seattle:1993",
       "trailerUrl": "https://www.youtube.com/watch?v=ahI9LaOGYcE",
-      "trailerChannel": "Rotten Tomatoes Classic Trailers"
+      "trailerChannel": "Rotten Tomatoes Classic Trailers",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A boy talks on the radio about losing his mother, which may hit grieving families hard."
     },
     {
       "tab": "movies",
@@ -30449,7 +31083,10 @@
       "id": "m:how-the-toys-saved-christmas-la-freccia-azzurra:1996",
       "trailerUrl": "https://www.youtube.com/watch?v=OIDNUhhZD1g",
       "trailerChannel": "filmo",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Two young thieves bully a boy, and the toys get into slapstick scrapes."
     },
     {
       "tab": "movies",
@@ -30502,7 +31139,10 @@
       ],
       "trivia": "",
       "id": "m:a-christmas-carol:1999",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Preview Marley’s dangling jaw and the frightening Ghost of Christmas Yet to Come."
     },
     {
       "tab": "movies",
@@ -30607,7 +31247,10 @@
       "id": "m:harry-potter-and-the-sorcerer-s-stone:2001",
       "trailerUrl": "https://www.youtube.com/watch?v=PbdM1db3JbY",
       "trailerChannel": "Warner On Demand",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The dark forest and a villain’s disturbing face can be especially frightening."
     },
     {
       "tab": "movies",
@@ -30661,7 +31304,10 @@
       "trivia": "",
       "id": "m:the-santa-clause-2:2002",
       "trailerUrl": "https://www.youtube.com/watch?v=U-OadiX7Biw",
-      "trailerChannel": "Rotten Tomatoes Classic Trailers"
+      "trailerChannel": "Rotten Tomatoes Classic Trailers",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Carol describes her dad staging a Santa visit, and a toy version of Santa turns menacing."
     },
     {
       "tab": "movies",
@@ -30714,7 +31360,10 @@
         }
       ],
       "trivia": "",
-      "id": "m:eloise-at-christmastime:2003"
+      "id": "m:eloise-at-christmastime:2003",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A pretend sword fight ends with a theatrical fake death played for laughs."
     },
     {
       "tab": "movies",
@@ -30768,7 +31417,10 @@
       "id": "m:the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe:2005",
       "trailerUrl": "https://www.youtube.com/watch?v=5djO1XX4zxY",
       "trailerChannel": "KinoCheck Archive",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Lucy insists Father Christmas is real after meeting him, and the bombing and battles are intense."
     },
     {
       "tab": "movies",
@@ -30821,7 +31473,10 @@
       "trivia": "",
       "id": "m:last-holiday:2006",
       "trailerUrl": "https://www.youtube.com/watch?v=JO0NSRPcPFs",
-      "trailerChannel": "Rotten Tomatoes Classic Trailers"
+      "trailerChannel": "Rotten Tomatoes Classic Trailers",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A manager discusses hiring a store Santa, and a distressed man sits on a high ledge."
     },
     {
       "tab": "movies",
@@ -31034,7 +31689,10 @@
       "trivia": "",
       "id": "m:the-santa-summit:2023",
       "trailerUrl": "https://www.youtube.com/watch?v=wi_FOKQf5wQ",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "The many Santa suits are costumes for an adults’ bar crawl."
     },
     {
       "tab": "movies",
@@ -31143,7 +31801,10 @@
       "trivia": "",
       "id": "m:niko-beyond-the-northern-lights:2024",
       "trailerUrl": "https://www.youtube.com/watch?v=eIGuQDBNa0E",
-      "trailerChannel": "UlyssesFilms"
+      "trailerChannel": "UlyssesFilms",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Fast aerial crashes and characters trapped in ice caves may scare younger viewers."
     },
     {
       "tab": "movies",
@@ -31248,7 +31909,10 @@
       "id": "m:a-grand-ole-opry-christmas:2025",
       "trailerUrl": "https://www.youtube.com/watch?v=1EiHRW0eEVY",
       "trailerChannel": "Hallmark Channel",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A trip back in time brings up a daughter’s grief over losing her father."
     },
     {
       "tab": "movies",
@@ -31301,7 +31965,10 @@
       "trivia": "",
       "id": "m:we-met-in-december:2025",
       "trailerUrl": "https://www.youtube.com/watch?v=cRbwPoZ3D7c",
-      "trailerChannel": "Hallmark Channel"
+      "trailerChannel": "Hallmark Channel",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "One character is trying to make the first Christmas without his father special."
     },
     {
       "tab": "specials",
@@ -31395,7 +32062,16 @@
       "trailerUrl": "https://www.youtube.com/watch?v=8J1AXS8C20M",
       "trailerChannel": "Tue Nguyen",
       "trailerType": "MGM Trailer (Archive Upload)",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Standard 26-minute program. Dr. Seuss’ How the Grinch Stole Christmas! US Blu-ray Combo Pack, 4:3 with mono audio. No verified edition includes the original sponsorship.",
+      "collectorDist": "Warner Home Video, 2009",
+      "collectorStream": "Apple TV lists the 26-minute 1966 special. The listing does not establish the original sponsor credits.",
+      "collectorTip": "Choose the Boris Karloff feature. The Song Selections menu plays excerpts.",
+      "collectorEdited": "Some network prints trim the “You’re a rotter” verse of “You’re a Mean One, Mr. Grinch.” The 1966 broadcast also included bank sponsorship at both ends.",
+      "collectorSource": "https://www.dvdtalk.com/reviews/38551/how-the-grinch-stole-christmas-deluxe-edition/",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Cindy Lou mistakes the disguised Grinch for Santa as he steals the Christmas tree."
     },
     {
       "tab": "specials",
@@ -31503,7 +32179,16 @@
       "trailerUrl": "https://www.youtube.com/watch?v=t-3H3hGo0oI",
       "trailerChannel": "NCircle Entertainment",
       "trailerType": "Home Video Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Original Briggs opening. The Snowman, standalone US Region 1 DVD. For both introductions as extras, The Snowman: 30th Anniversary Edition, UK Region B Blu-ray.",
+      "collectorDist": "Sony Pictures Home Entertainment, 2006 (US DVD) / Universal Pictures, 2012 (UK Blu-ray)",
+      "collectorStream": "No stream verified with a choice of both introductions.",
+      "collectorTip": "The US DVD opens with Briggs even though its sleeve mentions Bowie. For Bowie, choose Introductions on the UK disc and check Region B compatibility before importing.",
+      "collectorEdited": "Some versions replace Raymond Briggs’s original introduction with David Bowie’s attic scene. The UK 30th Anniversary Blu-ray also presents the feature in 1.78:1.",
+      "collectorSource": "https://kqek.com/mobile/?p=10907",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The quiet ending after the visit to Father Christmas may leave sensitive children in tears."
     },
     {
       "tab": "specials",
@@ -31595,7 +32280,16 @@
       "trailerUrl": "https://www.youtube.com/watch?v=hC3tHUWavt8",
       "trailerChannel": "SITC2",
       "trailerType": "DVD Preview",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Complete program with the skating music. Christmas Eve on Sesame Street, US full-frame DVD, UPC 074645123790.",
+      "collectorDist": "Sony Wonder, 2002",
+      "collectorStream": "No verified untrimmed streaming replacement for the skating sequence.",
+      "collectorTip": "Start at the rink and listen for “Feliz Navidad” while Big Bird skates. The original program runs nearly an hour.",
+      "collectorEdited": "The HBO Max edit and a 2025 YouTube upload omit José Feliciano’s “Feliz Navidad” during the rink sequence. The DVD leaves off the vintage Children’s Television Workshop logo.",
+      "collectorSource": "https://muppetcentral.com/articles/reviews/merchandise/christmas_sesame_dvd.shtml",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Oscar questions how Santa can fit down a chimney, and Big Bird waits alone on a cold roof."
     },
     {
       "tab": "specials",
@@ -31669,7 +32363,16 @@
       "trailerUrl": "https://www.youtube.com/watch?v=K-0Yme4jAsk",
       "trailerChannel": "Retrovania Land's Haunted Clubhouse",
       "trailerType": "ABC TV Promo",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "More complete UK version. A Muppet Family Christmas / The Christmas Toy, UK PAL DVD, EAN 5035822128811. The PAL version reportedly lacks Fozzie and Ma’s stocking exchange.",
+      "collectorDist": "Columbia TriStar, 2003 (UK)",
+      "collectorStream": "No verified licensed stream of the entire 1987 ABC broadcast.",
+      "collectorTip": "Check the barcode and your player’s UK PAL compatibility. Choose this edition for the snowman duet and the Muppet Babies number.",
+      "collectorEdited": "The 2001 US DVD omits Fozzie and the snowman’s “Sleigh Ride,” the Muppet Babies’ Christmas film song and portions of the carol medley.",
+      "collectorSource": "https://bradleysbasement.co.uk/2026/12/15/quick-dvd-review-a-muppet-family-christmas/",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Kermit worries about Miss Piggy traveling through a snowstorm before the cozy reunion."
     },
     {
       "tab": "specials",
@@ -31756,7 +32459,16 @@
       "trailerUrl": "https://www.youtube.com/watch?v=EDyuhCMabfE",
       "trailerChannel": "OETA",
       "trailerType": "PBS TV Preview",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Standard 25-minute program. A Charlie Brown Christmas, US Blu-ray Combo Pack with DVD. No verified disc of the complete sponsored premiere.",
+      "collectorDist": "Warner Home Video, 2009",
+      "collectorStream": "Apple TV lists the 25-minute special. No verified restoration of the sponsor scenes there.",
+      "collectorTip": "Check that a used combo still includes its DVD. That disc carries mono, while the Blu-ray uses a 5.1 remix.",
+      "collectorEdited": "The sponsored premiere showed Linus hitting a Coca-Cola sign and ended with a longer carol and sponsor greeting. The familiar program omits those elements.",
+      "collectorSource": "https://www.andyfilm.com/10-13-09.html",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "Sally dictates a letter to Santa, and the other kids tease Charlie Brown about his tree."
     },
     {
       "tab": "specials",
@@ -31930,7 +32642,16 @@
       "trailerChannel": "CDCB2",
       "trailerType": "HBO TV Promo",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Restored Kermit scenes. Jim Henson’s Emmet Otter’s Jug-Band Christmas, US 40th Anniversary DVD or US Blu-ray with two framing options.",
+      "collectorDist": "Sony Pictures Home Entertainment, 2017 (DVD) / 2018 (Blu-ray)",
+      "collectorStream": "No stream verified to combine Kermit’s opening and closing with all three voiceovers.",
+      "collectorTip": "Choose 1.33:1 on the Blu-ray for the original TV framing. Check for Kermit on his bicycle at the start and his goodbye at the end.",
+      "collectorEdited": "HIT’s 2005 Collector’s Edition omits Kermit. Sony restores his introduction and farewell, though three narration lines heard in some versions remain absent.",
+      "collectorSource": "https://www.amoeba.com/emmet-otter-s-jug-band-christmas-blu/movies/dvd-and-bluray/406138/",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The Riverbottom Nightmare Band’s loud rock number can startle little listeners."
     },
     {
       "tab": "specials",
@@ -32012,7 +32733,10 @@
       "moreLikeReason": "Keep Wayne and Lanny on duty for another close call in Santa’s high-tech operation.",
       "trailerUrl": "https://www.youtube.com/watch?v=Xf3PPcCWB7o",
       "trailerChannel": "gringograte",
-      "trailerType": "ABC TV Trailer"
+      "trailerType": "ABC TV Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A snowstorm puts Santa’s landing in doubt while his elves scramble to help."
     },
     {
       "tab": "specials",
@@ -32114,7 +32838,16 @@
       "trailerChannel": "NOW PLAYING",
       "trailerType": "Official Trailer",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Restored composite. Rudolph the Red-Nosed Reindeer, US DVD with Arthur Rankin Jr.’s introduction and “Fame and Fortune” as a bonus. The feature combines “Misfits” and the peppermint scene with the later toy rescue.",
+      "collectorDist": "Golden Books / Sony Wonder, 2000",
+      "collectorStream": "No verified stream reproduces the 1964 NBC premiere, which had different credits and no on-screen pickup of the toys.",
+      "collectorTip": "Check the back cover for the Rankin introduction and bonus song. Play the feature for “Misfits” and the bonus for the 1965 replacement.",
+      "collectorEdited": "The 1965 revision changed the duet and ending. A later CBS edit played “We’re a Couple of Misfits” over mismatched “Fame and Fortune” animation and dropped Yukon’s peppermint discovery.",
+      "collectorSource": "https://archive.thedigitalbits.com/reviews2/rudolphrednosed.html",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Bumble growls and threatens Rudolph’s family, and even Santa joins in the criticism."
     },
     {
       "tab": "specials",
@@ -32240,7 +32973,10 @@
       "trailerChannel": "TheaterPup",
       "trailerType": "WCBS TV Promo",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Grandma quietly tells Garfield how much she misses her late husband."
     },
     {
       "tab": "specials",
@@ -32324,7 +33060,16 @@
       "trailerUrl": "https://www.youtube.com/watch?v=pE0QHQe34R0",
       "trailerChannel": "VHS-CINEMA",
       "trailerType": "Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Full-length 51-minute program. The Year Without a Santa Claus: Deluxe Edition, US Blu-ray + DVD combo, UPC 883929145904.",
+      "collectorDist": "Warner Home Video, 2010",
+      "collectorStream": "AMC has aired the longer cut. No on-demand copy verified for all the Southtown scenes.",
+      "collectorTip": "Match the UPC and 1974 date. Use the policeman and tree scenes to check a TV recording.",
+      "collectorEdited": "ABC Family and Freeform trimmed scenes in Southtown, including Santa talking to a policeman and the elves hiding in a tree with Vixen.",
+      "collectorSource": "https://www.oldies.com/product-view/31277O.html",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A boy says he has stopped believing in Santa before his dad and Santa sing about belief."
     },
     {
       "tab": "specials",
@@ -32439,7 +33184,16 @@
       "trailerChannel": "The Museum of Classic Chicago Television (www.FuzzyMemories.TV)",
       "trailerType": "ABC TV Promo",
       "streamingUpdatedV34": true,
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "For Jessica’s solo, choose Santa Claus Is Comin’ to Town, US 4K UHD, also in The Classic Christmas Specials Collection. The 51-minute feature has English 5.1 only.",
+      "collectorDist": "Universal Pictures Home Entertainment, 2022",
+      "collectorStream": "No stream verified with all the original sound effects.",
+      "collectorTip": "Look for Jessica’s solo and the original name Topper. The 2023 Blu-ray set The Complete Rankin/Bass Christmas Collection also lacks an English mono feature track for this special.",
+      "collectorEdited": "Some broadcasts shorten the songs, omit Jessica’s “My World Is Beginning Today” or rename Topper. The UHD loses the penguin’s sigh after Kris names him.",
+      "collectorSource": "https://www.doblu.com/2022/12/05/santa-claus-is-comin-to-town-4k-uhd-review/",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The Winter Warlock’s trees grab Kris before a small gift softens the wizard."
     },
     {
       "tab": "specials",
@@ -32542,7 +33296,16 @@
       "trailerUrl": "https://www.youtube.com/watch?v=9MvMhf5G6vA",
       "trailerChannel": "CBS",
       "trailerType": "CBS Double-Feature Promo",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Full story with the later voices. Frosty the Snowman: Deluxe Edition, US Blu-ray, also in The Original Christmas Specials Collection.",
+      "collectorDist": "Universal Pictures Home Entertainment, 2018",
+      "collectorStream": "For the name suggestion, try Hulu or Hulu on Disney+ with an eligible bundle. No licensed stream with Foray’s earlier Karen track verified.",
+      "collectorTip": "Select English 2.0 mono for the familiar later recording. Neither track on this disc restores Foray as Karen.",
+      "collectorEdited": "The usual soundtrack replaces June Foray’s earlier Karen performance. NBC also muted the “Christopher Columbus” suggestion on December 3, 2026, then restored it for the repeat.",
+      "collectorSource": "https://www.doblu.com/2018/12/08/frosty-the-snowman-deluxe-edition-blu-ray-review/",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Stay through Santa’s reassurance if the greenhouse scene feels like a death to your child."
     },
     {
       "tab": "specials",
@@ -32623,7 +33386,10 @@
       "moreLikeReason": "Follow the Guardians with another wisecracking hero whose holiday plans take a turn for the absurd.",
       "trailerUrl": "https://www.youtube.com/watch?v=OYhFFQl4fLs",
       "trailerChannel": "Marvel Entertainment",
-      "trailerType": "Official Trailer"
+      "trailerType": "Official Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "An early song jokes about Santa attacking children and elves hurting Santa."
     },
     {
       "tab": "specials",
@@ -32692,7 +33458,10 @@
         "s:a-garfield-christmas-special:1987",
         "h:mickey-s-good-deed:1932"
       ],
-      "moreLikeReason": "A comic-strip favorite or a scrappy little mouse finds kindness in an unlikely place."
+      "moreLikeReason": "A comic-strip favorite or a scrappy little mouse finds kindness in an unlikely place.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A thief and crooked charity Santas complicate Ziggy’s job collecting donations."
     },
     {
       "tab": "specials",
@@ -32743,7 +33512,10 @@
       "moreLikeReason": "Another holiday horror story puts a stalker or something even stranger just outside the door.",
       "trailerUrl": "https://www.youtube.com/watch?v=_ol4MvRkWek",
       "trailerChannel": "Grindhouse Movie Trailers",
-      "trailerType": "Anthology Trailer (Tales from the Crypt)"
+      "trailerType": "Anthology Trailer (Tales from the Crypt)",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Skip this horror segment with young kids because a murderer dressed as Santa terrorizes a family."
     },
     {
       "tab": "specials",
@@ -32818,7 +33590,10 @@
       "moreLikeReason": "Keep the variety show rolling with handmade sets, oddball performers and familiar tunes.",
       "trailerUrl": "https://www.youtube.com/watch?v=A1EtUOSpTds",
       "trailerChannel": "Video Bizarre",
-      "trailerType": "CBS TV Promo"
+      "trailerType": "CBS TV Promo",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "Expect some noisy slapstick when the bells hit themselves on the head."
     },
     {
       "tab": "specials",
@@ -32891,7 +33666,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=lWhPb5rEYR4",
       "trailerChannel": "Analog Memories",
       "trailerType": "Fox Family TV Promo (1998 Broadcast)",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Two discarded toys face a flood and a dogfight after their owners throw them away."
     },
     {
       "tab": "specials",
@@ -33001,7 +33779,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=AVkWIdwpGLM",
       "trailerChannel": "YouTube Movies",
       "trailerType": "Official Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The toys fear freezing forever if humans catch them moving, and one scene feels like a goodbye."
     },
     {
       "tab": "specials",
@@ -33061,7 +33842,10 @@
       "moreLikeReason": "Opus has good company in these four-legged dreamers with their sights set on Santa’s sleigh.",
       "trailerUrl": "https://www.youtube.com/watch?v=gOHpmN1o6Tc",
       "trailerChannel": "Play Pause Video",
-      "trailerType": "CBS TV Promo"
+      "trailerType": "CBS TV Promo",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A nightmare about a plane going down precedes a rescue after Santa’s sleigh accident."
     },
     {
       "tab": "specials",
@@ -33152,7 +33936,16 @@
         "h:mickey-s-christmas-carol:1983"
       ],
       "moreLikeReason": "Swap Magoo for another unlikely Scrooge and see how the Christmas ghosts handle their new star.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Full 52-minute program with revised sponsor titles. Mr. Magoo’s Christmas Carol, US Blu-ray.",
+      "collectorDist": "Classic Media, 2010",
+      "collectorStream": "Peacock lists a 52-minute version. Check for the Broadway opening. No restoration of the Timex signs verified.",
+      "collectorTip": "Magoo should sing about Broadway before the Dickens story begins and return for the curtain call afterward.",
+      "collectorEdited": "Shortened airings can lose the Broadway opening and curtain call. The commercial titles also omit the original flashing Timex signs.",
+      "collectorSource": "https://www.slantmagazine.com/dvd/mr-magoos-christmas-carol/",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "The last ghost shows Scrooge a grim future involving death and a funeral."
     },
     {
       "tab": "specials",
@@ -33237,7 +34030,10 @@
       "moreLikeReason": "A barnyard dream pairs beautifully with another little animal hoping for a chance to shine.",
       "trailerUrl": "https://www.youtube.com/watch?v=T1LfywtsMWE",
       "trailerChannel": "Mavshack Movies",
-      "trailerType": "Trailer"
+      "trailerType": "Trailer",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "An aunt dismisses Santa as a fantasy, and a barn fire haunts a young boy."
     },
     {
       "tab": "specials",
@@ -33330,7 +34126,16 @@
       "trailerUrl": "https://www.youtube.com/watch?v=8ZH2l6LxVMA",
       "trailerChannel": "YouTube Movies",
       "trailerType": "Official Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "No corrected DVD, Blu-ray, UHD or stream verified. For the earlier audio, seek The Little Drummer Boy, Christmas Classics Series, US VHS #27310.",
+      "collectorDist": "Family Home Entertainment, 1989 (VHS)",
+      "collectorStream": "No verified stream with both the Garson line and the missing drums.",
+      "collectorTip": "Check for catalog number 27310 and listen for the drums on either side of the song. No audio fix was verified for the 2007 Limited Keepsake Edition DVD.",
+      "collectorEdited": "The remastered version loses drum effects around “Why Can’t the Animals Smile?” and replaces a Greer Garson line near the manger with Paul Frees’s temporary recording.",
+      "collectorSource": "https://vhscollector.com/movie/little-drummer-boy",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A raid leaves Aaron orphaned, and a beloved lamb is badly hurt later."
     },
     {
       "tab": "specials",
@@ -33401,7 +34206,10 @@
       "moreLikeReason": "An ordinary outing becomes a big adventure when you see the world at picture-book height.",
       "trailerUrl": "https://www.youtube.com/watch?v=BYUO4G9oH8g",
       "trailerChannel": "Ezra Jack Keats Foundation",
-      "trailerType": "TV Special Trailer"
+      "trailerType": "TV Special Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "Peter’s snowy walk has one brief dinner mishap and a comforting finish."
     },
     {
       "tab": "specials",
@@ -33482,7 +34290,10 @@
         "s:the-snowy-day:2016"
       ],
       "moreLikeReason": "A missing letter or a tricky gift can feel enormous to these gentle childhood friends.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Pooh tries filling in for Santa before Christopher Robin credits Santa for the real gifts."
     },
     {
       "tab": "specials",
@@ -33563,7 +34374,10 @@
       ],
       "moreLikeReason": "A wrong turn sends each little traveler on a wintry search for a place to belong.",
       "trailerUrl": "https://www.youtube.com/watch?v=a99T_PyCt7Q",
-      "trailerChannel": "Gruffalo World"
+      "trailerChannel": "Gruffalo World",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A long separation from family leads to a close call in a fireplace before Santa arrives."
     },
     {
       "tab": "specials",
@@ -33657,7 +34471,10 @@
       "moreLikeReason": "Meet the other Rankin/Bass characters who can change the weather with a flick of the wrist.",
       "trailerUrl": "https://www.youtube.com/watch?v=UxQGoqjONnk",
       "trailerChannel": "Rotten Tomatoes Classic Trailers",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A villain kidnaps Elisa and wants to force her to marry him."
     },
     {
       "tab": "specials",
@@ -33715,7 +34532,10 @@
         "m:niko-and-the-way-to-the-stars:2008"
       ],
       "moreLikeReason": "See who else has the nerve to try out for the most famous reindeer team in the world.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A rival cheats during the race and knocks Robbie down with a hurdle."
     },
     {
       "tab": "specials",
@@ -33795,7 +34615,10 @@
         "s:winnie-the-pooh-and-christmas-too:1991"
       ],
       "moreLikeReason": "When Santa gets the wrong message, someone has to straighten things out before Christmas morning.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A mouse calls Santa a lie in a letter, though Santa later appears in person."
     },
     {
       "tab": "specials",
@@ -33862,7 +34685,10 @@
         "s:rudolph-the-red-nosed-reindeer:1964"
       ],
       "moreLikeReason": "Rookie reindeer, mysterious hoofprints and a glowing nose turn a familiar carol into a cartoon adventure.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A hostile mailman tricks and chases Olive as she tries to reach Santa."
     },
     {
       "tab": "specials",
@@ -33931,7 +34757,10 @@
         "h:somewhere-in-dreamland:1936",
         "s:ziggy-s-gift:1982"
       ],
-      "moreLikeReason": "A cold night in the city looks different through the eyes of a hungry child or a penniless mouse."
+      "moreLikeReason": "A cold night in the city looks different through the eyes of a hungry child or a penniless mouse.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A hungry Panther works as a store Santa before the real Santa makes a delivery."
     },
     {
       "tab": "specials",
@@ -34001,7 +34830,10 @@
         "m:a-boy-called-christmas:2021"
       ],
       "moreLikeReason": "Compare three more versions of how Santa got his start, long before the annual sleigh ride.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Monsters go to war, and the immortals must decide whether an aging Santa will die."
     },
     {
       "tab": "specials",
@@ -34068,7 +34900,10 @@
         "m:noelle:2019",
         "s:the-year-without-a-santa-claus:1974"
       ],
-      "moreLikeReason": "When Santa can’t make his rounds, a very unlikely relief crew gets the call."
+      "moreLikeReason": "When Santa can’t make his rounds, a very unlikely relief crew gets the call.",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Fred dismisses costumed Santas and doubts the injured visitor until he sees the reindeer."
     },
     {
       "tab": "specials",
@@ -34160,7 +34995,10 @@
         "s:the-little-drummer-boy:1968"
       ],
       "moreLikeReason": "A humble traveler gives kids a fresh view of the long road to Bethlehem.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Nestor faces cruel teasing and loses his mother in a snowstorm."
     },
     {
       "tab": "specials",
@@ -34242,7 +35080,10 @@
         "v:the-best-christmas-pageant-ever:1983"
       ],
       "moreLikeReason": "There’s always one kid, or one caveman, who can turn a Christmas play into an adventure.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "Sally questions whether Snoopy in his street Santa outfit is the real deal."
     },
     {
       "tab": "specials",
@@ -34322,7 +35163,10 @@
         "h:ice-age-a-mammoth-christmas:2011"
       ],
       "moreLikeReason": "Give another animated misfit the impossible job of planning a perfect family holiday.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Gingy’s scary story shows a giant Santa eating a living gingerbread cookie."
     },
     {
       "tab": "specials",
@@ -34398,7 +35242,10 @@
         "s:nestor-the-long-eared-christmas-donkey:1977",
         "v:the-first-christmas:1998"
       ],
-      "moreLikeReason": "Follow the shepherd with another quiet, handcrafted telling of faith and hope at Christmas."
+      "moreLikeReason": "Follow the shepherd with another quiet, handcrafted telling of faith and hope at Christmas.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Lightning blinds a young shepherd, who later searches for his sheep in woods where wolves roam."
     },
     {
       "tab": "specials",
@@ -34475,7 +35322,10 @@
         "s:cricket-on-the-hearth:1967"
       ],
       "moreLikeReason": "Let Dickens supply the characters and see what happens when a miser or a cricket takes the stage.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A song links Santa to the spirit of giving, and Scrooge faces a frightening graveyard scene."
     },
     {
       "tab": "specials",
@@ -34535,7 +35385,10 @@
         "s:shrek-the-halls:2007"
       ],
       "moreLikeReason": "Another familiar crew of animated troublemakers gets a chance to turn Christmas upside down.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The animals accidentally bring down Santa’s sleigh, leaving him briefly confused."
     },
     {
       "tab": "specials",
@@ -34615,7 +35468,10 @@
         "s:jack-frost:1979",
         "s:rudolph-and-frosty-s-christmas-in-july:1979"
       ],
-      "moreLikeReason": "Stay in the Rankin/Bass winter wonderland for another visit with Frosty or his rival Jack Frost."
+      "moreLikeReason": "Stay in the Rankin/Bass winter wonderland for another visit with Frosty or his rival Jack Frost.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Jack Frost blows the hat away and Frosty briefly stops moving."
     },
     {
       "tab": "specials",
@@ -34694,7 +35550,10 @@
         "s:the-leprechaun-s-christmas-gold:1981"
       ],
       "moreLikeReason": "Go deeper into the stranger corners of Rankin/Bass, where winter magic comes with a villain.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A menacing wizard puts Frosty and his whole family at risk of melting."
     },
     {
       "tab": "specials",
@@ -34761,7 +35620,10 @@
         "s:a-pink-christmas:1978",
         "s:ziggy-s-gift:1982"
       ],
-      "moreLikeReason": "Return to the city at Christmas for a cartoon about getting lost in the crowd."
+      "moreLikeReason": "Return to the city at Christmas for a cartoon about getting lost in the crowd.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Loud city noise builds to a sudden blackout before the carols begin."
     },
     {
       "tab": "specials",
@@ -34838,7 +35700,10 @@
         "v:the-very-first-noel:2006",
         "s:nestor-the-long-eared-christmas-donkey:1977"
       ],
-      "moreLikeReason": "Follow Aaron back to his first Christmas or travel to Bethlehem with a donkey or three wise men."
+      "moreLikeReason": "Follow Aaron back to his first Christmas or travel to Bethlehem with a donkey or three wise men.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A Roman soldier burns Aaron’s beloved drum despite his pleas."
     },
     {
       "tab": "specials",
@@ -34930,7 +35795,10 @@
         "m:santa-claus-conquers-the-martians:1964",
         "s:he-man-and-she-ra-a-christmas-special:1985"
       ],
-      "moreLikeReason": "Explaining Christmas gets a lot trickier when your guests come from another planet."
+      "moreLikeReason": "Explaining Christmas gets a lot trickier when your guests come from another planet.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Two boys fall through lake ice during a chase to rescue a pet goose."
     },
     {
       "tab": "specials",
@@ -35006,7 +35874,10 @@
         "h:mickey-s-good-deed:1932"
       ],
       "moreLikeReason": "Giving a present gets complicated when it means parting with something you love.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Two tricksters lure Pinocchio away with a promise of work for Santa."
     },
     {
       "tab": "specials",
@@ -35087,7 +35958,10 @@
         "s:the-leprechaun-s-christmas-gold:1981"
       ],
       "moreLikeReason": "Take another detour through the stop-motion worlds of Rankin/Bass, misfits and monsters included.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A giant bird kidnaps a baby who feels hurt when others laugh at his ears."
     },
     {
       "tab": "specials",
@@ -35154,7 +36028,10 @@
         "s:rudolph-s-shiny-new-year:1976"
       ],
       "moreLikeReason": "Another Rankin/Bass adventure takes you into a land of strange magic and even stranger villains.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A wailing banshee changes her appearance and puts a sailor under a sleeping curse."
     },
     {
       "tab": "specials",
@@ -35236,7 +36113,10 @@
       ],
       "moreLikeReason": "Revisit the missions that make a performance review with Santa such a nerve-racking prospect.",
       "trailerUrl": "https://www.youtube.com/watch?v=mdt4cUY53kw",
-      "trailerChannel": "Disney Channel Animation"
+      "trailerChannel": "Disney Channel Animation",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A small fire leaves the elves worried about telling Santa what happened."
     },
     {
       "tab": "specials",
@@ -35328,7 +36208,10 @@
       ],
       "moreLikeReason": "See what happens when another catchy Christmas lyric gets a whole cartoon to itself.",
       "trailerUrl": "https://www.youtube.com/watch?v=HFATUs4HtkE",
-      "trailerChannel": "Grandma Got Run Over By A Reindeer -- Animated TV Special"
+      "trailerChannel": "Grandma Got Run Over By A Reindeer -- Animated TV Special",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A police officer tells Jake there’s no Santa while Grandma is missing, though Santa appears later."
     },
     {
       "tab": "specials",
@@ -35387,7 +36270,10 @@
         "v:the-christmas-miracle-of-jonathan-toomey:2007"
       ],
       "moreLikeReason": "Stay with Dickens or visit another struggling craftsman whose Christmas needs a little grace.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Gunshots suggest that a ship’s captain kills three animals offscreen."
     },
     {
       "tab": "specials",
@@ -35458,7 +36344,10 @@
       "moreLikeReason": "A big cartoon scheme, a few bruised egos and a dash of Christmas spirit make a fine encore.",
       "trailerUrl": "https://www.youtube.com/watch?v=PB7k8yYITV8",
       "trailerChannel": "Khalil / Retro",
-      "trailerType": "Cartoon Network Double-Feature Promo"
+      "trailerType": "Cartoon Network Double-Feature Promo",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Eddy scoffs at Santa and snoops through hidden presents before Santa flies by."
     },
     {
       "tab": "specials",
@@ -35562,7 +36451,10 @@
       "moreLikeReason": "Grab a front-row seat for another Christmas play that could go off the rails at any moment.",
       "trailerUrl": "https://www.youtube.com/watch?v=i_9kTY0gobE",
       "trailerChannel": "BroadwayHD",
-      "trailerType": "Streaming Trailer"
+      "trailerType": "Streaming Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The Christmas ghosts are actors in a play full of slapstick mishaps."
     },
     {
       "tab": "specials",
@@ -35643,7 +36535,10 @@
       "moreLikeReason": "Keep the social panic going as coworkers and classmates scramble to look festive on cue.",
       "trailerUrl": "https://www.youtube.com/watch?v=h3ec1yrSBUY",
       "trailerChannel": "Netflix",
-      "trailerType": "Official Trailer"
+      "trailerType": "Official Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The boss wears a Santa suit for an office gag, and the sudden metal screams get loud."
     },
     {
       "tab": "specials",
@@ -35720,7 +36615,10 @@
       "moreLikeReason": "See a family tradition through the eyes of a small child, a curious bear or a very excited puppy.",
       "trailerUrl": "https://www.youtube.com/watch?v=2C5JWPosl2M",
       "trailerChannel": "Channel 4",
-      "trailerType": "Official Trailer"
+      "trailerType": "Official Trailer",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A frightened cat spends the night on a snowy roof while her family worries."
     },
     {
       "tab": "specials",
@@ -35793,7 +36691,10 @@
         "s:winnie-the-pooh-and-christmas-too:1991",
         "e:phineas-and-ferb:phineas-and-ferb-christmas-vacation:2009"
       ],
-      "moreLikeReason": "Santa’s mail and the naughty list both need a little last-minute troubleshooting."
+      "moreLikeReason": "Santa’s mail and the naughty list both need a little last-minute troubleshooting.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A child’s loud tantrums and the prospect of getting no presents may worry little viewers."
     },
     {
       "tab": "specials",
@@ -35865,7 +36766,10 @@
         "s:a-flintstones-christmas-carol:1994",
         "s:the-smurfs-christmas-special:1982"
       ],
-      "moreLikeReason": "Give another familiar Saturday-morning cartoon crew a shot at rescuing Christmas."
+      "moreLikeReason": "Give another familiar Saturday-morning cartoon crew a shot at rescuing Christmas.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Falling snow nearly hits Yogi, who later meets the real Santa while dressed as him."
     },
     {
       "tab": "specials",
@@ -35934,7 +36838,10 @@
         "h:an-almost-christmas-story:2024",
         "h:pluto-s-christmas-tree:1952"
       ],
-      "moreLikeReason": "A Christmas tree looks very different when you’re one of the animals living in it."
+      "moreLikeReason": "A Christmas tree looks very different when you’re one of the animals living in it.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The raccoons lose their tree home and a dog chases them through the forest."
     },
     {
       "tab": "specials",
@@ -36006,7 +36913,10 @@
         "h:bugs-bunny-s-christmas-carol:1979",
         "h:mickey-s-christmas-carol:1983"
       ],
-      "moreLikeReason": "See how three more cartoon stars tackle Scrooge, from a Broadway turn to a rabbit’s revenge."
+      "moreLikeReason": "See how three more cartoon stars tackle Scrooge, from a Broadway turn to a rabbit’s revenge.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Even in Bedrock’s stage play, the final ghost shows Scrooge a frightening grave."
     },
     {
       "tab": "specials",
@@ -36077,7 +36987,10 @@
       ],
       "moreLikeReason": "A rabbit, a rag doll and a teddy bear know how much it matters to be somebody’s favorite toy.",
       "trailerUrl": "https://www.youtube.com/watch?v=49R6Ri6oV3E",
-      "trailerChannel": "Apple TV"
+      "trailerChannel": "Apple TV",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A boy’s serious illness and separation from his favorite toy can be upsetting."
     },
     {
       "tab": "specials",
@@ -36148,7 +37061,10 @@
         "h:alien-xmas:2020",
         "m:merry-little-batman:2023"
       ],
-      "moreLikeReason": "Send the kids on another animated adventure with visitors from space or a young hero in a cape."
+      "moreLikeReason": "Send the kids on another animated adventure with visitors from space or a young hero in a cape.",
+      "santaStatus": "Santa Spoiler",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "After some cartoon battles, viewers learn who wore the Santa suit to give the children presents."
     },
     {
       "tab": "specials",
@@ -36230,7 +37146,10 @@
       ],
       "moreLikeReason": "Stay in the picture-book world where the smallest Christmas worries deserve a big hug.",
       "trailerUrl": "https://www.youtube.com/watch?v=Oa1mBBayNWE",
-      "trailerChannel": "Universal Pictures At Home"
+      "trailerChannel": "Universal Pictures At Home",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A fire truck responds to a brief accidental fire in an otherwise playful story."
     },
     {
       "tab": "specials",
@@ -36300,7 +37219,10 @@
         "s:the-christmas-raccoons:1980",
         "s:yogi-s-first-christmas:1980"
       ],
-      "moreLikeReason": "Revisit the Saturday-morning era for another Christmas rescue by a team of cartoon friends."
+      "moreLikeReason": "Revisit the Saturday-morning era for another Christmas rescue by a team of cartoon friends.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "Wolves threaten two children after a sinister stranger causes a sleigh crash."
     },
     {
       "tab": "specials",
@@ -36373,7 +37295,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=iTJaBHy5K8U",
       "trailerChannel": "VHS Tape For A Brain — Main Video Library",
       "trailerType": "Home Video Trailer",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A sick boy needs cheering up, and the ending shows Santa and Mrs Claus together."
     },
     {
       "tab": "specials",
@@ -36445,7 +37370,10 @@
       "moreLikeReason": "Once the tree comes home, somebody has to think about who was living in the branches.",
       "trailerUrl": "https://www.youtube.com/watch?v=o5lOFLra3uA",
       "trailerChannel": "robatsea2009",
-      "trailerType": "NBC Double-Feature Promo"
+      "trailerType": "NBC Double-Feature Promo",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "An eagle flings an axe back at Papa Bear during a snowy tree hunt."
     },
     {
       "tab": "specials",
@@ -36595,7 +37523,10 @@
       "trailerUrl": "https://www.youtube.com/watch?v=vo6Bp0nSq7E",
       "trailerChannel": "Wallace & Gromit",
       "trailerType": "Official Trailer",
-      "streamingUpdatedV34": true
+      "streamingUpdatedV34": true,
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "A robot dog traps the heroes on a conveyor belt headed toward a mincing machine."
     },
     {
       "tab": "specials",
@@ -36657,7 +37588,10 @@
       ],
       "trivia": "",
       "id": "s:the-bear-who-slept-through-christmas:1973",
-      "presClass": "verified"
+      "presClass": "verified",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "None",
+      "parentHeadsUp": "Santa himself helps a sleepy bear discover what Christmas means."
     },
     {
       "tab": "specials",
@@ -36710,7 +37644,10 @@
         }
       ],
       "trivia": "",
-      "id": "s:yes-virginia-there-is-a-santa-claus:1974"
+      "id": "s:yes-virginia-there-is-a-santa-claus:1974",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Classmates tease Virginia about believing in Santa before the story reassures her."
     },
     {
       "tab": "specials",
@@ -36762,7 +37699,10 @@
         }
       ],
       "trivia": "",
-      "id": "s:elmo-saves-christmas:1996"
+      "id": "s:elmo-saves-christmas:1996",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Elmo meets Santa and makes a wish that leaves Big Bird missing Snuffy for a long stretch."
     },
     {
       "tab": "specials",
@@ -36816,7 +37756,10 @@
       ],
       "trivia": "",
       "id": "s:the-first-snow-of-winter:1998",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Watch-Out for Young Kids",
+      "parentHeadsUp": "An injured duckling gets separated from his family and faces a hungry fox."
     },
     {
       "tab": "specials",
@@ -36868,7 +37811,10 @@
         }
       ],
       "trivia": "",
-      "id": "s:i-want-a-dog-for-christmas-charlie-brown:2003"
+      "id": "s:i-want-a-dog-for-christmas-charlie-brown:2003",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The kids spot a dog in a Santa suit, and several arguments end in cartoon whacks."
     },
     {
       "tab": "specials",
@@ -36922,7 +37868,10 @@
       ],
       "trivia": "",
       "id": "s:a-muppets-christmas-letters-to-santa:2008",
-      "presClass": "edited"
+      "presClass": "edited",
+      "santaStatus": "Mild Doubt",
+      "scareFlag": "None",
+      "parentHeadsUp": "Pepe laughs at the idea of believing in Santa before the real Santa appears."
     },
     {
       "tab": "specials",
@@ -36977,7 +37926,10 @@
       "trivia": "",
       "id": "s:the-gruffalo-s-child:2011",
       "trailerUrl": "https://www.youtube.com/watch?v=DHhcpmZ55BQ",
-      "trailerChannel": "Gruffalo World"
+      "trailerChannel": "Gruffalo World",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "A giant mouse shadow gives the little Gruffalo a scare in the dark woods."
     },
     {
       "tab": "specials",
@@ -37030,7 +37982,10 @@
       "trivia": "",
       "id": "s:a-christmas-panic:2013",
       "trailerUrl": "https://www.youtube.com/watch?v=RrsHLFT4z8c",
-      "trailerChannel": "My French Stories"
+      "trailerChannel": "My French Stories",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "After a noisy fight ruins dessert, Horse calls Santa to cancel the presents."
     },
     {
       "tab": "specials",
@@ -37085,7 +38040,10 @@
       "trivia": "",
       "id": "s:angela-s-christmas-wish:2020",
       "trailerUrl": "https://www.youtube.com/watch?v=vI19gW8H04Q",
-      "trailerChannel": "Netflix Jr."
+      "trailerChannel": "Netflix Jr.",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "Missing their dad, two children sneak onto the docks and almost board a ship."
     },
     {
       "tab": "specials",
@@ -37140,7 +38098,10 @@
       "trivia": "",
       "id": "s:the-lego-star-wars-holiday-special:2020",
       "trailerUrl": "https://www.youtube.com/watch?v=-bZxO5Dn9x0",
-      "trailerChannel": "Star Wars"
+      "trailerChannel": "Star Wars",
+      "santaStatus": "Santa-Safe",
+      "scareFlag": "Mild",
+      "parentHeadsUp": "The Life Day celebration includes comic lightsaber fights, blaster fire and explosions."
     },
     {
       "tab": "shorts",
@@ -37587,7 +38548,13 @@
         "h:christmas-comes-but-once-a-year:1936"
       ],
       "moreLikeReason": "See how vintage animators put music and motion into every toy in the box.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Original doll sequence. Walt Disney Treasures: More Silly Symphonies, Volume Two, US DVD, Disc 2 → From the Vault.",
+      "collectorDist": "Walt Disney Home Entertainment, 2006",
+      "collectorStream": "No unedited Disney+ print verified.",
+      "collectorTip": "Look for More Silly Symphonies on the tin. Leonard Maltin introduces the cartoons in this section and provides context for the stereotypes.",
+      "collectorEdited": "The 2009 Walt Disney Animation Collection Volume 7 DVD drops about 25 seconds involving two dolls and a racist caricature. A Disney+ print also omits the gag.",
+      "collectorSource": "https://dvdizzy.com/moresillysymphoniesb.html"
     },
     {
       "tab": "shorts",
@@ -38659,7 +39626,13 @@
         "h:pluto-s-christmas-tree:1952"
       ],
       "moreLikeReason": "Chipmunks or ducklings, the smallest players in these Disney battles have the sharpest tactics.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Standalone cartoon with Donald’s toy rifle scene. Walt Disney Treasures: The Chronological Donald, Volume Three (1947–1950), US DVD, Disc 2.",
+      "collectorDist": "Walt Disney Home Entertainment, 2007",
+      "collectorStream": "No stream verified to preserve all three documented gags.",
+      "collectorTip": "Choose the 1949 short on Disc 2. Donald loads the gun with nuts during his battle with Chip and Dale.",
+      "collectorEdited": "Disney Channel cut several weapon jokes, including Donald dressed as Santa threatening the chipmunks and firing nuts at them.",
+      "collectorSource": "https://insidepulse.com/2007/12/27/72657/"
     },
     {
       "tab": "shorts",
@@ -38906,7 +39879,13 @@
         "h:the-pups-christmas:1936"
       ],
       "moreLikeReason": "The tree, the toys and even the popcorn are fair game once the animals get into the Christmas spirit.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Standalone cartoon. Walt Disney Treasures: Mickey Mouse in Living Color, Volume Two, US DVD, Disc 1.",
+      "collectorDist": "Walt Disney Home Entertainment, 2004",
+      "collectorStream": "Disney+ lists the 1952 short separately. The listing alone does not establish the original credits.",
+      "collectorTip": "Select the 1952 short on Disc 1. The same set has Mickey’s Christmas Carol on Disc 2.",
+      "collectorEdited": "Mickey’s Magical Christmas: Snowed In at the House of Mouse incorporates the cartoon without its original credits.",
+      "collectorSource": "https://dvdizzy.com/mmlivingcolor2.html"
     },
     {
       "tab": "shorts",
@@ -39362,7 +40341,13 @@
         "m:the-muppet-christmas-carol:1992"
       ],
       "moreLikeReason": "Give Dickens a second cast of old friends and see who makes the best miser.",
-      "presClass": "edited"
+      "presClass": "edited",
+      "collectorEdition": "Standalone short in 1.66:1. Walt Disney Treasures: Mickey Mouse in Living Color, Volume Two, US two-DVD set, Disc 2.",
+      "collectorDist": "Walt Disney Home Entertainment, 2004",
+      "collectorStream": "Disney+ lists the standalone 1983 short. The listing does not verify the 1.66:1 presentation.",
+      "collectorTip": "Look for Volume Two and play Disc 2. The 2013 Blu-ray’s tighter 1.78:1 framing is a separate issue from the TV edit.",
+      "collectorEdited": "ABC Family shortened Marley’s exit. Mickey’s Magical Christmas omits the original credits. The 30th Anniversary Blu-ray shows less height than the 1.66:1 DVD.",
+      "collectorSource": "https://dvdizzy.com/mickeyschristmascarol-bluray.html"
     },
     {
       "tab": "shorts",
