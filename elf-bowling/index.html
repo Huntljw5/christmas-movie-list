@@ -32,6 +32,16 @@
   #shareFallback textarea{width:100%;height:80px;font-size:15px;box-sizing:border-box}
   #shareFallback button{margin-top:8px;font-size:16px;padding:6px 16px}
 </style>
+  <script>
+    window.goatcounter = {
+      path: function(p) {
+        var view = new URLSearchParams(location.search).get('view');
+        return view ? p + '?view=' + encodeURIComponent(view) : p;
+      }
+    };
+  </script>
+  <script data-goatcounter="https://christmasmoviearchive.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <canvas id="game" aria-label="Elf Bowling game"></canvas>
