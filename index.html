@@ -1153,8 +1153,9 @@ a.note-src { font-weight: 600; text-decoration: underline; text-decoration-color
   <script>
     window.goatcounter = {
       path: function(p) {
+        var base = p.split('?')[0];
         var view = new URLSearchParams(location.search).get('view');
-        return view ? p + '?view=' + encodeURIComponent(view) : p;
+        return view ? base + '?view=' + encodeURIComponent(view) : base;
       }
     };
   </script>
