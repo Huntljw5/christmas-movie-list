@@ -33,13 +33,7 @@
   #shareFallback button{margin-top:8px;font-size:16px;padding:6px 16px}
 </style>
   <script>
-    window.goatcounter = {
-      path: function(p) {
-        var base = p.split('?')[0];
-        var view = new URLSearchParams(location.search).get('view');
-        return view ? base + '?view=' + encodeURIComponent(view) : base;
-      }
-    };
+    window.goatcounter = { no_events: true, referrer: "", path() { return location.search === "" ? "/elf-bowling/" : null; } };
   </script>
   <script data-goatcounter="https://christmasmoviearchive.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
