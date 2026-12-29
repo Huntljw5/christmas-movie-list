@@ -116,7 +116,11 @@ try {
       !c.params.r && !c.params.e && !/SYNTHMARK123|REFMARK/.test(JSON.stringify(c));
   }
   async function navigate(env, url) {
+    const previous = env.page.url().split('#')[0];
     await env.page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    if (previous === url.split('#')[0]) {
+      await env.page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 });
+    }
     await sleep(350);
   }
   async function withPage(transport, fn) {

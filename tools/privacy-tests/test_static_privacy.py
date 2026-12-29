@@ -17,6 +17,7 @@ EXPECTED = {
     "elf-bowling/index.html": 'window.goatcounter = { no_events: true, referrer: "", path() { return location.search === "" ? "/elf-bowling/" : null; } };',
 }
 CONFIG = re.compile(r"window\s*\.\s*goatcounter\s*=\s*\{.*?\}\s*;", re.DOTALL)
+ASSIGNMENT = re.compile(r"window\s*\.\s*goatcounter\s*=(?!=)")
 FORBIDDEN = re.compile(
     r"goatcounter\s*\.\s*(?:count|visit)\s*\(|data-goatcounter-settings"
     r"|google-analytics|googletagmanager|(?<![\w-])gtag\s*\(|plausible\.(?:io|js)"
@@ -63,8 +64,10 @@ class StaticPrivacy(unittest.TestCase):
                 self.assertIsNone(FORBIDDEN.search(text), f"{name}: forbidden analytics or legacy path logic")
                 self.assertFalse(any("unsafe-url" in p.lower() for p in tags.policies))
                 configs = list(CONFIG.finditer(text))
-                if tags.loaders or configs or name in EXPECTED:
+                assignments = list(ASSIGNMENT.finditer(text))
+                if tags.loaders or assignments or name in EXPECTED:
                     self.assertEqual(len(tags.loaders), 1)
+                    self.assertEqual(len(assignments), 1)
                     self.assertEqual(len(configs), 1)
                     tag, attrs, loader_line = tags.loaders[0]
                     self.assertEqual(tag, "script")
@@ -75,8 +78,7 @@ class StaticPrivacy(unittest.TestCase):
                     self.assertLess(text.count("\n", 0, configs[0].start()) + 1, loader_line)
                     self.assertIn(name, EXPECTED, "new counted page needs an explicit privacy policy")
                     # Source equality also excludes untested branches and fallback behavior.
-                    self.assertEqual(re.sub(r"\s+", "", configs[0].group()),
-                                     re.sub(r"\s+", "", EXPECTED[name]))
+                    self.assertEqual(configs[0].group(), EXPECTED[name])
 
     def test_path_callback_in_node(self):
         node = shutil.which("node")
