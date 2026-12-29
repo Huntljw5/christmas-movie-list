@@ -418,8 +418,9 @@ def _normalize_js(source):
 def _goatcounter_rows(name, text):
     """Check the loader and the active GoatCounter config of one page.
 
-    Accepts privacy Option A (exact reviewed config as the whole body of an executable
-    inline script) or the legacy main-branch config whose path function strips the query.
+    Accepts only privacy Option A (exact reviewed config as the whole body of an
+    executable inline script). The older leaky main-branch config whose path function
+    strips the query is reported as FAIL (NON-OPTION-A).
     Only executable inline scripts are inspected, with JavaScript comments removed, so a
     commented-out or non-script copy of a config cannot make a page pass.
     """
@@ -439,7 +440,8 @@ def _goatcounter_rows(name, text):
         if match and LEGACY_STRIP.search(match.group(1)):
             legacy = True
     if legacy:
-        rows.append(("PASS", "GoatCounter", f"{name}: path strips query (legacy main config)"))
+        rows.append(("FAIL", "GoatCounter",
+                     f"{name}: legacy main-branch query-stripping config is not privacy Option A (NON-OPTION-A)"))
     elif any("goatcounter" in body for body in bodies):
         rows.append(("FAIL", "GoatCounter",
                      f"{name}: active config is neither privacy Option A nor a query-stripping legacy path"))

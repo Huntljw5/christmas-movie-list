@@ -15,6 +15,11 @@ HTML = """<script>window.goatcounter = { path: function(p) {
     return p.split('?')[0]; } };</script>
 <script src="//gc.zgo.at/count.js"
  data-goatcounter="https://christmasmoviearchive.goatcounter.com/count"></script>"""
+LOADER_TAG = ('<script data-goatcounter="https://christmasmoviearchive.goatcounter.com/count"\n'
+              '        async src="//gc.zgo.at/count.js"></script>')
+# Privacy Option A configs (draft PR #1); the strict check passes only these.
+OPTION_A_MAIN = "<script>" + checks.OPTION_A_CONFIG["index.html"] + "</script>\n" + LOADER_TAG
+OPTION_A_BOWLING = "<script>" + checks.OPTION_A_CONFIG["elf-bowling/index.html"] + "</script>\n" + LOADER_TAG
 STUB = """<meta property="og:title" content="Title">
 <meta property="og:description" content="Description">
 <meta property="og:image" content="https://example.com/image.png">
@@ -34,7 +39,7 @@ DATA = {
 
 @contextlib.contextmanager
 def virtual_site(data=None, *, raw=None, cname=b"christmasmoviearchive.com",
-                 main=HTML, bowling=HTML, share=None, status=b""):
+                 main=OPTION_A_MAIN, bowling=OPTION_A_BOWLING, share=None, status=b""):
     root = Path("/virtual")
     files = {
         root / "data.json": json.dumps(DATA if data is None else data) if raw is None else raw,
@@ -185,11 +190,16 @@ class StaticChecksTest(unittest.TestCase):
         self.assert_row(rows, "WARN", "share", "not a known")
 
     def test_current_repository_offline(self):
+        # This branch is based on main, whose analytics config predates privacy Option A.
+        # The strict GoatCounter check must FAIL exactly those legacy configs and nothing else.
         root = Path(__file__).resolve().parents[2]
         with mock.patch.object(socket, "socket", side_effect=AssertionError("network used")):
             data, rows = checks.run_static(root)
         self.assertIsInstance(data, dict)
-        self.assertFalse([row for row in rows if row[0] == "FAIL"], rows)
+        failures = [row for row in rows if row[0] == "FAIL"]
+        self.assertTrue(all(c == "GoatCounter" and "NON-OPTION-A" in d for _, c, d in failures), failures)
+        self.assertEqual(sorted(d.split(":")[0] for _, _, d in failures),
+                         ["elf-bowling/index.html", "index.html"])
 
 
 if __name__ == "__main__":

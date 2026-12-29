@@ -39,11 +39,12 @@ class GoatCounterOptionATests(unittest.TestCase):
         rows = gc("elf-bowling/index.html", page(static_checks.OPTION_A_CONFIG["index.html"]))
         self.assertEqual(rows[1][0], "FAIL")
 
-    def test_legacy_query_stripping_still_passes(self):
+    def test_legacy_query_stripping_fails_as_non_option_a(self):
         legacy = ("window.goatcounter = { path: function(p) { var base = p.split('?')[0];"
                   " return base; } };")
         rows = gc("index.html", page(legacy))
-        self.assertEqual(rows[1][0], "PASS")
+        self.assertEqual(rows[1][0], "FAIL")
+        self.assertIn("NON-OPTION-A", rows[1][2])
 
     def test_commented_out_configs_do_not_pass(self):
         option_a = static_checks.OPTION_A_CONFIG["index.html"]
@@ -124,8 +125,13 @@ class ReportAliasTests(unittest.TestCase):
 
     def test_ordinary_report_still_written(self):
         report = self.tmp / "ok.md"
-        self.assertEqual(self.run_check(report), 0)
-        self.assertIn("Health report", report.read_text())
+        # This branch's pages carry the pre-Option-A analytics config, which the strict
+        # GoatCounter check reports as FAIL, so the exit code is 1; the report is still written.
+        self.assertEqual(self.run_check(report), 1)
+        text = report.read_text()
+        self.assertIn("Health report", text)
+        fails = [line for line in text.splitlines() if line.startswith("| FAIL |")]
+        self.assertTrue(fails and all("NON-OPTION-A" in line for line in fails), fails)
 
 
 class UrlRetentionTests(unittest.TestCase):
@@ -180,3 +186,62 @@ class BrowserFlagTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StrictPrivacyTests(unittest.TestCase):
+    """Fix round 2: legacy analytics config fails; skipped external links are reported as not verified."""
+
+    def test_real_main_branch_legacy_configs_fail(self):
+        for name in ("index.html", "elf-bowling/index.html"):
+            with self.subTest(name=name):
+                text = (ROOT / name).read_text(encoding="utf-8")
+                self.assertIn("p.split('?')[0]", text)
+                rows = gc(name, text)
+                self.assertEqual(rows[1][0], "FAIL", rows)
+                self.assertIn("NON-OPTION-A", rows[1][2])
+
+    def test_legacy_config_fails_even_with_commented_option_a_copy(self):
+        legacy = ("window.goatcounter = { path: function(p) { var base = p.split('?')[0];"
+                  " return base; } };")
+        option_a = static_checks.OPTION_A_CONFIG["index.html"]
+        for text in (page(legacy + "\n/* " + option_a + " */"),
+                     "<html><head><!-- <script>" + option_a + "</script> --><script>" + legacy + "</script>" + LOADER + "</head></html>"):
+            with self.subTest(text=text[:50]):
+                self.assertEqual(gc("index.html", text)[1][0], "FAIL")
+
+    def test_commented_legacy_copy_does_not_fail_option_a_page(self):
+        option_a = static_checks.OPTION_A_CONFIG["index.html"]
+        legacy = "window.goatcounter = { path: function(p) { return p.split('?')[0]; } };"
+        rows = gc("index.html", page(option_a + "\n/* " + legacy + " */"))
+        self.assertEqual(rows[1][0], "PASS", rows)
+
+    def test_skipped_external_checks_are_reported_not_verified(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = Path(tmp) / "report.md"
+            proc = subprocess.run([sys.executable, "-B", str(HERE / "check.py"), "--offline",
+                                   "--report", str(report)], capture_output=True, text=True)
+            data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+            skipped = len(external.check_external(data))
+            self.assertGreater(skipped, 0)
+            self.assertIn(f"NOTE: {skipped} external citation checks SKIPPED — not verified.", proc.stdout)
+            self.assertIn(f"{skipped} external citation checks were SKIPPED and are NOT verified", report.read_text())
+
+
+class BrowserAnalyticsSeverityTests(unittest.TestCase):
+    """Fix round 2: a page that should not send analytics but does is FAIL, not WARN."""
+
+    def source(self):
+        return (HERE / "browser_checks.cjs").read_text(encoding="utf-8")
+
+    def test_unexpected_count_is_fail(self):
+        src = self.source()
+        branch = [line for line in src.splitlines() if "!expectCount && n !== 0" in line]
+        self.assertEqual(len(branch), 1, branch)
+        self.assertIn('status = "FAIL"', branch[0])
+        self.assertNotIn('status = "WARN"', branch[0])
+
+    def test_marker_or_query_leak_is_still_fail(self):
+        src = self.source()
+        branch = [line for line in src.splitlines() if "leak || queryInPath || refLeak" in line]
+        self.assertEqual(len(branch), 1, branch)
+        self.assertIn('status = "FAIL"', branch[0])

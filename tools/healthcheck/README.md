@@ -59,9 +59,9 @@ than being skipped. Set `HEALTHCHECK_NODE_PATH` if puppeteer-core is installed e
 
 ### GoatCounter
 
-The GoatCounter check accepts the privacy Option A config from draft PR #1 (exact
-reviewed config as the whole body of an executable inline script, per page) and the
-legacy main-branch query-stripping config. Only executable inline scripts are read,
+The GoatCounter check passes only the privacy Option A config from draft PR #1 (exact
+reviewed config as the whole body of an executable inline script, per page). The older
+leaky main-branch query-stripping config is a FAIL, labelled NON-OPTION-A. Only executable inline scripts are read,
 with JavaScript comments removed.
 
 ### Report path

@@ -197,6 +197,10 @@ def main(argv=None):
         rows.append(("SKIPPED", "Internal routes", "No explicit loopback --base-url and no --browser; rendered routes not verified"))
     for status, url, detail in check_external(data, enabled=args.external):
         rows.append((status, "External citation", f"{url} — {detail}"))
+    skipped_external = sum(1 for row in rows if row[0] == "SKIPPED" and row[1] == "External citation")
+    if skipped_external:
+        rows.append(("SKIPPED", "External citation", f"{skipped_external} external citation checks were SKIPPED and are NOT verified; "
+                     "skipped links have not been checked for reachability or validity"))
     summary, report = render(rows)
     try:
         write_report(args.report, root, report, args.overwrite)
@@ -204,6 +208,8 @@ def main(argv=None):
         print(f"Cannot write report: {exc}", file=sys.stderr)
         return 2
     print(summary)
+    if skipped_external:
+        print(f"NOTE: {skipped_external} external citation checks SKIPPED — not verified.")
     print(f"Report: {args.report}")
     return 1 if any(row[0] == "FAIL" for row in rows) else 0
 

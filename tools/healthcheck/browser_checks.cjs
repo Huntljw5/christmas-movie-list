@@ -190,7 +190,7 @@ const stateFn = () => {
         let status = "PASS", note = "";
         if (leak || queryInPath || refLeak) { status = "FAIL"; note = " marker/query leaked"; }
         else if (expectCount && n !== 1) { status = "WARN"; note = " expected one count"; }
-        else if (!expectCount && n !== 0) { status = "WARN"; note = " expected no count under fail-closed policy"; }
+        else if (!expectCount && n !== 0) { status = "FAIL"; note = " expected no count under fail-closed policy, but the page sent analytics"; }
         add(status, "browser analytics", label + ": counts=" + n + " loader=" + t.loaderReqs.length +
           " p=" + JSON.stringify(t.counts.map((c) => c.p)) + note);
         await t.ctx.close();
