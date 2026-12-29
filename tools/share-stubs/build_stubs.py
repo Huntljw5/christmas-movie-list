@@ -2,6 +2,7 @@
 import html
 import json
 import re
+from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
 
@@ -52,7 +53,7 @@ def make_page(path, title, description, target):
 <main>
 <h1>{title}</h1>
 <p>{description}</p>
-<a id="continue" href="{escape(canonical)}">Continue to {label}</a>
+<a id="continue" href="{escape('/' + target)}">Continue to {label}</a>
 </main>
 <script>
 (function () {{
@@ -137,19 +138,28 @@ def main():
         ),
     ]
 
-    slug_counts = {}
     debate_pages = []
+    seen_ids = set()
     for card in data["debateCards"]:
-        match = re.fullmatch(r"m:(.+):(\d{4})", card["id"])
+        if card["id"] in seen_ids:
+            raise ValueError(f"Duplicate debate card id: {card['id']}")
+        seen_ids.add(card["id"])
+        match = re.fullmatch(r"m:([a-z0-9-]+):(\d{4})", card["id"])
         if not match:
             raise ValueError(f"Unexpected debate card id: {card['id']}")
         slug, year = match.groups()
-        slug_counts[slug] = slug_counts.get(slug, 0) + 1
         debate_pages.append((card, slug, year))
 
+    while True:
+        slug_counts = Counter(slug for _, slug, _ in debate_pages)
+        if all(count == 1 for count in slug_counts.values()):
+            break
+        debate_pages = [
+            (card, f"{slug}-{year}" if slug_counts[slug] > 1 else slug, year)
+            for card, slug, year in debate_pages
+        ]
+
     for card, slug, year in debate_pages:
-        if slug_counts[slug] > 1:
-            slug = f"{slug}-{year}"
         description = (
             f"{card['title']} ({card['year']}): {card['verdict']} "
             f"({card['meterPct']}% Christmas meter)."
