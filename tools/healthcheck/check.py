@@ -15,6 +15,7 @@ from external import check_external
 from routes import check_routes, validate_base_url
 from static_checks import run_static
 from url_builders import find_doubled_queries
+from browser import run_browser
 
 
 def report_directory(path, root):
@@ -36,6 +37,60 @@ def report_directory(path, root):
         os.close(fd)
         raise
 
+def _protected_inputs(root):
+    """Return (real paths, identities) of every file the checker may inspect under root.
+
+    Input-side symbolic links are resolved, so a report path that an inspected file
+    points to (or is a hard link to) is recognized as an alias of that input.
+    """
+    paths, inodes = set(), set()
+    root = Path(root)
+    stack = [root]
+    while stack:
+        current = stack.pop()
+        try:
+            entries = list(os.scandir(current))
+        except OSError:
+            continue
+        for entry in entries:
+            try:
+                if entry.is_dir(follow_symlinks=False):
+                    stack.append(Path(entry.path))
+                    continue
+                real = os.path.realpath(entry.path)
+                paths.add(real)
+                paths.add(os.path.abspath(entry.path))
+                for target in (entry.path, real):
+                    try:
+                        st = os.stat(target)
+                    except OSError:
+                        continue
+                    inodes.add((st.st_dev, st.st_ino))
+                if entry.is_symlink():
+                    # A dangling link still names the path it would alias.
+                    paths.add(os.path.abspath(os.path.join(os.path.dirname(entry.path),
+                                                           os.readlink(entry.path))))
+            except OSError:
+                continue
+    return paths, inodes
+
+
+def _reject_input_alias(dir_fd, name, root):
+    parent = os.path.realpath(f"/proc/self/fd/{dir_fd}")
+    destination = os.path.join(parent, name)
+    paths, inodes = _protected_inputs(root)
+    paths2, inodes2 = _protected_inputs(Path(__file__).resolve().parents[2])
+    paths |= paths2
+    inodes |= inodes2
+    if os.path.realpath(destination) in paths or destination in paths:
+        raise ValueError("report path is an alias of an inspected input file")
+    try:
+        st = os.stat(name, dir_fd=dir_fd, follow_symlinks=False)
+    except FileNotFoundError:
+        return
+    if (st.st_dev, st.st_ino) in inodes:
+        raise ValueError("report path is a hard link to an inspected input file")
+
 
 def write_report(path, root, text, overwrite=False):
     fd, name = report_directory(path, root)
@@ -43,6 +98,7 @@ def write_report(path, root, text, overwrite=False):
     try:
         if not name or name in (".", ".."):
             raise ValueError("invalid report filename")
+        _reject_input_alias(fd, name, root)
         if not overwrite:
             output_fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL |
                                 os.O_NOFOLLOW, 0o600, dir_fd=fd)
@@ -84,9 +140,11 @@ def escape(value):
 
 def render(rows):
     counts = Counter(row[0] for row in rows)
-    summary = ", ".join(f"{key}: {counts[key]}" for key in
-                        ("PASS", "FAIL", "WARN", "SKIPPED", "OK", "REDIRECTED",
-                         "BROKEN", "BLOCKED/UNKNOWN"))
+    known = ("PASS", "FAIL", "WARN", "SKIPPED", "OK", "REDIRECTED",
+             "BROKEN", "BLOCKED", "UNKNOWN")
+    parts = [f"{key}: {counts[key]}" for key in known]
+    parts.extend(f"{key}: {counts[key]}" for key in sorted(counts) if key not in known)
+    summary = ", ".join(parts)
     lines = ["# Health report", "", "## Summary", "", summary, "",
              "## Results", "", "| Status | Check | Details |", "| --- | --- | --- |"]
     lines.extend("| " + " | ".join(escape(field) for field in row) + " |" for row in rows)
@@ -101,6 +159,9 @@ def main(argv=None):
     parser.add_argument("--offline", action="store_true", help="disable all networking")
     parser.add_argument("--base-url", help="explicit loopback HTTP(S) server")
     parser.add_argument("--external", action="store_true", help="opt in to bounded external citation checks")
+    parser.add_argument("--browser", action="store_true",
+                        help="run rendered route, card, backup and analytics checks in a confined headless browser")
+    parser.add_argument("--count-js", help="verified local GoatCounter count.js for the browser analytics checks")
     args = parser.parse_args(argv)
     if args.offline and (args.base_url or args.external):
         parser.error("--offline cannot be combined with --base-url or --external")
@@ -127,10 +188,13 @@ def main(argv=None):
                 rows.append(("PASS", "Doubled query", f"{relative}: no unsafe builders found"))
         except (OSError, UnicodeError) as exc:
             rows.append(("FAIL", "Doubled query", f"{relative}: {exc}"))
+    if args.browser:
+        browser_rows, _ = run_browser(root, args.count_js)
+        rows.extend(browser_rows)
     if args.base_url:
         rows.extend(check_routes(args.base_url, data))
-    else:
-        rows.append(("SKIPPED", "Internal routes", "No explicit loopback --base-url; rendered routes not verified"))
+    elif not args.browser:
+        rows.append(("SKIPPED", "Internal routes", "No explicit loopback --base-url and no --browser; rendered routes not verified"))
     for status, url, detail in check_external(data, enabled=args.external):
         rows.append((status, "External citation", f"{url} — {detail}"))
     summary, report = render(rows)

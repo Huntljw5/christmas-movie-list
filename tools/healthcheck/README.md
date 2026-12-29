@@ -35,3 +35,42 @@ The current main-branch GoatCounter check looks for the
 replaces that `path()` function, so the checker may warn about the changed
 expression even if the replacement is intentional. Review the new behavior
 before updating the check; this warning is not a failure.
+
+## Fix round (Dec 29, 2026)
+
+### Browser checks
+
+```sh
+npm install --prefix /tmp/cml-privacy-deps --no-save puppeteer-core@26.3.0
+python3 -B tools/healthcheck/check.py --offline --browser --count-js /path/to/pinned/count.js \
+  --report /tmp/health-report-browser.md
+```
+
+`--browser` serves `--root` on loopback under the synthetic host `cml.test` and runs
+headless Chrome inside bubblewrap with a read-only filesystem and a private network
+namespace (loopback only). Chrome's own sandbox stays enabled. It checks the rendered
+state of every listed route, all 20 debate card ids (exact highlighted card), an
+unknown card id, `/elf-bowling/`, doubled-query URLs, synthetic Saved/Watched storage
+across a reload, and GoatCounter count/loader requests with synthetic markers.
+GoatCounter requests are intercepted; `--count-js` must be the pinned upstream copy
+(SHA-256 `792b7abd...3fe3f0`). Without it the analytics checks are SKIPPED. If
+bubblewrap, Node, puppeteer-core or Chrome is missing, the browser checks FAIL rather
+than being skipped. Set `HEALTHCHECK_NODE_PATH` if puppeteer-core is installed elsewhere.
+
+### GoatCounter
+
+The GoatCounter check accepts the privacy Option A config from draft PR #1 (exact
+reviewed config as the whole body of an executable inline script, per page) and the
+legacy main-branch query-stripping config. Only executable inline scripts are read,
+with JavaScript comments removed.
+
+### Report path
+
+The report is also refused when it is an alias of an inspected input, including when
+an input is a symbolic link or hard link to the report path.
+
+### External citations
+
+Reports show `scheme://host/[path#fingerprint]` and query key names without values.
+Query values are accepted only when they match the known shape for an approved key,
+after repeated percent-decoding.

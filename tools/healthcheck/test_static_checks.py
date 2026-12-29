@@ -150,7 +150,7 @@ class StaticChecksTest(unittest.TestCase):
                                 bowling=HTML.replace("p.split('?')[0]", "p"))
         self.assert_row(rows, "FAIL", "CNAME", "newline")
         self.assert_row(rows, "FAIL", "GoatCounter", "index.html: snippet")
-        self.assert_row(rows, "FAIL", "GoatCounter", "elf-bowling/index.html: path")
+        self.assert_row(rows, "FAIL", "GoatCounter", "elf-bowling/index.html: active config is neither")
         _, rows = self.run_site(main="<!-- " + HTML + " -->")
         self.assert_row(rows, "FAIL", "GoatCounter", "snippet")
 

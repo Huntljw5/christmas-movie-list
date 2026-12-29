@@ -24,7 +24,7 @@ class ExternalTests(unittest.TestCase):
             results = external.check_external(data)
         self.assertEqual(len(results), 3)
         self.assertTrue(all(result[0] == "SKIPPED" for result in results))
-        self.assertEqual(results[0][1], "https://example.com/a")
+        self.assertEqual(results[0][1], "https://example.com/" + external._safe_display("https://example.com/a").split("/", 3)[3])
         self.assertIn("/items/0/sourceRefsV37/0/url", results[0][2])
         self.assertIn("/items/1/watchUrl", results[0][2])
         self.assertNotIn("pass", repr(results))

@@ -309,23 +309,7 @@ def run_static(root):
         except (OSError, UnicodeError) as exc:
             rows.append(("FAIL", "GoatCounter", f"{name}: cannot read: {exc}"))
             continue
-        class Scripts(HTMLParser):
-            def __init__(self):
-                super().__init__()
-                self.snippet = False
-
-            def handle_starttag(self, tag, attrs):
-                attrs = dict(attrs)
-                if tag == "script" and attrs.get("data-goatcounter") == "https://christmasmoviearchive.goatcounter.com/count" and attrs.get("src") in ("//gc.zgo.at/count.js", "https://gc.zgo.at/count.js"):
-                    self.snippet = True
-
-        scripts = Scripts()
-        scripts.feed(text)
-        snippet = scripts.snippet
-        path_function = re.search(r"\b(?:window\.)?goatcounter\s*=\s*\{[^}]*\bpath\s*:\s*function\s*\(\s*p\s*\)\s*\{([^}]*)\}", text, re.S)
-        strips_query = bool(path_function and re.search(r"""p\s*\.\s*split\s*\(\s*['"]\?['"]\s*\)\s*\[\s*0\s*\]""", path_function.group(1)))
-        rows.append(("PASS" if snippet else "FAIL", "GoatCounter", f"{name}: " + ("snippet present" if snippet else "snippet missing or changed")))
-        rows.append(("PASS" if strips_query else "FAIL", "GoatCounter", f"{name}: " + ("path strips query" if strips_query else "path does not strip query")))
+        rows.extend(_goatcounter_rows(name, text))
 
     _check_share(root, data, rows)
     try:
@@ -347,6 +331,121 @@ def run_static(root):
         rows.append(("SKIPPED", "untracked", f"Git status unavailable: {exc}"))
     return data, rows
 
+
+
+JS_TYPES = {"", "module", "text/javascript", "application/javascript", "text/ecmascript",
+            "application/ecmascript"}
+GOATCOUNTER_ENDPOINT = "https://christmasmoviearchive.goatcounter.com/count"
+# Privacy Option A (draft PR #1, c92ff2b): fail closed at count time. Only the bare page
+# or an exact allowlisted ?view= route is counted; the referrer is suppressed.
+OPTION_A_CONFIG = {
+    "index.html": 'window.goatcounter = { no_events: true, referrer: "", path() { const s = location.search; if (s === "") return "/"; if (["?view=countdown","?view=debate","?view=shelves","?view=uncut"].includes(s)) return "/" + s; return null; } };',
+    "elf-bowling/index.html": 'window.goatcounter = { no_events: true, referrer: "", path() { return location.search === "" ? "/elf-bowling/" : null; } };',
+}
+LEGACY_PATH = re.compile(
+    r"\b(?:window\.)?goatcounter\s*=\s*\{[^}]*\bpath\s*:\s*function\s*\(\s*p\s*\)\s*\{([^}]*)\}", re.S)
+LEGACY_STRIP = re.compile(r"""p\s*\.\s*split\s*\(\s*['"]\?['"]\s*\)\s*\[\s*0\s*\]""")
+
+
+def _strip_js_comments(source):
+    """Remove // and /* */ comments, leaving string and template literal contents intact."""
+    out, i, n, quote = [], 0, len(source), None
+    while i < n:
+        c = source[i]
+        if quote:
+            out.append(c)
+            if c == "\\" and i + 1 < n:
+                out.append(source[i + 1])
+                i += 2
+                continue
+            if c == quote:
+                quote = None
+            i += 1
+            continue
+        if c in "'\"`":
+            quote = c
+            out.append(c)
+            i += 1
+            continue
+        if source.startswith("//", i):
+            j = source.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if source.startswith("/*", i):
+            j = source.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            out.append(" ")
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
+class _InlineScripts(HTMLParser):
+    """Collect executable inline script bodies and GoatCounter loaders."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.bodies = []
+        self.loader = False
+        self._current = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "script":
+            return
+        attrs = dict(attrs)
+        src = attrs.get("src")
+        if (attrs.get("data-goatcounter") == GOATCOUNTER_ENDPOINT
+                and src in ("//gc.zgo.at/count.js", "https://gc.zgo.at/count.js")):
+            self.loader = True
+        if src is None and (attrs.get("type") or "").strip().lower() in JS_TYPES:
+            self._current = []
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._current is not None:
+            self.bodies.append("".join(self._current))
+            self._current = None
+
+    def handle_data(self, data):
+        if self._current is not None:
+            self._current.append(data)
+
+
+def _normalize_js(source):
+    return re.sub(r"\s+", " ", source).strip()
+
+
+def _goatcounter_rows(name, text):
+    """Check the loader and the active GoatCounter config of one page.
+
+    Accepts privacy Option A (exact reviewed config as the whole body of an executable
+    inline script) or the legacy main-branch config whose path function strips the query.
+    Only executable inline scripts are inspected, with JavaScript comments removed, so a
+    commented-out or non-script copy of a config cannot make a page pass.
+    """
+    parser = _InlineScripts()
+    parser.feed(text)
+    parser.close()
+    bodies = [_strip_js_comments(body) for body in parser.bodies]
+    rows = [("PASS" if parser.loader else "FAIL", "GoatCounter",
+             f"{name}: " + ("snippet present" if parser.loader else "snippet missing or changed"))]
+    expected = _normalize_js(OPTION_A_CONFIG[name])
+    if any(_normalize_js(body) == expected for body in bodies):
+        rows.append(("PASS", "GoatCounter", f"{name}: privacy Option A config (fail closed at count time)"))
+        return rows
+    legacy = False
+    for body in bodies:
+        match = LEGACY_PATH.search(body)
+        if match and LEGACY_STRIP.search(match.group(1)):
+            legacy = True
+    if legacy:
+        rows.append(("PASS", "GoatCounter", f"{name}: path strips query (legacy main config)"))
+    elif any("goatcounter" in body for body in bodies):
+        rows.append(("FAIL", "GoatCounter",
+                     f"{name}: active config is neither privacy Option A nor a query-stripping legacy path"))
+    else:
+        rows.append(("FAIL", "GoatCounter", f"{name}: no active GoatCounter config"))
+    return rows
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)

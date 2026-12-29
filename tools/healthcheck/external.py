@@ -5,6 +5,7 @@ Detail contains JSON Pointer provenance. Offline calls do not resolve DNS.
 The per-call cache and budgets are intentionally not shared between runs.
 """
 
+import hashlib
 import http.client
 import ipaddress
 import queue
@@ -13,7 +14,7 @@ import socket
 import ssl
 import threading
 import time
-from urllib.parse import parse_qsl, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, unquote, urljoin, urlsplit, urlunsplit
 
 
 _FIELDS = frozenset(("sourceRefsV37", "sourceRefsV38", "uncutSourcesV37",
@@ -76,10 +77,59 @@ def _safe_display(raw):
                 host += ":" + str(parts.port)
         except ValueError:
             pass
-        path = parts.path if "@" not in parts.path else "[redacted]"
-        return urlunsplit((parts.scheme, host, path, "", ""))
+        # Paths are untrusted and can carry tokens, so only a short fingerprint is kept.
+        # It keeps distinct citations distinguishable without retaining the path text.
+        fingerprint = hashlib.sha256((parts.path or "/").encode("utf-8", "replace")).hexdigest()[:10]
+        shown = urlunsplit((parts.scheme, host, "/[path#" + fingerprint + "]", "", ""))
+        if parts.query:
+            keys = []
+            for field in parts.query.split("&")[:10]:
+                key = field.split("=", 1)[0]
+                keys.append(key if key.lower() in _SAFE_QUERY_KEYS and re.fullmatch(r"[A-Za-z]{1,12}", key) else "[key]")
+            shown += "?" + "&".join(k + "=[value]" for k in keys)
+        return shown
     except (ValueError, TypeError):
         return "[invalid URL]"
+
+
+_QUERY_VALUE_SHAPES = {
+    "v": re.compile(r"[A-Za-z0-9_-]{11}\Z"),
+    "id": re.compile(r"(?:[0-9]{1,12}|[A-Za-z0-9_-]{11}|OA[A-Z0-9]{3,12})\Z"),
+    "showid": re.compile(r"umc\.cmc\.[a-z0-9]{10,40}\Z"),
+    "tr": re.compile(r"[a-z]{2}\Z"),
+    "t": re.compile(r"[0-9]{1,6}s?\Z"),
+    "season": re.compile(r"[0-9]{1,4}\Z"),
+    "episode": re.compile(r"[0-9]{1,4}\Z"),
+    "page": re.compile(r"[0-9]{1,4}\Z"),
+    # "ref" is intentionally absent: arbitrary reference values are not approved.
+}
+
+
+def _decoded_forms(value):
+    forms = [value]
+    for _ in range(3):
+        nxt = unquote(forms[-1])
+        if nxt == forms[-1]:
+            break
+        forms.append(nxt)
+    return forms
+
+
+def _query_allowed(query):
+    try:
+        pairs = parse_qsl(query, keep_blank_values=True, max_num_fields=100, strict_parsing=True)
+    except ValueError:
+        return False
+    if not pairs:
+        return False
+    for key, value in pairs:
+        shape = _QUERY_VALUE_SHAPES.get(key.lower())
+        if shape is None or "%" in value:
+            return False
+        for form in _decoded_forms(value):
+            if _SENSITIVE.search(form) or _TOKEN_VALUE.search(form) or not shape.fullmatch(form):
+                return False
+    return True
 
 
 def _normalize(raw):
@@ -113,14 +163,8 @@ def _normalize(raw):
             host = ip.compressed
         if port == 0:
             return None, "invalid port"
-        if p.query:
-            query = parse_qsl(p.query, keep_blank_values=True, max_num_fields=100)
-            if not query or any(
-                k.lower() not in _SAFE_QUERY_KEYS or _SENSITIVE.search(k)
-                or _SENSITIVE.search(v) or _TOKEN_VALUE.search(v)
-                for k, v in query
-            ):
-                return None, "query may contain sensitive data"
+        if p.query and not _query_allowed(p.query):
+            return None, "query may contain sensitive data"
         scheme = p.scheme.lower()
         authority = "[" + host + "]" if ":" in host else host
         if port and port != (443 if scheme == "https" else 80):
@@ -316,16 +360,17 @@ def check_external(data, enabled=False):
         # Invalid inputs remain distinct without exposing query values or credentials.
         key = (normalized, None) if normalized else (raw, error)
         if key not in grouped:
-            grouped[key] = [normalized or _safe_display(raw), error, []]
+            grouped[key] = [_safe_display(normalized or raw), error, [], normalized]
         grouped[key][2].append(path)
     checker = _Checker() if enabled else None
     results = []
-    for url, error, paths in grouped.values():
+    for display, error, paths, target in grouped.values():
         if not enabled:
             status, detail = "SKIPPED", error or "offline"
         elif error:
             status, detail = "SKIPPED", error
         else:
-            status, detail = checker.check(url)
-        results.append((status, url, detail + "; provenance: " + ", ".join(paths)))
+            # The real normalized URL is requested, but only its redacted display is reported.
+            status, detail = checker.check(target)
+        results.append((status, display, detail + "; provenance: " + ", ".join(paths)))
     return results
