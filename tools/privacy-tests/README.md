@@ -1,0 +1,44 @@
+# GoatCounter privacy regression tests
+
+Run from the repository root:
+
+```sh
+python3 -B tools/privacy-tests/test_static_privacy.py
+npm install --prefix /tmp/cml-privacy-deps --no-save puppeteer-core@26.3.0
+NODE_PATH=/tmp/cml-privacy-deps/node_modules CHROME_PATH=/usr/bin/chromium \
+  node tools/privacy-tests/browser_privacy.mjs
+```
+
+The static test uses only the Python standard library and Git, without network
+access. It checks every tracked HTML file, exact configuration source, and the
+domain. If Node is available it also executes the actual path callbacks against
+representative search strings; without Node it checks the exact source only.
+
+The browser test needs Node, puppeteer-core, system Chrome/Chromium, and access
+to `https://gc.zgo.at/count.js` for one initial download. It records the script
+SHA-256 and browser version in `results/browser_results.json`. Chrome connects
+to a local server using synthetic hostnames. The harness intercepts the loader
+and every GoatCounter request and blocks unrelated network requests: no count
+is sent to GoatCounter. Each result includes expected and observed behavior;
+failures, including navigation parity failures, produce a nonzero exit status.
+Only synthetic markers are used. The output contains captured URLs and headers;
+do not use real personal data when extending these tests.
+
+If the hosted loader is inaccessible, an explicitly selected local copy can be
+used via `COUNT_JS_PATH=/absolute/path/to/count.js`. For example, the upstream
+source at GoatCounter commit `c031008a8d28c85b36708824f23b28957e7ed262`
+(`public/count.js`, SHA-256
+`792b7abd26c1fb6ae62906833e09a301251e2641816e69e4f95aba518f3fe3f0`)
+was used for the checked-in results. That upstream copy is not verified to be
+identical to the currently deployed `gc.zgo.at` script.
+
+These are local synthetic regression checks, not a production audit. They do
+not verify server-side HTTP headers or analytics processing, and the locally
+captured HTTP Referer is distinct from GoatCounter's `r` payload field.
+Option A deliberately undercounts mixed URLs such as
+`?view=countdown&track=family`. A URL ending in a bare `?` is exposed to
+JavaScript as an empty `location.search`; the requested suppression of
+`/elf-bowling/?` therefore conflicts with the current callback and is reported
+as a failure. The external site generator is outside this repository; these
+checks can detect a regenerated old snippet once committed, but cannot update
+or validate the generator itself.
