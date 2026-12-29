@@ -10,7 +10,8 @@ const puppeteer = require('puppeteer-core');
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
 const output = resolve(here, 'results/browser_results.json');
-const results = { browser: null, count_js_sha256: null, count_js_source: null, cases: [] };
+const EXPECTED_ENDPOINT = 'https://christmasmoviearchive.goatcounter.com/count';
+const results = { sandbox: process.env.CHROME_NO_SANDBOX === '1' ? 'disabled by CHROME_NO_SANDBOX=1' : 'enabled', browser: null, count_js_sha256: null, count_js_source: null, cases: [] };
 let browser, server;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -58,7 +59,8 @@ try {
   browser = await puppeteer.launch({
     executablePath: process.env.CHROME_PATH || '/usr/bin/chromium',
     headless: true,
-    args: ['--no-sandbox', '--no-proxy-server',
+    // Chrome's sandbox stays on unless CHROME_NO_SANDBOX=1 is set (for runners that cannot sandbox).
+  args: [...(process.env.CHROME_NO_SANDBOX === '1' ? ['--no-sandbox'] : []), '--no-proxy-server',
       '--host-resolver-rules=MAP cml.test 127.0.0.1, MAP ref.test 127.0.0.1, MAP * ~NOTFOUND'],
   });
   results.browser = await browser.version();
@@ -66,19 +68,28 @@ try {
   async function setup(transport) {
     const context = await browser.createBrowserContext();
     const page = await context.newPage();
-    const counts = [], scripts = [], blocked = [];
+    const counts = [], scripts = [], blocked = [], consoleLines = [];
     let hold = null;
     await page.setCacheEnabled(false);
     await page.evaluateOnNewDocument(disable => {
       if (disable) Object.defineProperty(navigator, 'sendBeacon', { value: undefined });
-      document.addEventListener('DOMContentLoaded', () => {
+      // Insert the synthetic event button as soon as <body> exists and before DOMContentLoaded,
+      // so the loader (which binds click handlers present at init) can see it.
+      const addButton = () => {
+        if (!document.body || document.getElementById('privacy-test-event')) return Boolean(document.body);
         const button = document.createElement('button');
         button.id = 'privacy-test-event';
         button.dataset.goatcounterClick = 'SYNTHMARK123';
         document.body.appendChild(button);
-      });
+        return true;
+      };
+      if (!addButton()) {
+        const observer = new MutationObserver(() => { if (addButton()) observer.disconnect(); });
+        observer.observe(document, { childList: true, subtree: true });
+      }
     }, transport === 'image');
     page.on('dialog', dialog => dialog.accept().catch(() => {}));
+    page.on('console', msg => consoleLines.push(msg.text()));
     await page.setRequestInterception(true);
     page.on('request', async req => {
       try {
@@ -90,6 +101,7 @@ try {
         } else if (url.hostname === 'goatcounter.com' || url.hostname.endsWith('.goatcounter.com')) {
           counts.push({
             method: req.method(), url: req.url(),
+            endpoint: url.origin + url.pathname,
             params: Object.fromEntries(['p', 'q', 'r', 'e'].map(k => [k, url.searchParams.get(k)])),
             referer: req.headers().referer || '',
           });
@@ -104,16 +116,35 @@ try {
         blocked.push(`interception error: ${error.message}`);
       }
     });
-    return { context, page, counts, scripts, blocked,
+    return { context, page, counts, scripts, blocked, consoleLines,
       holdScript() { let release; hold = new Promise(r => { release = r; }); return () => { hold = null; release(); }; } };
   }
 
   function validCount(counts, path, search, transport) {
     if (counts.length !== 1) return false;
     const c = counts[0];
-    return c.method === (transport === 'beacon' ? 'POST' : 'GET') &&
+    return c.endpoint === EXPECTED_ENDPOINT &&
+      c.method === (transport === 'beacon' ? 'POST' : 'GET') &&
       c.params.p === path && (!c.params.q || c.params.q === search) &&
       !c.params.r && !c.params.e && !/SYNTHMARK123|REFMARK/.test(JSON.stringify(c));
+  }
+  // A zero-count result only means something if the loader ran and decided not to count.
+  async function settled(env) {
+    const deadline = Date.now() + 5000;
+    while (Date.now() < deadline) {
+      if (env.counts.length > 0) return 'counted';
+      const line = env.consoleLines.find(l => /not counting because/.test(l));
+      if (line) return line;
+      await sleep(50);
+    }
+    return 'not settled';
+  }
+  function referersClean(env) {
+    return [...env.counts, ...env.scripts].every(x => {
+      const ref = x.referer || '';
+      return !/[?#]/.test(ref) && !/SYNTHMARK123|REFMARK/.test(ref + x.url) &&
+        (x.endpoint === undefined || x.endpoint === EXPECTED_ENDPOINT);
+    });
   }
   async function navigate(env, url) {
     const previous = env.page.url().split('#')[0];
@@ -140,12 +171,13 @@ try {
       await withPage(transport, async env => {
         await navigate(env, origin + path);
         const url = new URL(origin + path);
+        const decision = await settled(env);
         const expectedCount = counted.includes(path);
-        const pass = expectedCount
+        const pass = (expectedCount
           ? validCount(env.counts, url.pathname + url.search, url.search, transport)
-          : env.counts.length === 0;
-        record(`${transport} ${path}`, expectedCount ? 'one canonical count' : 'no count',
-          { counts: env.counts, scripts: env.scripts }, pass);
+          : env.counts.length === 0 && /path callback returned null/.test(decision)) && referersClean(env);
+        record(`${transport} ${path}`, expectedCount ? 'one canonical count' : 'no count, loader ran and path callback returned null',
+          { decision, counts: env.counts, scripts: env.scripts }, pass);
       });
     }
 
@@ -169,9 +201,10 @@ try {
           await env.page.$eval('#target', (link, href) => { link.href = href; }, origin + target);
           await Promise.all([env.page.waitForNavigation({ waitUntil: 'domcontentloaded' }), env.page.click('#target')]);
           await sleep(350);
+          const docRef = await env.page.evaluate(() => document.referrer);
           const c = env.counts[0];
-          record(`${transport} ${label} referrer ${target}`, 'one count; payload referrer empty',
-            { counts: env.counts, scripts: env.scripts }, env.counts.length === 1 &&
+          record(`${transport} ${label} referrer ${target}`, 'marker reaches document.referrer; one count; payload referrer empty; no marker in requests or Referer headers',
+            { documentReferrer: docRef, counts: env.counts, scripts: env.scripts }, docRef.includes('REFMARK') && referersClean(env) && env.counts.length === 1 &&
               c.method === (transport === 'beacon' ? 'POST' : 'GET') &&
               c.params.p === target && !c.params.r && !c.params.e &&
               ![...env.counts, ...env.scripts].some(x => /REFMARK/.test((x.referer || '') + x.url)));
@@ -207,8 +240,9 @@ try {
       await navigate(env, origin + '/');
       await env.page.$eval('#privacy-test-event', button => button.click());
       await sleep(300);
-      record(`${transport} events`, 'only the initial page count',
-        { counts: env.counts }, validCount(env.counts, '/', '', transport));
+      const present = await env.page.evaluate(() => Boolean(document.getElementById('privacy-test-event')));
+      record(`${transport} events`, 'button present; only the initial page count',
+        { present, counts: env.counts }, present && validCount(env.counts, '/', '', transport));
     });
 
     for (const clear of [false, true]) {
@@ -224,10 +258,12 @@ try {
         }
         release();
         await sleep(500);
+        const decision = await settled(env);
         record(`${transport} delayed ${clear ? 'cleared' : 'search'}`,
-          clear ? 'record count after clearing search' : 'no count',
-          { url: env.page.url(), counts: env.counts }, clear
-            ? validCount(env.counts, '/', '', transport) : env.counts.length === 0);
+          clear ? 'record count after clearing search' : 'no count, loader ran and path callback returned null',
+          { decision, url: env.page.url(), counts: env.counts }, (clear
+            ? validCount(env.counts, '/', '', transport)
+            : env.counts.length === 0 && /path callback returned null/.test(decision)) && referersClean(env));
       });
     }
 
@@ -241,6 +277,41 @@ try {
       await sleep(350);
       record(`${transport} back/forward`, 'no count on suppressed history entry',
         { afterBack: back, counts: env.counts }, env.counts.length === back);
+    });
+  }
+
+  for (const transport of ['beacon', 'image']) {
+    // Positive control: serve the same page with no_events removed. The click must then send an
+    // event count, proving the event probe above can detect event tracking if it were enabled.
+    await withPage(transport, async env => {
+      env.page.removeAllListeners('request');
+      await env.page.setRequestInterception(true);
+      env.page.on('request', async req => {
+        const url = new URL(req.url());
+        if (url.hostname === 'cml.test' && url.pathname === '/') {
+          const html = (await readFile(resolve(root, 'index.html'), 'utf8')).replace('no_events: true, ', '');
+          return req.respond({ status: 200, contentType: 'text/html', body: html });
+        }
+        if (url.hostname === 'gc.zgo.at' && url.pathname === '/count.js') {
+          env.scripts.push({ url: req.url(), referer: req.headers().referer || '' });
+          return req.respond({ status: 200, contentType: 'application/javascript', body: script });
+        }
+        if (url.hostname.endsWith('goatcounter.com')) {
+          env.counts.push({ method: req.method(), url: req.url(), endpoint: url.origin + url.pathname,
+            params: Object.fromEntries(['p', 'q', 'r', 'e'].map(k => [k, url.searchParams.get(k)])),
+            referer: req.headers().referer || '' });
+          return req.respond({ status: 204, headers: { 'access-control-allow-origin': '*' } });
+        }
+        if (['cml.test', 'ref.test'].includes(url.hostname) && url.port === String(port)) return req.continue();
+        env.blocked.push(req.url());
+        return req.abort();
+      });
+      await navigate(env, origin + '/');
+      await env.page.$eval('#privacy-test-event', button => button.click());
+      await sleep(500);
+      const events = env.counts.filter(c => c.params.e);
+      record(`${transport} events positive control (no_events removed)`, 'click sends an event count',
+        { counts: env.counts }, events.length === 1, false);
     });
   }
 

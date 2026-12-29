@@ -42,20 +42,56 @@ FORBIDDEN = re.compile(
 )
 
 
+JS_TYPES = {"", "module", "text/javascript", "application/javascript", "text/ecmascript",
+            "application/ecmascript"}
+EXPECTED_ENDPOINT = "https://christmasmoviearchive.goatcounter.com/count"
+
+
+def is_count_js(src):
+    parsed = urlparse(src or "")
+    return (parsed.netloc, parsed.path) == ("gc.zgo.at", "/count.js")
+
+
 class Tags(HTMLParser):
+    """Collect GoatCounter loaders, referrer policies and inline script bodies.
+
+    A loader is any script with data-goatcounter, or any script whose src is gc.zgo.at/count.js
+    (the client also accepts an endpoint set from JavaScript)."""
+
     def __init__(self):
         super().__init__()
         self.loaders = []
         self.policies = []
+        self.scripts = []  # (attrs, start line, body, executable)
+        self._current = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if "data-goatcounter" in attrs:
+        if tag == "script":
+            self._current = [attrs, self.getpos()[0], []]
+        src = attrs.get("src", "")
+        if tag == "script" and ("data-goatcounter" in attrs or is_count_js(src)):
             self.loaders.append((tag, attrs, self.getpos()[0]))
         if tag == "meta" and attrs.get("http-equiv", "").lower() == "referrer-policy":
             self.policies.append(attrs.get("content", ""))
         if tag == "meta" and attrs.get("name", "").lower() == "referrer":
             self.policies.append(attrs.get("content", ""))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag == "script":
+            self.handle_endtag(tag)
+
+    def handle_data(self, data):
+        if self._current is not None:
+            self._current[2].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._current is not None:
+            attrs, line, body = self._current
+            executable = "src" not in attrs and (attrs.get("type") or "").strip().lower() in JS_TYPES
+            self.scripts.append((attrs, line, "".join(body), executable))
+            self._current = None
 
 
 def tracked_html():
@@ -97,6 +133,15 @@ class StaticPrivacy(unittest.TestCase):
                     self.assertIn(src.scheme, ("", "https"))
                     self.assertEqual((src.netloc, src.path, src.query, src.fragment),
                                      ("gc.zgo.at", "/count.js", "", ""))
+                    self.assertEqual(attrs.get("data-goatcounter"), EXPECTED_ENDPOINT,
+                                     f"{name}: count endpoint changed")
+                    # The approved config must be the whole body of an executable inline script,
+                    # not text in a comment or a non-JavaScript block.
+                    holders = [s for s in tags.scripts if configs[0].group() in s[2]]
+                    self.assertEqual(len(holders), 1, f"{name}: config not inside one script element")
+                    self.assertTrue(holders[0][3], f"{name}: config is not in an executable script")
+                    self.assertEqual(holders[0][2].strip(), EXPECTED[name],
+                                     f"{name}: script body is not exactly the approved config")
                     self.assertLess(text.count("\n", 0, configs[0].start()) + 1, loader_line)
                     self.assertIn(name, EXPECTED, "new counted page needs an explicit privacy policy")
                     # Source equality also excludes untested branches and fallback behavior.
@@ -113,7 +158,11 @@ class StaticPrivacy(unittest.TestCase):
                     "?view=%63ountdown", "?view="]
         for name in EXPECTED:
             with self.subTest(page=name):
-                config = CONFIG.search((ROOT / name).read_text(encoding="utf-8")).group()
+                page_tags = Tags()
+                page_tags.feed((ROOT / name).read_text(encoding="utf-8"))
+                bodies = [s[2].strip() for s in page_tags.scripts if s[3] and "window.goatcounter" in s[2]]
+                self.assertEqual(len(bodies), 1, f"{name}: expected one executable config script")
+                config = bodies[0]
                 program = """
 const vm = require('node:vm');
 const [config, searches] = JSON.parse(process.argv[1]);

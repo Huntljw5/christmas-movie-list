@@ -14,7 +14,8 @@ access. It checks every HTML file in the working tree (tracked or untracked and 
 domain. If Node is available it also executes the actual path callbacks against
 representative search strings; without Node it checks the exact source only.
 
-The browser test needs Node, puppeteer-core, system Chrome/Chromium, and access
+Chrome runs with its sandbox enabled; set `CHROME_NO_SANDBOX=1` only on a runner that
+cannot sandbox, and run such a case in an isolated environment. The browser test needs Node, puppeteer-core, system Chrome/Chromium, and access
 to `https://gc.zgo.at/count.js` for one initial download. It records the script
 SHA-256 and browser version in `results/browser_results.json`. Chrome connects
 to a local server using synthetic hostnames. The harness intercepts the loader
@@ -47,3 +48,17 @@ JavaScript as an empty `location.search`, so `/?` and `/elf-bowling/?` are
 counted as the canonical page (checked on both transports). The external site generator is outside this repository; these
 checks can detect a regenerated old snippet once committed, but cannot update
 or validate the generator itself.
+
+## Checks added after the Copilot review of `a47baa8`
+
+- Zero-count cases wait until the loader reports its decision (a count, or the
+  console message that the path callback returned null), so a loader that never
+  ran cannot pass.
+- Count requests must go to `https://christmasmoviearchive.goatcounter.com/count`,
+  and no loader or count request may carry a query or fragment in its HTTP Referer.
+- Referrer probes confirm the synthetic marker reached `document.referrer`.
+- The synthetic event button exists before the loader initializes, and a positive
+  control with `no_events` removed confirms the click would be counted otherwise.
+- The static check treats any script loading `gc.zgo.at/count.js` as a loader,
+  checks the `data-goatcounter` endpoint, and requires the approved config to be
+  the whole body of an executable inline script.
