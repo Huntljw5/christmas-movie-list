@@ -9,7 +9,8 @@ permission to reuse a poster is inferred from its presence in the data.
 
 The reproducible renderer is the Pillow 13.0.0 CPython 3.12 Linux x86-64
 manylinux wheel whose SHA-256 is locked in `requirements.txt`; its bundled
-FreeType is 2.14.3 and zlib is 1.3. Use a compatible Linux x86-64 machine:
+FreeType is 2.14.3 and its zlib is zlib-ng in compatibility mode, which Pillow
+reports as zlib 1.3.1 (some builds report `1.3.1.zlib-ng`). Use a compatible Linux x86-64 machine:
 
 ```sh
 python3.12 -m venv /tmp/social-cards-venv
@@ -28,7 +29,13 @@ specified environment produce byte-identical PNGs.
 ## Generate
 
 Run from the repository root; the output directory can be outside the repo.
-Existing output files are never overwritten without `--overwrite`.
+Existing output files are never overwritten without `--overwrite`. A batch is written as a unit: every destination is checked first, so if any
+output already exists (without `--overwrite`) or is a symbolic link, hard link or
+input file, nothing is written. Each file is fully staged in a private temporary
+file in the output directory and then committed, so a failed write never leaves a
+truncated file. If a commit fails partway, files written by that batch are rolled
+back (previous contents are restored when `--overwrite` replaced them) and the
+error says so. Use separate, fresh directories for the `post` and `og` profiles.
 
 ```sh
 GEN=/tmp/social-cards-venv/bin/python

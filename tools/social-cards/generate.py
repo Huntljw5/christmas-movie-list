@@ -9,6 +9,7 @@ import math
 import os
 from pathlib import Path
 import re
+import secrets
 import stat
 import sys
 
@@ -32,9 +33,21 @@ class CardError(Exception):
     pass
 
 
+# The pinned Pillow 13.0.0 manylinux wheel bundles zlib-ng in zlib-compatibility mode.
+# Pillow reports that library as "1.3.1" (features.version("zlib")); some builds append
+# the ".zlib-ng" suffix. Both spellings identify the same pinned library. Any other
+# zlib version, including the previously documented "1.3", is rejected.
+PINNED_ZLIB_VERSIONS = frozenset({"1.3.1", "1.3.1.zlib-ng"})
+
+
 def verify_renderer():
-    if (PIL.__version__, features.version("freetype2"), features.version("zlib")) != ("13.0.0", "2.14.3", "1.3"):
-        raise CardError("renderer mismatch: install the pinned Pillow wheel from requirements.txt")
+    actual = (PIL.__version__, features.version("freetype2"), features.version("zlib"))
+    if actual[:2] != ("13.0.0", "2.14.3") or actual[2] not in PINNED_ZLIB_VERSIONS:
+        raise CardError(
+            "renderer mismatch: expected Pillow 13.0.0, FreeType 2.14.3 and zlib 1.3.1 "
+            f"(zlib-ng compatibility) from the pinned wheel; found Pillow {actual[0]}, "
+            f"FreeType {actual[1]}, zlib {actual[2]}"
+        )
     for name, digest in FONT_FILES.values():
         if hashlib.sha256((HERE / "fonts" / name).read_bytes()).hexdigest() != digest:
             raise CardError(f"font checksum mismatch: {name}")
@@ -212,23 +225,145 @@ def open_output_dir(path):
         raise
 
 
-def write_file(dir_fd, name, content, overwrite, input_inodes):
-    flags = os.O_WRONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+def _lstat(dir_fd, name):
     try:
-        fd = os.open(name, flags | os.O_CREAT | os.O_EXCL, 0o644, dir_fd=dir_fd)
-    except FileExistsError:
-        if not overwrite:
-            raise CardError(f"{name}: output exists (use --overwrite)")
-        fd = os.open(name, flags, dir_fd=dir_fd)
-    try:
-        st = os.fstat(fd)
-        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or (st.st_dev, st.st_ino) in input_inodes:
-            raise CardError(f"{name}: refusing linked or input file")
-        os.ftruncate(fd, 0)
-        with os.fdopen(fd, "wb", closefd=False) as out:
-            out.write(content)
-    finally:
+        return os.stat(name, dir_fd=dir_fd, follow_symlinks=False)
+    except FileNotFoundError:
+        return None
+
+
+def _check_target(dir_fd, name, overwrite, input_inodes):
+    """Refuse unsafe or clobbering destinations. Returns the existing stat or None."""
+    st = _lstat(dir_fd, name)
+    if st is None:
+        return None
+    if stat.S_ISLNK(st.st_mode):
+        raise CardError(f"{name}: refusing to write through a symbolic link")
+    if not stat.S_ISREG(st.st_mode):
+        raise CardError(f"{name}: refusing non-regular output file")
+    if st.st_nlink != 1 or (st.st_dev, st.st_ino) in input_inodes:
+        raise CardError(f"{name}: refusing linked or input file")
+    if not overwrite:
+        raise CardError(f"{name}: output exists (use --overwrite)")
+    return st
+
+
+def _stage(dir_fd, content):
+    for _ in range(100):
+        temp = ".social-card-" + secrets.token_hex(12) + ".tmp"
+        try:
+            fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o644, dir_fd=dir_fd)
+        except FileExistsError:
+            continue
+        try:
+            with os.fdopen(fd, "wb", closefd=False) as out:
+                out.write(content)
+                out.flush()
+                os.fsync(fd)
+        except BaseException:
+            os.close(fd)
+            os.unlink(temp, dir_fd=dir_fd)
+            raise
         os.close(fd)
+        return temp
+    raise CardError("could not create a temporary output file")
+
+
+def _unlink_quiet(dir_fd, name):
+    if name is None:
+        return
+    try:
+        os.unlink(name, dir_fd=dir_fd)
+    except FileNotFoundError:
+        pass
+
+
+def write_batch(dir_fd, outputs, overwrite, input_inodes):
+    """Write a whole batch safely.
+
+    1. Preflight every destination before touching anything, so a refusal late in
+       the batch leaves no earlier file written.
+    2. Stage every file completely in a private temporary file in the same
+       directory; a failed write never truncates an existing output.
+    3. Commit by renaming. Without --overwrite the commit uses a hard link, which
+       fails if the name appeared meanwhile, so nothing is clobbered. With
+       --overwrite an existing file is first moved aside to a backup name and is
+       restored if the commit fails.
+    If a commit fails partway, files committed by this batch are rolled back and
+    the error says what happened. Directory entries are never followed through
+    symbolic links.
+    """
+    outputs = list(outputs)
+    names = [name for name, _ in outputs]
+    if len(names) != len(set(names)):
+        raise CardError("output filename collision")
+    for name in names:
+        if not name or "/" in name or name in (".", "..") or name.startswith(".social-card-"):
+            raise CardError(f"invalid output filename: {name!r}")
+    existing = {name: _check_target(dir_fd, name, overwrite, input_inodes) for name in names}
+
+    staged = {}
+    try:
+        for name, content in outputs:
+            staged[name] = _stage(dir_fd, content)
+    except BaseException:
+        for temp in staged.values():
+            _unlink_quiet(dir_fd, temp)
+        raise
+
+    committed = []  # (name, backup or None)
+    try:
+        for name, _ in outputs:
+            temp = staged[name]
+            backup = None
+            if existing[name] is None:
+                try:
+                    os.link(temp, name, src_dir_fd=dir_fd, dst_dir_fd=dir_fd, follow_symlinks=False)
+                except FileExistsError:
+                    raise CardError(f"{name}: output appeared during the write; nothing was overwritten")
+                _unlink_quiet(dir_fd, temp)
+            else:
+                # Re-check just before replacing, in case the entry changed after preflight.
+                now = _check_target(dir_fd, name, True, input_inodes)
+                if now is None or (now.st_dev, now.st_ino) != (existing[name].st_dev, existing[name].st_ino):
+                    raise CardError(f"{name}: output changed during the write; refusing to replace it")
+                backup = ".social-card-" + secrets.token_hex(12) + ".bak"
+                os.rename(name, backup, src_dir_fd=dir_fd, dst_dir_fd=dir_fd)
+                try:
+                    os.link(temp, name, src_dir_fd=dir_fd, dst_dir_fd=dir_fd, follow_symlinks=False)
+                except BaseException:
+                    os.rename(backup, name, src_dir_fd=dir_fd, dst_dir_fd=dir_fd)
+                    raise
+                _unlink_quiet(dir_fd, temp)
+            staged[name] = None
+            committed.append((name, backup))
+    except BaseException as exc:
+        problems = []
+        for name, backup in reversed(committed):
+            try:
+                _unlink_quiet(dir_fd, name)
+                if backup is not None:
+                    os.rename(backup, name, src_dir_fd=dir_fd, dst_dir_fd=dir_fd)
+            except OSError as rollback_exc:
+                problems.append(f"{name}: rollback failed ({rollback_exc})")
+        for temp in staged.values():
+            _unlink_quiet(dir_fd, temp)
+        if problems:
+            raise CardError(f"batch write failed ({exc}); " + "; ".join(problems)) from exc
+        if isinstance(exc, Exception):
+            raise CardError(f"batch write failed ({exc}); earlier outputs from this batch were rolled back") from exc
+        raise
+    for _, backup in committed:
+        _unlink_quiet(dir_fd, backup)
+    try:
+        os.fsync(dir_fd)
+    except OSError:
+        pass
+
+
+def write_file(dir_fd, name, content, overwrite, input_inodes):
+    """Write one file with the same safety rules as write_batch."""
+    write_batch(dir_fd, [(name, content)], overwrite, input_inodes)
 
 
 def main(argv=None):
@@ -281,11 +416,11 @@ def main(argv=None):
     input_inodes = {(p.stat().st_dev, p.stat().st_ino) for p in inputs}
     out = open_output_dir(args.out)
     try:
-        for name, content in outputs:
-            write_file(out, name, content, args.overwrite, input_inodes)
-            print(name)
+        write_batch(out, outputs, args.overwrite, input_inodes)
     finally:
         os.close(out)
+    for name, _ in outputs:
+        print(name)
 
 
 if __name__ == "__main__":

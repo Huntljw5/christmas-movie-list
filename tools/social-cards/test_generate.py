@@ -110,5 +110,144 @@ class GeneratorTests(unittest.TestCase):
             self.assertEqual(output.getvalue().splitlines(), expected)
 
 
+class RendererPinTests(unittest.TestCase):
+    def test_pinned_wheel_zlib_versions_are_accepted(self):
+        from PIL import features
+        cards.verify_renderer()
+        self.assertIn(features.version("zlib"), cards.PINNED_ZLIB_VERSIONS)
+        for reported in ("1.3.1", "1.3.1.zlib-ng"):
+            with self.subTest(reported=reported), mock.patch.object(
+                    cards.features, "version", side_effect=lambda lib, r=reported: r if lib == "zlib" else "2.14.3"):
+                cards.verify_renderer()
+
+    def test_other_zlib_versions_are_rejected(self):
+        for reported in ("1.3", "1.3.2", "1.2.11", "2.3.3", None):
+            with self.subTest(reported=reported), mock.patch.object(
+                    cards.features, "version", side_effect=lambda lib, r=reported: r if lib == "zlib" else "2.14.3"):
+                with self.assertRaisesRegex(cards.CardError, "renderer mismatch"):
+                    cards.verify_renderer()
+
+
+class BatchWriteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cards.verify_renderer()
+
+    def run_cli(self, out, *extra):
+        argv = ["--all-debates", "--out", str(out), *extra]
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            cards.main(argv)
+
+    def leftovers(self, out):
+        return sorted(p.name for p in Path(out).iterdir() if p.name.startswith(".social-card-"))
+
+    def test_late_existing_file_blocks_whole_batch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "out"
+            self.run_cli(out)
+            names = sorted(p.name for p in out.iterdir())
+            self.assertEqual(len(names), 20)
+            last = out / names[-1]
+            for p in out.iterdir():
+                if p != last:
+                    p.unlink()
+            last.write_bytes(b"keep me")
+            with self.assertRaisesRegex(cards.CardError, "exists"):
+                self.run_cli(out)
+            self.assertEqual(sorted(p.name for p in out.iterdir()), [names[-1]])
+            self.assertEqual(last.read_bytes(), b"keep me")
+
+    def test_late_symlink_blocks_whole_batch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "out"
+            self.run_cli(out)
+            names = sorted(p.name for p in out.iterdir())
+            victim = Path(temp) / "victim"
+            victim.write_bytes(b"victim")
+            for p in out.iterdir():
+                p.unlink()
+            os.symlink(victim, out / names[-1])
+            for extra in ((), ("--overwrite",)):
+                with self.subTest(extra=extra), self.assertRaises(cards.CardError):
+                    self.run_cli(out, *extra)
+                self.assertEqual(sorted(p.name for p in out.iterdir()), [names[-1]])
+                self.assertTrue((out / names[-1]).is_symlink())
+                self.assertEqual(victim.read_bytes(), b"victim")
+
+    def test_injected_staging_failure_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "out"
+            real_stage = cards._stage
+            calls = []
+
+            def flaky(dir_fd, content):
+                calls.append(1)
+                if len(calls) == 7:
+                    raise OSError("injected write failure")
+                return real_stage(dir_fd, content)
+
+            with mock.patch.object(cards, "_stage", side_effect=flaky), self.assertRaises(OSError):
+                self.run_cli(out)
+            self.assertEqual(list(out.iterdir()) if out.exists() else [], [])
+
+    def test_injected_commit_failure_rolls_back_new_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "out"
+            real_link = os.link
+            calls = []
+
+            def flaky(src, dst, *a, **kw):
+                calls.append(dst)
+                if len(calls) == 5:
+                    raise OSError("injected commit failure")
+                return real_link(src, dst, *a, **kw)
+
+            with mock.patch.object(cards.os, "link", side_effect=flaky), self.assertRaisesRegex(cards.CardError, "rolled back"):
+                self.run_cli(out)
+            self.assertEqual(sorted(p.name for p in out.iterdir()), [])
+
+    def test_failed_overwrite_keeps_previous_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "out"
+            self.run_cli(out)
+            before = {p.name: p.read_bytes() for p in out.iterdir()}
+            for p in out.iterdir():
+                p.write_bytes(b"previous " + p.name.encode())
+            previous = {p.name: p.read_bytes() for p in out.iterdir()}
+            real_link = os.link
+            calls = []
+
+            def flaky(src, dst, *a, **kw):
+                calls.append(dst)
+                if len(calls) == 4:
+                    raise OSError("injected overwrite failure")
+                return real_link(src, dst, *a, **kw)
+
+            with mock.patch.object(cards.os, "link", side_effect=flaky), self.assertRaisesRegex(cards.CardError, "rolled back"):
+                self.run_cli(out, "--overwrite")
+            self.assertEqual({p.name: p.read_bytes() for p in out.iterdir()}, previous)
+            self.assertEqual(self.leftovers(out), [])
+            self.run_cli(out, "--overwrite")
+            self.assertEqual({p.name: p.read_bytes() for p in out.iterdir()}, before)
+            self.assertEqual(self.leftovers(out), [])
+
+    def test_hardlink_to_input_is_refused(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "out"
+            self.run_cli(out)
+            names = sorted(p.name for p in out.iterdir())
+            data_copy = Path(temp) / "data.json"
+            data_copy.write_bytes(cards.DATA.read_bytes())
+            (out / names[-1]).unlink()
+            os.link(data_copy, out / names[-1])
+            before = {p.name: p.read_bytes() for p in out.iterdir()}
+            data_before = data_copy.read_bytes()
+            with mock.patch.object(cards, "DATA", data_copy), self.assertRaisesRegex(cards.CardError, "linked or input"):
+                self.run_cli(out, "--overwrite")
+            self.assertEqual(data_copy.read_bytes(), data_before)
+            self.assertEqual({p.name: p.read_bytes() for p in out.iterdir()}, before)
+            self.assertEqual(self.leftovers(out), [])
+
+
 if __name__ == "__main__":
     unittest.main()
