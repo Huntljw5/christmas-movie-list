@@ -32,6 +32,12 @@ source at GoatCounter commit `c031008a8d28c85b36708824f23b28957e7ed262`
 was used for the checked-in results. That upstream copy is not verified to be
 identical to the currently deployed `gc.zgo.at` script.
 
+```sh
+curl -fsSL https://raw.githubusercontent.com/arp242/goatcounter/c031008a8d28c85b36708824f23b28957e7ed262/public/count.js -o /tmp/cml-count-pinned.js
+NODE_PATH=/tmp/cml-privacy-deps/node_modules CHROME_PATH=/usr/bin/chromium \
+  COUNT_JS_PATH=/tmp/cml-count-pinned.js node tools/privacy-tests/browser_privacy.mjs
+```
+
 These are local synthetic regression checks, not a production audit. They do
 not verify server-side HTTP headers or analytics processing, and the locally
 captured HTTP Referer is distinct from GoatCounter's `r` payload field.
