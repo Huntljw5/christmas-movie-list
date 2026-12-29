@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uncut Christmas Movies — Christmas Movie Archive</title>
+<meta name="description" content="Uncut-view note for The Muppet Christmas Carol (1992): Open The Muppet Christmas Carol on Disney+, select Extras, then Full-Length Version. The separate song clip plays only the number.">
+<link rel="canonical" href="https://christmasmoviearchive.com/?view=uncut">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Christmas Movie Archive">
+<meta property="og:title" content="Uncut Christmas Movies — Christmas Movie Archive">
+<meta property="og:description" content="Uncut-view note for The Muppet Christmas Carol (1992): Open The Muppet Christmas Carol on Disney+, select Extras, then Full-Length Version. The separate song clip plays only the number.">
+<meta property="og:url" content="https://christmasmoviearchive.com/share/uncut/">
+<!-- Replace the fallback image URL with the approved C5 image URL after C5 merges. -->
+<meta property="og:image" content="https://christmasmoviearchive.com/og-card-v38.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Christmas Movie Archive — Uncut Christmas Movies — Christmas Movie Archive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Uncut Christmas Movies — Christmas Movie Archive">
+<meta name="twitter:description" content="Uncut-view note for The Muppet Christmas Carol (1992): Open The Muppet Christmas Carol on Disney+, select Extras, then Full-Length Version. The separate song clip plays only the number.">
+<meta name="twitter:image" content="https://christmasmoviearchive.com/og-card-v38.png">
+</head>
+<body>
+<main>
+<h1>Uncut Christmas Movies — Christmas Movie Archive</h1>
+<p>Uncut-view note for The Muppet Christmas Carol (1992): Open The Muppet Christmas Carol on Disney+, select Extras, then Full-Length Version. The separate song clip plays only the number.</p>
+<a id="continue" href="/?view=uncut">Continue to Uncut Christmas Movies — Christmas Movie Archive</a>
+</main>
+<script>
+(function () {
+  "use strict";
+  var target = "/?view=uncut";
+  var allowed = ["utm_source", "utm_medium", "utm_campaign"];
+  var seen = Object.create(null);
+  var invalid = Object.create(null);
+  var values = Object.create(null);
+
+  location.search.slice(1).split("&").forEach(function (part) {
+    if (!part) return;
+    var equals = part.indexOf("=");
+    var rawKey = equals < 0 ? part : part.slice(0, equals);
+    var rawValue = equals < 0 ? "" : part.slice(equals + 1);
+    var key;
+    try {
+      key = decodeURIComponent(rawKey.replace(/\+/g, " "));
+    } catch (error) {
+      return;
+    }
+    if (allowed.indexOf(key) < 0) return;
+    if (rawKey !== key || seen[key]) invalid[key] = true;
+    seen[key] = true;
+    if (rawValue.length > 64 || !/^[A-Za-z0-9._-]+$/.test(rawValue)) invalid[key] = true;
+    values[key] = rawValue;
+  });
+
+  var tracking = [];
+  allowed.forEach(function (key) {
+    if (seen[key] && !invalid[key]) tracking.push(key + "=" + values[key]);
+  });
+  var destination = target;
+  if (tracking.length) destination += (target.indexOf("?") < 0 ? "?" : "&") + tracking.join("&");
+  document.getElementById("continue").href = destination;
+  location.replace(destination);
+})();
+</script>
+</body>
+</html>
