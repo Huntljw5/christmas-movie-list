@@ -1,0 +1,12 @@
+<!doctype html>
+<script type="application/json">
+{"example": "location.href + '?view=not-code'"}
+</script>
+<script>
+  const first = location.href;
+  const second = first;
+  const bad = second + "?view=uncut";
+  const alsoBad = `${document.URL}?view=shelves`;
+  // location.search + "?view=comment"
+  const safe = location.href.split('?')[0] + '?view=uncut';
+</script>
