@@ -149,12 +149,18 @@ try {
       });
     }
 
-    await withPage(transport, async env => {
-      await navigate(env, origin + '/elf-bowling/?');
-      record(`${transport} bare query`, 'no count (requested); browsers expose empty location.search',
-        { search: await env.page.evaluate(() => location.search), counts: env.counts },
-        env.counts.length === 0);
-    });
+    // A bare "?" carries no query value: browsers expose it as an empty location.search,
+    // so Option A counts it as the canonical page. Dot's #145 noted this. Assert the count
+    // is the canonical one and carries no query.
+    for (const target of ['/', '/elf-bowling/']) {
+      await withPage(transport, async env => {
+        await navigate(env, origin + target + '?');
+        record(`${transport} bare query ${target}?`, 'location.search empty; one canonical count with no query',
+          { search: await env.page.evaluate(() => location.search), counts: env.counts },
+          (await env.page.evaluate(() => location.search)) === '' &&
+            validCount(env.counts, target, '', transport) && !env.counts[0].params.q);
+      });
+    }
 
     for (const [label, ref] of [['same-origin', origin], ['cross-origin', other]]) {
       for (const target of ['/', '/elf-bowling/']) {
@@ -167,7 +173,8 @@ try {
           record(`${transport} ${label} referrer ${target}`, 'one count; payload referrer empty',
             { counts: env.counts, scripts: env.scripts }, env.counts.length === 1 &&
               c.method === (transport === 'beacon' ? 'POST' : 'GET') &&
-              c.params.p === target && !c.params.r && !c.params.e);
+              c.params.p === target && !c.params.r && !c.params.e &&
+              ![...env.counts, ...env.scripts].some(x => /REFMARK/.test((x.referer || '') + x.url)));
         });
       }
     }

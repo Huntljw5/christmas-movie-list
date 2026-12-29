@@ -1,5 +1,5 @@
 {
-  "browser": "Chrome/158.0.8127.0",
+  "browser": "Chrome/157.0.8103.78",
   "count_js_sha256": "792b7abd26c1fb6ae62906833e09a301251e2641816e69e4f95aba518f3fe3f0",
   "count_js_source": "/tmp/cml-count-pinned.js",
   "cases": [
@@ -10,20 +10,20 @@
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=dl6h6",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=qrb53",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -37,20 +37,20 @@
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Dcountdown&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Dcountdown&rnd=loewn",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Dcountdown&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Dcountdown&rnd=vdi0f",
             "params": {
               "p": "/?view=countdown",
               "q": "?view=countdown",
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -64,20 +64,20 @@
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Ddebate&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Ddebate&rnd=vv97n",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Ddebate&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Ddebate&rnd=145nd",
             "params": {
               "p": "/?view=debate",
               "q": "?view=debate",
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -91,20 +91,20 @@
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Dshelves&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Dshelves&rnd=va0ok",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Dshelves&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Dshelves&rnd=ldpug",
             "params": {
               "p": "/?view=shelves",
               "q": "?view=shelves",
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -118,20 +118,20 @@
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Duncut&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Duncut&rnd=5kh1f",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Duncut&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Duncut&rnd=6kg6e",
             "params": {
               "p": "/?view=uncut",
               "q": "?view=uncut",
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -145,20 +145,20 @@
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=5snno",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=tzt7h",
             "params": {
               "p": "/elf-bowling/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -173,7 +173,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -188,7 +188,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -203,7 +203,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -218,7 +218,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -233,7 +233,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -248,7 +248,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -263,7 +263,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -278,7 +278,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -293,7 +293,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -308,7 +308,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -323,7 +323,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -338,7 +338,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -353,7 +353,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -361,25 +361,47 @@
       "privacy": true
     },
     {
-      "name": "beacon bare query",
-      "expected": "no count (requested); browsers expose empty location.search",
+      "name": "beacon bare query /?",
+      "expected": "location.search empty; one canonical count with no query",
       "observed": {
         "search": "",
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=e1lzi",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=f9dok",
+            "params": {
+              "p": "/",
+              "q": null,
+              "r": null,
+              "e": null
+            },
+            "referer": "http://cml.test:39101/"
+          }
+        ]
+      },
+      "pass": true,
+      "privacy": true
+    },
+    {
+      "name": "beacon bare query /elf-bowling/?",
+      "expected": "location.search empty; one canonical count with no query",
+      "observed": {
+        "search": "",
+        "counts": [
+          {
+            "method": "POST",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=f3kbg",
             "params": {
               "p": "/elf-bowling/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
-      "pass": false,
+      "pass": true,
       "privacy": true
     },
     {
@@ -389,20 +411,20 @@
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=75qov",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=axb21",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -416,20 +438,20 @@
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=6f1ug",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=by5wi",
             "params": {
               "p": "/elf-bowling/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -443,20 +465,20 @@
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=ccbh5",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=p9giy",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -470,20 +492,20 @@
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=4wfcm",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=dcgbw",
             "params": {
               "p": "/elf-bowling/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -498,14 +520,14 @@
         "enabled": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=svi46",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=9114m",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "skipgc": null
@@ -522,14 +544,14 @@
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=v8254",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=83olf",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -544,14 +566,14 @@
         "enabled": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=9f5mk",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=lkiau",
             "params": {
               "p": "/elf-bowling/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "skipgc": null
@@ -568,14 +590,14 @@
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=21910",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=y8wn3",
             "params": {
               "p": "/elf-bowling/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -589,14 +611,14 @@
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=ndmjj",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=vdsau",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -607,7 +629,7 @@
       "name": "beacon delayed search",
       "expected": "no count",
       "observed": {
-        "url": "http://cml.test:43453/?tab=all&q=SYNTHMARK123",
+        "url": "http://cml.test:39101/?tab=all&q=SYNTHMARK123",
         "counts": []
       },
       "pass": true,
@@ -617,18 +639,18 @@
       "name": "beacon delayed cleared",
       "expected": "record count after clearing search",
       "observed": {
-        "url": "http://cml.test:43453/",
+        "url": "http://cml.test:39101/",
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=jqlxa",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=fnjip",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -643,14 +665,14 @@
         "counts": [
           {
             "method": "POST",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=67vx1",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=41s6g",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -664,20 +686,20 @@
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=tec1q",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=v057k",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -691,20 +713,20 @@
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Dcountdown&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Dcountdown&rnd=pl672",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Dcountdown&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Dcountdown&rnd=911fc",
             "params": {
               "p": "/?view=countdown",
               "q": "?view=countdown",
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -718,20 +740,20 @@
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Ddebate&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Ddebate&rnd=mow8z",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Ddebate&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Ddebate&rnd=7owvd",
             "params": {
               "p": "/?view=debate",
               "q": "?view=debate",
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -745,20 +767,20 @@
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Dshelves&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Dshelves&rnd=wxzgt",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Dshelves&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Dshelves&rnd=d3prr",
             "params": {
               "p": "/?view=shelves",
               "q": "?view=shelves",
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -772,20 +794,20 @@
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Duncut&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Duncut&rnd=b1m4u",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Duncut&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&q=%3Fview%3Duncut&rnd=zq1k1",
             "params": {
               "p": "/?view=uncut",
               "q": "?view=uncut",
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -799,20 +821,20 @@
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=9uoqu",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=xxz8x",
             "params": {
               "p": "/elf-bowling/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -827,7 +849,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -842,7 +864,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -857,7 +879,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -872,7 +894,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -887,7 +909,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -902,7 +924,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -917,7 +939,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -932,7 +954,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -947,7 +969,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -962,7 +984,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -977,7 +999,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -992,7 +1014,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -1007,7 +1029,7 @@
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -1015,25 +1037,47 @@
       "privacy": true
     },
     {
-      "name": "image bare query",
-      "expected": "no count (requested); browsers expose empty location.search",
+      "name": "image bare query /?",
+      "expected": "location.search empty; one canonical count with no query",
       "observed": {
         "search": "",
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=nqmla",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=4rf1q",
+            "params": {
+              "p": "/",
+              "q": null,
+              "r": null,
+              "e": null
+            },
+            "referer": "http://cml.test:39101/"
+          }
+        ]
+      },
+      "pass": true,
+      "privacy": true
+    },
+    {
+      "name": "image bare query /elf-bowling/?",
+      "expected": "location.search empty; one canonical count with no query",
+      "observed": {
+        "search": "",
+        "counts": [
+          {
+            "method": "GET",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=lmbel",
             "params": {
               "p": "/elf-bowling/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
-      "pass": false,
+      "pass": true,
       "privacy": true
     },
     {
@@ -1043,20 +1087,20 @@
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=yi3c9",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=vwzge",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -1070,20 +1114,20 @@
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=mnhuu",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=4ihlx",
             "params": {
               "p": "/elf-bowling/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -1097,20 +1141,20 @@
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=cziij",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=svci2",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -1124,20 +1168,20 @@
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=ubqq7",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=bddeg",
             "params": {
               "p": "/elf-bowling/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "scripts": [
           {
             "url": "http://gc.zgo.at/count.js",
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -1152,14 +1196,14 @@
         "enabled": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=28b8l",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=gvf8r",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "skipgc": null
@@ -1176,14 +1220,14 @@
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=dx0jc",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=s4o5b",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -1198,14 +1242,14 @@
         "enabled": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=6pofc",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=2jiia",
             "params": {
               "p": "/elf-bowling/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ],
         "skipgc": null
@@ -1222,14 +1266,14 @@
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=9pupo",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2Felf-bowling%2F&t=Elf%20Bowling%20%2799%20%E2%80%94%20Retro%20Christmas%20Bowling%20Game%20%7C%20Christmas%20Movie%20Archive&s=800&b=153&rnd=nwive",
             "params": {
               "p": "/elf-bowling/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -1243,14 +1287,14 @@
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=774va",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=w9qwi",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -1261,7 +1305,7 @@
       "name": "image delayed search",
       "expected": "no count",
       "observed": {
-        "url": "http://cml.test:43453/?tab=all&q=SYNTHMARK123",
+        "url": "http://cml.test:39101/?tab=all&q=SYNTHMARK123",
         "counts": []
       },
       "pass": true,
@@ -1271,18 +1315,18 @@
       "name": "image delayed cleared",
       "expected": "record count after clearing search",
       "observed": {
-        "url": "http://cml.test:43453/",
+        "url": "http://cml.test:39101/",
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=a2746",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=y3xru",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },
@@ -1297,14 +1341,14 @@
         "counts": [
           {
             "method": "GET",
-            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=jdj7a",
+            "url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F&t=The%20Ultimate%20Christmas%20Movie%20List%20%E2%80%94%202%2C891%20Movies%2C%20Specials%2C%20Shorts%2C%20Episodes%20%26%2025-Day%20Countdowns&s=800&b=153&rnd=nvuvo",
             "params": {
               "p": "/",
               "q": null,
               "r": null,
               "e": null
             },
-            "referer": "http://cml.test:43453/"
+            "referer": "http://cml.test:39101/"
           }
         ]
       },

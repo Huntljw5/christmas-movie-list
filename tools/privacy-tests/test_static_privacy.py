@@ -18,6 +18,12 @@ EXPECTED = {
 }
 CONFIG = re.compile(r"window\s*\.\s*goatcounter\s*=\s*\{.*?\}\s*;", re.DOTALL)
 ASSIGNMENT = re.compile(r"window\s*\.\s*goatcounter\s*=(?!=)")
+# Any other mention of the GoatCounter global (bracket access, property overrides such as
+# window.goatcounter.path = ..., manual count/visit calls written as goatcounter['count'](...))
+# could bypass the reviewed config, so each counted page must mention it exactly three times:
+# once in the config assignment, once in the loader data-goatcounter attribute, and once in the
+# endpoint host christmasmoviearchive.goatcounter.com.
+GOATCOUNTER_MENTION = re.compile(r"goatcounter", re.IGNORECASE)
 FORBIDDEN = re.compile(
     r"goatcounter\s*\.\s*(?:count|visit)\s*\(|data-goatcounter-settings"
     r"|google-analytics|googletagmanager|(?<![\w-])gtag\s*\(|plausible\.(?:io|js)"
@@ -47,9 +53,11 @@ class Tags(HTMLParser):
 
 def tracked_html():
     output = subprocess.check_output(
-        ["git", "ls-files", "-z", "--", "*.html"], cwd=ROOT
+        # Include untracked, non-ignored pages so a newly added page is checked before commit.
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "*.html"],
+        cwd=ROOT,
     )
-    return [p.decode() for p in output.split(b"\0") if p]
+    return sorted({p.decode() for p in output.split(b"\0") if p})
 
 
 class StaticPrivacy(unittest.TestCase):
@@ -62,6 +70,11 @@ class StaticPrivacy(unittest.TestCase):
                 tags = Tags()
                 tags.feed(text)
                 self.assertIsNone(FORBIDDEN.search(text), f"{name}: forbidden analytics or legacy path logic")
+                if tags.loaders or name in EXPECTED:
+                    self.assertEqual(
+                        len(GOATCOUNTER_MENTION.findall(text)), 3,
+                        f"{name}: unexpected extra reference to goatcounter (override, bracket access or manual call)",
+                    )
                 self.assertFalse(any("unsafe-url" in p.lower() for p in tags.policies))
                 configs = list(CONFIG.finditer(text))
                 assignments = list(ASSIGNMENT.finditer(text))
