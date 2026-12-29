@@ -24,13 +24,20 @@ ASSIGNMENT = re.compile(r"window\s*\.\s*goatcounter\s*=(?!=)")
 # once in the config assignment, once in the loader data-goatcounter attribute, and once in the
 # endpoint host christmasmoviearchive.goatcounter.com.
 GOATCOUNTER_MENTION = re.compile(r"goatcounter", re.IGNORECASE)
+# Legacy GoatCounter path logic from main 50f9b69. Checked only on pages that load or
+# configure GoatCounter, because unrelated pages (for example the C3 health-checker fixture
+# tools/healthcheck/fixtures/url-builders.html) legitimately use location.href.split('?')[0].
+LEGACY_PATH_LOGIC = re.compile(
+    r"\.split\s*\(\s*['\"]\?['\"]\s*\)\s*\[\s*0\s*\]"
+    r"|new\s+URLSearchParams\s*\([^)]*\)\s*\.\s*get\s*\(\s*['\"]view['\"]",
+    re.IGNORECASE,
+)
+
 FORBIDDEN = re.compile(
     r"goatcounter\s*\.\s*(?:count|visit)\s*\(|data-goatcounter-settings"
     r"|google-analytics|googletagmanager|(?<![\w-])gtag\s*\(|plausible\.(?:io|js)"
     r"|(?:cdn|api)\.segment\.(?:com|io)|analytics\.js|matomo|facebook\.com/tr"
-    r"|connect\.facebook\.net|(?<![\w])fbq\s*\("
-    r"|\.split\s*\(\s*['\"]\?['\"]\s*\)\s*\[\s*0\s*\]"
-    r"|new\s+URLSearchParams\s*\([^)]*\)\s*\.\s*get\s*\(\s*['\"]view['\"]",
+    r"|connect\.facebook\.net|(?<![\w])fbq\s*\(",
     re.IGNORECASE,
 )
 
@@ -76,6 +83,8 @@ class StaticPrivacy(unittest.TestCase):
                         f"{name}: unexpected extra reference to goatcounter (override, bracket access or manual call)",
                     )
                 self.assertFalse(any("unsafe-url" in p.lower() for p in tags.policies))
+                if tags.loaders or CONFIG.search(text) or name in EXPECTED:
+                    self.assertIsNone(LEGACY_PATH_LOGIC.search(text), f"{name}: legacy GoatCounter path logic")
                 configs = list(CONFIG.finditer(text))
                 assignments = list(ASSIGNMENT.finditer(text))
                 if tags.loaders or assignments or name in EXPECTED:
