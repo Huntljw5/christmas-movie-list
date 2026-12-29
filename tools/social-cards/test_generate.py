@@ -251,3 +251,145 @@ class BatchWriteTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RollbackLedgerTests(unittest.TestCase):
+    """Fault injection for the rollback ledger (fix round 2)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cards.verify_renderer()
+
+    def run_cli(self, out, *extra):
+        argv = ["--all-debates", "--out", str(out), *extra]
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            cards.main(argv)
+
+    def leftovers(self, out):
+        return sorted(p.name for p in Path(out).iterdir() if p.name.startswith(".social-card-"))
+
+    def failing_unlink(self, predicate, message):
+        real_unlink = os.unlink
+
+        def flaky(name, *a, **kw):
+            if predicate(name):
+                raise PermissionError(message)
+            return real_unlink(name, *a, **kw)
+        return flaky
+
+    def test_temp_cleanup_failure_after_new_write_rolls_back_that_card(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "out"
+            calls = []
+
+            def is_staged_temp(name):
+                if isinstance(name, str) and name.startswith(".social-card-") and name.endswith(".tmp"):
+                    calls.append(name)
+                    return len(calls) == 3
+                return False
+
+            with mock.patch.object(cards.os, "unlink", side_effect=self.failing_unlink(is_staged_temp, "injected cleanup failure")), \
+                    self.assertRaisesRegex(cards.CardError, "rolled back"):
+                self.run_cli(out)
+            self.assertGreaterEqual(len(calls), 3)
+            self.assertEqual(sorted(p.name for p in out.iterdir()), [])
+
+    def test_temp_cleanup_failure_after_overwrite_restores_backup(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "out"
+            self.run_cli(out)
+            for p in out.iterdir():
+                p.write_bytes(b"previous " + p.name.encode())
+            previous = {p.name: p.read_bytes() for p in out.iterdir()}
+            calls = []
+
+            def is_staged_temp(name):
+                if isinstance(name, str) and name.startswith(".social-card-") and name.endswith(".tmp"):
+                    calls.append(name)
+                    return len(calls) == 2
+                return False
+
+            with mock.patch.object(cards.os, "unlink", side_effect=self.failing_unlink(is_staged_temp, "injected cleanup failure")), \
+                    self.assertRaisesRegex(cards.CardError, "rolled back"):
+                self.run_cli(out, "--overwrite")
+            self.assertEqual({p.name: p.read_bytes() for p in out.iterdir()}, previous)
+            self.assertEqual(self.leftovers(out), [])
+
+    def test_backup_rename_failure_keeps_previous_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "out"
+            self.run_cli(out)
+            for p in out.iterdir():
+                p.write_bytes(b"previous " + p.name.encode())
+            previous = {p.name: p.read_bytes() for p in out.iterdir()}
+            real_rename = os.rename
+            calls = []
+
+            def flaky(src, dst, *a, **kw):
+                if isinstance(dst, str) and dst.endswith(".bak"):
+                    calls.append(src)
+                    if len(calls) == 4:
+                        raise OSError("injected backup rename failure")
+                return real_rename(src, dst, *a, **kw)
+
+            with mock.patch.object(cards.os, "rename", side_effect=flaky), \
+                    self.assertRaisesRegex(cards.CardError, "rolled back"):
+                self.run_cli(out, "--overwrite")
+            self.assertEqual(len(calls), 4)
+            self.assertEqual({p.name: p.read_bytes() for p in out.iterdir()}, previous)
+            self.assertEqual(self.leftovers(out), [])
+
+    def test_later_failure_after_overwrite_restores_every_backup(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "out"
+            self.run_cli(out)
+            for p in out.iterdir():
+                p.write_bytes(b"previous " + p.name.encode())
+            previous = {p.name: p.read_bytes() for p in out.iterdir()}
+            real_link = os.link
+            calls = []
+
+            def flaky(src, dst, *a, **kw):
+                calls.append(dst)
+                if len(calls) == 6:
+                    raise OSError("injected later link failure")
+                return real_link(src, dst, *a, **kw)
+
+            with mock.patch.object(cards.os, "link", side_effect=flaky), \
+                    self.assertRaisesRegex(cards.CardError, "rolled back"):
+                self.run_cli(out, "--overwrite")
+            self.assertEqual({p.name: p.read_bytes() for p in out.iterdir()}, previous)
+            self.assertEqual(self.leftovers(out), [])
+
+    def test_unremovable_temp_after_failure_is_reported(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "out"
+            real_link = os.link
+            links = []
+
+            def flaky_link(src, dst, *a, **kw):
+                links.append(dst)
+                if len(links) == 3:
+                    raise OSError("injected commit failure")
+                return real_link(src, dst, *a, **kw)
+
+            flaky_unlink = self.failing_unlink(
+                lambda name: isinstance(name, str) and name.endswith(".tmp"), "injected temp removal failure")
+            with mock.patch.object(cards.os, "link", side_effect=flaky_link), \
+                    mock.patch.object(cards.os, "unlink", side_effect=flaky_unlink), \
+                    self.assertRaisesRegex(cards.CardError, "could not be removed"):
+                self.run_cli(out)
+            self.assertEqual([p.name for p in out.iterdir() if not p.name.startswith(".social-card-")], [])
+
+    def test_backup_cleanup_failure_after_commit_is_reported_not_rolled_back(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "out"
+            self.run_cli(out)
+            expected = {p.name: p.read_bytes() for p in out.iterdir()}
+            flaky_unlink = self.failing_unlink(
+                lambda name: isinstance(name, str) and name.endswith(".bak"), "injected backup cleanup failure")
+            with mock.patch.object(cards.os, "unlink", side_effect=flaky_unlink), \
+                    self.assertRaisesRegex(cards.CardError, "batch was written, but cleanup failed"):
+                self.run_cli(out, "--overwrite")
+            written = {p.name: p.read_bytes() for p in out.iterdir() if not p.name.startswith(".social-card-")}
+            self.assertEqual(written, expected)

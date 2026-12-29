@@ -269,13 +269,18 @@ def _stage(dir_fd, content):
     raise CardError("could not create a temporary output file")
 
 
-def _unlink_quiet(dir_fd, name):
+def _remove_temp(dir_fd, name, problems, what):
+    """Remove a temporary or backup file; record the leftover instead of hiding it."""
     if name is None:
-        return
+        return True
     try:
         os.unlink(name, dir_fd=dir_fd)
     except FileNotFoundError:
         pass
+    except OSError as exc:
+        problems.append(f"{what} {name} could not be removed ({exc})")
+        return False
+    return True
 
 
 def write_batch(dir_fd, outputs, overwrite, input_inodes):
@@ -285,13 +290,17 @@ def write_batch(dir_fd, outputs, overwrite, input_inodes):
        the batch leaves no earlier file written.
     2. Stage every file completely in a private temporary file in the same
        directory; a failed write never truncates an existing output.
-    3. Commit by renaming. Without --overwrite the commit uses a hard link, which
+    3. Commit by linking the staged file into place. Without --overwrite the link
        fails if the name appeared meanwhile, so nothing is clobbered. With
-       --overwrite an existing file is first moved aside to a backup name and is
-       restored if the commit fails.
-    If a commit fails partway, files committed by this batch are rolled back and
-    the error says what happened. Directory entries are never followed through
-    symbolic links.
+       --overwrite an existing file is first moved aside to a backup name.
+    Every destination is registered in the rollback ledger before it is touched,
+    and the ledger records each step (backup moved aside, new file linked) as it
+    happens, so a failure right after a link or rename still rolls that file back.
+    If the batch fails, new files are removed and backups are restored; a backup
+    is kept, and named in the error, if it cannot be restored. Temporary and
+    backup files are removed, or the error reports which ones remain. Directory
+    entries are never followed through symbolic links. This assumes a single
+    writer; it is not a concurrency or power-loss guarantee.
     """
     outputs = list(outputs)
     names = [name for name, _ in outputs]
@@ -306,59 +315,86 @@ def write_batch(dir_fd, outputs, overwrite, input_inodes):
     try:
         for name, content in outputs:
             staged[name] = _stage(dir_fd, content)
-    except BaseException:
+    except BaseException as exc:
+        problems = []
         for temp in staged.values():
-            _unlink_quiet(dir_fd, temp)
+            _remove_temp(dir_fd, temp, problems, "temporary file")
+        if problems and isinstance(exc, Exception):
+            raise CardError(f"staging failed ({exc}); " + "; ".join(problems)) from exc
         raise
 
-    committed = []  # (name, backup or None)
+    ledger = []  # entries registered before each destination is touched
     try:
         for name, _ in outputs:
-            temp = staged[name]
-            backup = None
+            entry = {"name": name, "temp": staged[name], "backup": None,
+                     "moved_aside": False, "placed": False}
+            ledger.append(entry)
+            temp = entry["temp"]
             if existing[name] is None:
                 try:
                     os.link(temp, name, src_dir_fd=dir_fd, dst_dir_fd=dir_fd, follow_symlinks=False)
                 except FileExistsError:
                     raise CardError(f"{name}: output appeared during the write; nothing was overwritten")
-                _unlink_quiet(dir_fd, temp)
+                entry["placed"] = True
             else:
                 # Re-check just before replacing, in case the entry changed after preflight.
                 now = _check_target(dir_fd, name, True, input_inodes)
                 if now is None or (now.st_dev, now.st_ino) != (existing[name].st_dev, existing[name].st_ino):
                     raise CardError(f"{name}: output changed during the write; refusing to replace it")
-                backup = ".social-card-" + secrets.token_hex(12) + ".bak"
-                os.rename(name, backup, src_dir_fd=dir_fd, dst_dir_fd=dir_fd)
-                try:
-                    os.link(temp, name, src_dir_fd=dir_fd, dst_dir_fd=dir_fd, follow_symlinks=False)
-                except BaseException:
-                    os.rename(backup, name, src_dir_fd=dir_fd, dst_dir_fd=dir_fd)
-                    raise
-                _unlink_quiet(dir_fd, temp)
+                entry["backup"] = ".social-card-" + secrets.token_hex(12) + ".bak"
+                os.rename(name, entry["backup"], src_dir_fd=dir_fd, dst_dir_fd=dir_fd)
+                entry["moved_aside"] = True
+                os.link(temp, name, src_dir_fd=dir_fd, dst_dir_fd=dir_fd, follow_symlinks=False)
+                entry["placed"] = True
+            os.unlink(temp, dir_fd=dir_fd)
+            entry["temp"] = None
             staged[name] = None
-            committed.append((name, backup))
     except BaseException as exc:
         problems = []
-        for name, backup in reversed(committed):
-            try:
-                _unlink_quiet(dir_fd, name)
-                if backup is not None:
+        for entry in reversed(ledger):
+            name, backup = entry["name"], entry["backup"]
+            blocked = False
+            if entry["placed"]:
+                try:
+                    os.unlink(name, dir_fd=dir_fd)
+                except FileNotFoundError:
+                    pass
+                except OSError as rollback_exc:
+                    problems.append(f"{name}: rollback could not remove the new file ({rollback_exc})")
+                    blocked = True
+            if entry["moved_aside"]:
+                if blocked or _lstat(dir_fd, name) is not None:
+                    problems.append(f"{name}: previous file kept as backup {backup}")
+                    continue
+                try:
                     os.rename(backup, name, src_dir_fd=dir_fd, dst_dir_fd=dir_fd)
-            except OSError as rollback_exc:
-                problems.append(f"{name}: rollback failed ({rollback_exc})")
-        for temp in staged.values():
-            _unlink_quiet(dir_fd, temp)
+                    entry["moved_aside"] = False
+                except OSError as rollback_exc:
+                    problems.append(f"{name}: rollback could not restore backup {backup} ({rollback_exc})")
+        leftovers = []
+        for entry in ledger:
+            _remove_temp(dir_fd, entry["temp"], leftovers, "temporary file")
+            entry["temp"] = None
+        reached = {e["name"] for e in ledger}
+        for name, temp in staged.items():
+            if temp is not None and name not in reached:
+                _remove_temp(dir_fd, temp, leftovers, "temporary file")
+        problems.extend(leftovers)
         if problems:
-            raise CardError(f"batch write failed ({exc}); " + "; ".join(problems)) from exc
+            raise CardError(f"batch write failed ({exc}); rollback incomplete: " + "; ".join(problems)) from exc
         if isinstance(exc, Exception):
             raise CardError(f"batch write failed ({exc}); earlier outputs from this batch were rolled back") from exc
         raise
-    for _, backup in committed:
-        _unlink_quiet(dir_fd, backup)
+    problems = []
+    for entry in ledger:
+        if entry["backup"] is not None:
+            _remove_temp(dir_fd, entry["backup"], problems, f"{entry['name']}: backup")
     try:
         os.fsync(dir_fd)
     except OSError:
         pass
+    if problems:
+        raise CardError("batch was written, but cleanup failed: " + "; ".join(problems))
 
 
 def write_file(dir_fd, name, content, overwrite, input_inodes):
