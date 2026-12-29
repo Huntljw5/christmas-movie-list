@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Offline regression checks for the site's GoatCounter configuration."""
+
+import json
+import re
+import shutil
+import subprocess
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse
+
+
+ROOT = Path(__file__).resolve().parents[2]
+EXPECTED = {
+    "index.html": 'window.goatcounter = { no_events: true, referrer: "", path() { const s = location.search; if (s === "") return "/"; if (["?view=countdown","?view=debate","?view=shelves","?view=uncut"].includes(s)) return "/" + s; return null; } };',
+    "elf-bowling/index.html": 'window.goatcounter = { no_events: true, referrer: "", path() { return location.search === "" ? "/elf-bowling/" : null; } };',
+}
+CONFIG = re.compile(r"window\s*\.\s*goatcounter\s*=\s*\{.*?\}\s*;", re.DOTALL)
+FORBIDDEN = re.compile(
+    r"goatcounter\s*\.\s*(?:count|visit)\s*\(|data-goatcounter-settings"
+    r"|google-analytics|googletagmanager|(?<![\w-])gtag\s*\(|plausible\.(?:io|js)"
+    r"|(?:cdn|api)\.segment\.(?:com|io)|analytics\.js|matomo|facebook\.com/tr"
+    r"|connect\.facebook\.net|(?<![\w])fbq\s*\("
+    r"|\.split\s*\(\s*['\"]\?['\"]\s*\)\s*\[\s*0\s*\]"
+    r"|new\s+URLSearchParams\s*\([^)]*\)\s*\.\s*get\s*\(\s*['\"]view['\"]",
+    re.IGNORECASE,
+)
+
+
+class Tags(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.loaders = []
+        self.policies = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "data-goatcounter" in attrs:
+            self.loaders.append((tag, attrs, self.getpos()[0]))
+        if tag == "meta" and attrs.get("http-equiv", "").lower() == "referrer-policy":
+            self.policies.append(attrs.get("content", ""))
+        if tag == "meta" and attrs.get("name", "").lower() == "referrer":
+            self.policies.append(attrs.get("content", ""))
+
+
+def tracked_html():
+    output = subprocess.check_output(
+        ["git", "ls-files", "-z", "--", "*.html"], cwd=ROOT
+    )
+    return [p.decode() for p in output.split(b"\0") if p]
+
+
+class StaticPrivacy(unittest.TestCase):
+    def test_tracked_pages(self):
+        pages = tracked_html()
+        self.assertTrue(set(EXPECTED).issubset(pages))
+        for name in pages:
+            with self.subTest(page=name):
+                text = (ROOT / name).read_text(encoding="utf-8")
+                tags = Tags()
+                tags.feed(text)
+                self.assertIsNone(FORBIDDEN.search(text), f"{name}: forbidden analytics or legacy path logic")
+                self.assertFalse(any("unsafe-url" in p.lower() for p in tags.policies))
+                configs = list(CONFIG.finditer(text))
+                if tags.loaders or configs or name in EXPECTED:
+                    self.assertEqual(len(tags.loaders), 1)
+                    self.assertEqual(len(configs), 1)
+                    tag, attrs, loader_line = tags.loaders[0]
+                    self.assertEqual(tag, "script")
+                    src = urlparse(attrs.get("src", ""))
+                    self.assertIn(src.scheme, ("", "https"))
+                    self.assertEqual((src.netloc, src.path, src.query, src.fragment),
+                                     ("gc.zgo.at", "/count.js", "", ""))
+                    self.assertLess(text.count("\n", 0, configs[0].start()) + 1, loader_line)
+                    self.assertIn(name, EXPECTED, "new counted page needs an explicit privacy policy")
+                    # Source equality also excludes untested branches and fallback behavior.
+                    self.assertEqual(re.sub(r"\s+", "", configs[0].group()),
+                                     re.sub(r"\s+", "", EXPECTED[name]))
+
+    def test_path_callback_in_node(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node unavailable; exact configuration source is checked instead")
+        searches = ["", "?view=countdown", "?view=debate", "?view=shelves", "?view=uncut",
+                    "?view=countdown&track=family", "?q=SYNTHMARK123", "?tab=all&q=elf",
+                    "?foo=bar", "?view=unknown", "?view=countdown&view=debate",
+                    "?view=COUNTDOWN", "?view=countdown&", "?%76iew=countdown",
+                    "?view=%63ountdown", "?view="]
+        for name in EXPECTED:
+            with self.subTest(page=name):
+                config = CONFIG.search((ROOT / name).read_text(encoding="utf-8")).group()
+                program = """
+const vm = require('node:vm');
+const [config, searches] = JSON.parse(process.argv[1]);
+console.log(JSON.stringify(searches.map(search => {
+  const c = {window: {}, location: {search}};
+  vm.runInNewContext(config, c, {timeout: 1000});
+  return c.window.goatcounter.path();
+})));
+"""
+                actual = json.loads(subprocess.check_output(
+                    [node, "-e", program, json.dumps([config, searches])], text=True
+                ))
+                allowed = {s: "/" + s for s in searches[1:5]} if name == "index.html" else {}
+                allowed[""] = "/" if name == "index.html" else "/elf-bowling/"
+                self.assertEqual(actual, [allowed.get(s) for s in searches])
+
+    def test_cname(self):
+        self.assertEqual((ROOT / "CNAME").read_text(encoding="utf-8"), "christmasmoviearchive.com")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
