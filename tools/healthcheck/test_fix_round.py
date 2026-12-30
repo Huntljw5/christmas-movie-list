@@ -184,9 +184,6 @@ class BrowserFlagTests(unittest.TestCase):
         self.assertEqual(note, "unavailable")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class StrictPrivacyTests(unittest.TestCase):
     """Fix round 2: legacy analytics config fails; skipped external links are reported as not verified."""
@@ -230,18 +227,197 @@ class StrictPrivacyTests(unittest.TestCase):
 class BrowserAnalyticsSeverityTests(unittest.TestCase):
     """Fix round 2: a page that should not send analytics but does is FAIL, not WARN."""
 
-    def source(self):
-        return (HERE / "browser_checks.cjs").read_text(encoding="utf-8")
+    # Fix round 3 moved this decision into analytics_eval.cjs, so these check behavior.
+    def evaluate(self, route, expect, counts):
+        return ExactAnalyticsTests.evaluate(self, route, expect, counts)
 
     def test_unexpected_count_is_fail(self):
-        src = self.source()
-        branch = [line for line in src.splitlines() if "!expectCount && n !== 0" in line]
-        self.assertEqual(len(branch), 1, branch)
-        self.assertIn('status = "FAIL"', branch[0])
-        self.assertNotIn('status = "WARN"', branch[0])
+        count = {"url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3Ddebate", "method": "POST",
+                 "postData": "", "headers": {"referer": ""}}
+        self.assertEqual(self.evaluate("/?view=debate&card=x", False, [count])["status"], "FAIL")
 
     def test_marker_or_query_leak_is_still_fail(self):
-        src = self.source()
-        branch = [line for line in src.splitlines() if "leak || queryInPath || refLeak" in line]
-        self.assertEqual(len(branch), 1, branch)
-        self.assertIn('status = "FAIL"', branch[0])
+        count = {"url": "https://christmasmoviearchive.goatcounter.com/count?p=%2F%3Fview%3DSYNTHMARK123", "method": "GET",
+                 "postData": "", "headers": {"referer": ""}}
+        self.assertEqual(self.evaluate("/?view=SYNTHMARK123", False, [count])["status"], "FAIL")
+        self.assertEqual(self.evaluate("/?view=SYNTHMARK123", True, [count])["status"], "FAIL")
+
+
+
+
+class DirectExecutionTests(unittest.TestCase):
+    """Fix round 3: running this file directly must run every test discovery runs."""
+
+    def count(self, output):
+        import re
+        match = re.search(r"^Ran (\d+) tests?", output, re.M)
+        self.assertIsNotNone(match, output)
+        return int(match.group(1))
+
+    def run_tests(self, *args):
+        proc = subprocess.run([sys.executable, "-B", *args], cwd=HERE, capture_output=True, text=True,
+                              env={**os.environ, "HEALTHCHECK_TEST_CHILD": "1"})
+        return proc.returncode, proc.stdout + proc.stderr
+
+    def test_direct_execution_runs_every_test(self):
+        if os.environ.get("HEALTHCHECK_TEST_CHILD"):
+            self.skipTest("nested run")
+        direct_code, direct = self.run_tests(str(HERE / "test_fix_round.py"))
+        disc_code, discovered = self.run_tests("-m", "unittest", "discover", "-s", str(HERE), "-p", "test_fix_round.py")
+        self.assertEqual((direct_code, disc_code), (0, 0), direct + discovered)
+        self.assertEqual(self.count(direct), self.count(discovered))
+
+
+class ReportOverwriteProtectionTests(unittest.TestCase):
+    """Fix round 3: the report must never overwrite or alias an inspected file."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.root = self.tmp / "root"
+        self.root.mkdir()
+        for rel in ("index.html", "CNAME", "data.json"):
+            shutil.copy(ROOT / rel, self.root / rel)
+        shutil.copytree(ROOT / "elf-bowling", self.root / "elf-bowling")
+        self.outside = self.tmp / "outside"
+        self.outside.mkdir()
+        (self.outside / "index.html").write_text("OUTSIDE ELF PAGE")
+        self.count_js = self.tmp / "count.js"
+        shutil.copy("/workspace/mvhc143_privacy_option_a/count.js", self.count_js) if Path(
+            "/workspace/mvhc143_privacy_option_a/count.js").exists() else self.count_js.write_text("// pinned copy unavailable")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def run_check(self, report, *extra):
+        return subprocess.run([sys.executable, "-B", str(HERE / "check.py"), "--offline",
+                               "--root", str(self.root), "--report", str(report), *extra],
+                              capture_output=True, text=True)
+
+    def assert_refused(self, proc, target, original):
+        self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+        self.assertRegex(proc.stderr, "unsafe report path|Cannot write report")
+        self.assertEqual(Path(target).read_text(), original)
+
+    def test_folder_symlink_target_is_protected(self):
+        shutil.rmtree(self.root / "elf-bowling")
+        os.symlink(self.outside, self.root / "elf-bowling")
+        for extra in ((), ("--overwrite",)):
+            with self.subTest(extra=extra):
+                proc = self.run_check(self.outside / "index.html", *extra)
+                self.assert_refused(proc, self.outside / "index.html", "OUTSIDE ELF PAGE")
+
+    def test_hard_link_to_inspected_file_is_protected(self):
+        alias = self.tmp / "alias.md"
+        os.link(self.root / "data.json", alias)
+        before = (self.root / "data.json").read_text()
+        self.assert_refused(self.run_check(alias, "--overwrite"), alias, before)
+
+    def test_path_inside_inspected_root_is_refused(self):
+        before = (self.root / "index.html").read_text()
+        self.assert_refused(self.run_check(self.root / "index.html", "--overwrite"), self.root / "index.html", before)
+        proc = self.run_check(self.root / "new-report.md")
+        self.assertEqual(proc.returncode, 2, proc.stderr)
+        self.assertFalse((self.root / "new-report.md").exists())
+
+    def test_symlinked_directory_leading_into_root_is_refused(self):
+        link = self.tmp / "root-link"
+        os.symlink(self.root, link)
+        before = (self.root / "index.html").read_text()
+        self.assert_refused(self.run_check(link / "index.html", "--overwrite"), self.root / "index.html", before)
+
+    def test_external_count_js_is_protected(self):
+        before = self.count_js.read_text()
+        self.assert_refused(self.run_check(self.count_js, "--overwrite", "--count-js", str(self.count_js)),
+                            self.count_js, before)
+        hard = self.tmp / "count-hard.js"
+        os.link(self.count_js, hard)
+        self.assert_refused(self.run_check(hard, "--overwrite", "--count-js", str(self.count_js)),
+                            self.count_js, before)
+        sym = self.tmp / "count-sym.js"
+        os.symlink(self.count_js, sym)
+        proc = self.run_check(sym, "--overwrite", "--count-js", str(self.count_js))
+        self.assertEqual(proc.returncode, 2, proc.stderr)
+        self.assertEqual(self.count_js.read_text(), before)
+
+    def test_folder_symlink_cycle_terminates_and_fresh_report_is_written(self):
+        os.symlink(self.root, self.root / "loop")
+        report = self.tmp / "fresh.md"
+        proc = self.run_check(report)
+        self.assertIn(proc.returncode, (0, 1), proc.stderr)
+        self.assertIn("Health report", report.read_text())
+
+
+NODE_EVAL = r'''
+const a = require(process.argv[1]);
+const input = JSON.parse(require("fs").readFileSync(0, "utf8"));
+process.stdout.write(JSON.stringify(a.evaluateAnalytics(input.route, input.expectCount, input.route,
+  input.counts, input.loaderReqs || [], "SYNTHMARK123")));
+'''
+
+
+class ExactAnalyticsTests(unittest.TestCase):
+    """Fix round 3: exact counted path, payload (query and POST body) inspection."""
+
+    BASE = "https://christmasmoviearchive.goatcounter.com/count"
+
+    def evaluate(self, route, expect, counts, loaders=None):
+        proc = subprocess.run(["node", "-e", NODE_EVAL, str(HERE / "analytics_eval.cjs")],
+                              input=json.dumps({"route": route, "expectCount": expect, "counts": counts,
+                                                "loaderReqs": loaders or []}),
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return json.loads(proc.stdout)
+
+    def get(self, query):
+        return {"url": self.BASE + "?" + query, "method": "GET", "postData": "", "headers": {"referer": ""}}
+
+    def post(self, body, query=""):
+        return {"url": self.BASE + ("?" + query if query else ""), "method": "POST", "postData": body,
+                "headers": {"referer": ""}}
+
+    def test_exact_expected_paths_pass_for_get_and_post(self):
+        self.assertEqual(self.evaluate("/", True, [self.get("p=%2F")])["status"], "PASS")
+        self.assertEqual(self.evaluate("/", True, [self.post("p=%2F")])["status"], "PASS")
+        self.assertEqual(self.evaluate("/?view=debate", True,
+                                      [self.post("p=%2F%3Fview%3Ddebate&q=%3Fview%3Ddebate")])["status"], "PASS")
+        self.assertEqual(self.evaluate("/elf-bowling/", True, [self.get("p=%2Felf-bowling%2F")])["status"], "PASS")
+
+    def test_wrong_counted_path_without_marker_fails(self):
+        for count in (self.get("p=%2Fwrong"), self.post("p=%2Fwrong"), self.get("p=%2F")):
+            route = "/?view=debate" if count["url"].endswith("p=%2F") else "/"
+            with self.subTest(count=count, route=route):
+                result = self.evaluate(route, True, [count])
+                self.assertEqual(result["status"], "FAIL", result)
+                self.assertIn("is not the expected", result["note"])
+
+    def test_post_body_leak_is_detected(self):
+        leak = self.post("p=%2F&q=%3Futm_source%3DSYNTHMARK123")
+        result = self.evaluate("/", True, [leak])
+        self.assertEqual(result["status"], "FAIL", result)
+        beacon = self.post(json.dumps({"p": "/", "r": "https://example.test/?utm_source=SYNTHMARK123"}))
+        self.assertEqual(self.evaluate("/", True, [beacon])["status"], "FAIL")
+        unexpected = self.post("p=%2F%3Futm_source%3DSYNTHMARK123")
+        self.assertEqual(self.evaluate("/?utm_source=SYNTHMARK123", False, [unexpected])["status"], "FAIL")
+
+    def test_payload_q_and_r_must_match_contract(self):
+        self.assertEqual(self.evaluate("/", True, [self.post("p=%2F&q=%3Fother%3D1")])["status"], "FAIL")
+        self.assertEqual(self.evaluate("/", True, [self.post("p=%2F&r=https%3A%2F%2Fexample.test%2F")])["status"], "FAIL")
+
+    def test_pages_that_must_not_count_fail_on_any_request(self):
+        self.assertEqual(self.evaluate("/?view=debate&card=x", False, [])["status"], "PASS")
+        self.assertEqual(self.evaluate("/?view=debate&card=x", False, [self.get("p=%2F%3Fview%3Ddebate")])["status"], "FAIL")
+        self.assertEqual(self.evaluate("/?view=debate&card=x", False, [self.post("p=%2F%3Fview%3Ddebate")])["status"], "FAIL")
+
+    def test_duplicate_counts_fail_and_missing_count_warns(self):
+        self.assertEqual(self.evaluate("/", True, [self.get("p=%2F"), self.post("p=%2F")])["status"], "FAIL")
+        self.assertEqual(self.evaluate("/", True, [])["status"], "WARN")
+
+    def test_browser_script_uses_exact_evaluator_and_captures_post_bodies(self):
+        src = (HERE / "browser_checks.cjs").read_text(encoding="utf-8")
+        self.assertIn("evaluateAnalytics(route, expectCount, route", src)
+        self.assertIn("req.postData()", src)
+        self.assertIn("method: req.method()", src)
+
+
+if __name__ == "__main__":
+    unittest.main()

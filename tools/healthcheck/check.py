@@ -18,13 +18,23 @@ from url_builders import find_doubled_queries
 from browser import run_browser
 
 
+def _is_within(child, parent):
+    try:
+        return os.path.commonpath([child, parent]) == parent
+    except ValueError:
+        return False
+
+
 def report_directory(path, root):
     """Open the report's parent without traversing symbolic links."""
     path = Path(os.path.abspath(path))
     checker_root = Path(__file__).resolve().parents[2]
-    if any(path == protected or protected in path.parents
-           for protected in (root, checker_root)):
-        raise ValueError("the report must be outside the repository root")
+    # Compare both the literal absolute path and the fully resolved path, so a
+    # report reached through a symlinked directory still counts as inside a root.
+    candidates = {str(path), os.path.realpath(path)}
+    for protected in (os.path.realpath(root), os.path.realpath(checker_root)):
+        if any(_is_within(c, protected) for c in candidates):
+            raise ValueError("the report must be outside the repository root")
     flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
     fd = os.open("/", flags)
     try:
@@ -40,21 +50,30 @@ def report_directory(path, root):
 def _protected_inputs(root):
     """Return (real paths, identities) of every file the checker may inspect under root.
 
-    Input-side symbolic links are resolved, so a report path that an inspected file
-    points to (or is a hard link to) is recognized as an alias of that input.
+    Input-side symbolic links are resolved, including symbolic links to folders,
+    so a report path that an inspected file points to, is a hard link to, or that
+    sits behind a folder symlink is recognized as an alias of that input. Folder
+    identities already visited are not walked again, so symlink cycles terminate.
     """
     paths, inodes = set(), set()
-    root = Path(root)
-    stack = [root]
+    visited = set()
+    stack = [Path(root)]
     while stack:
         current = stack.pop()
+        try:
+            dst = os.stat(current)
+        except OSError:
+            continue
+        if (dst.st_dev, dst.st_ino) in visited:
+            continue
+        visited.add((dst.st_dev, dst.st_ino))
         try:
             entries = list(os.scandir(current))
         except OSError:
             continue
         for entry in entries:
             try:
-                if entry.is_dir(follow_symlinks=False):
+                if entry.is_dir(follow_symlinks=True):
                     stack.append(Path(entry.path))
                     continue
                 real = os.path.realpath(entry.path)
@@ -75,13 +94,28 @@ def _protected_inputs(root):
     return paths, inodes
 
 
-def _reject_input_alias(dir_fd, name, root):
+def _add_extra_input(paths, inodes, extra):
+    if not extra:
+        return
+    extra = os.path.abspath(extra)
+    paths.add(extra)
+    paths.add(os.path.realpath(extra))
+    try:
+        st = os.stat(extra)
+        inodes.add((st.st_dev, st.st_ino))
+    except OSError:
+        pass
+
+
+def _reject_input_alias(dir_fd, name, root, extra_inputs=()):
     parent = os.path.realpath(f"/proc/self/fd/{dir_fd}")
     destination = os.path.join(parent, name)
     paths, inodes = _protected_inputs(root)
     paths2, inodes2 = _protected_inputs(Path(__file__).resolve().parents[2])
     paths |= paths2
     inodes |= inodes2
+    for extra in extra_inputs:
+        _add_extra_input(paths, inodes, extra)
     if os.path.realpath(destination) in paths or destination in paths:
         raise ValueError("report path is an alias of an inspected input file")
     try:
@@ -92,13 +126,13 @@ def _reject_input_alias(dir_fd, name, root):
         raise ValueError("report path is a hard link to an inspected input file")
 
 
-def write_report(path, root, text, overwrite=False):
+def write_report(path, root, text, overwrite=False, extra_inputs=()):
     fd, name = report_directory(path, root)
     temporary = None
     try:
         if not name or name in (".", ".."):
             raise ValueError("invalid report filename")
-        _reject_input_alias(fd, name, root)
+        _reject_input_alias(fd, name, root, extra_inputs)
         if not overwrite:
             output_fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL |
                                 os.O_NOFOLLOW, 0o600, dir_fd=fd)
@@ -171,9 +205,13 @@ def main(argv=None):
         except ValueError as exc:
             parser.error(str(exc))
     root = args.root.resolve()
+    extra_inputs = [args.count_js] if args.count_js else []
     try:
-        report_fd, _ = report_directory(args.report, root)
-        os.close(report_fd)
+        report_fd, report_name = report_directory(args.report, root)
+        try:
+            _reject_input_alias(report_fd, report_name, root, extra_inputs)
+        finally:
+            os.close(report_fd)
     except (OSError, ValueError) as exc:
         parser.error(f"unsafe report path: {exc}")
 
@@ -203,7 +241,7 @@ def main(argv=None):
                      "skipped links have not been checked for reachability or validity"))
     summary, report = render(rows)
     try:
-        write_report(args.report, root, report, args.overwrite)
+        write_report(args.report, root, report, args.overwrite, extra_inputs)
     except (OSError, ValueError) as exc:
         print(f"Cannot write report: {exc}", file=sys.stderr)
         return 2

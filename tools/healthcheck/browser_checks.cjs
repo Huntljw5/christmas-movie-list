@@ -9,6 +9,7 @@ const path = require("path");
 const http = require("http");
 const crypto = require("crypto");
 const puppeteer = require("puppeteer-core");
+const { evaluateAnalytics } = require("./analytics_eval.cjs");
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(name);
@@ -87,8 +88,9 @@ const stateFn = () => {
         return done(() => req.abort());
       }
       if (/goatcounter\.com\/count/.test(u)) {
-        const x = new URL(u);
-        counts.push({ p: x.searchParams.get("p"), q: x.searchParams.get("q"), r: x.searchParams.get("r"), referer: req.headers()["referer"] || "" });
+        let postData = "";
+        try { postData = req.postData() || ""; } catch { postData = ""; }
+        counts.push({ url: u, method: req.method(), postData, headers: { referer: req.headers()["referer"] || "" } });
         return done(() => req.respond({ status: 200, body: "" }));
       }
       if (/^https?:\/\/cml\.test[:/]/.test(u) || u.startsWith("data:") || u.startsWith("blob:")) return done(() => req.continue());
@@ -181,18 +183,16 @@ const stateFn = () => {
       ];
       for (const [route, expectCount] of cases) {
         const t = await open(route, { wait: 2000 });
-        const leak = JSON.stringify([t.counts, t.loaderReqs]).includes(MARK);
-        const queryInPath = t.counts.some((c) => c.p && /utm_source|card=|SYNTH/.test(c.p));
-        const refLeak = t.counts.some((c) => (c.r && /[?#]/.test(c.r)) || (c.referer && /[?#]/.test(c.referer))) ||
-          t.loaderReqs.some((c) => c.referer && /[?#]/.test(c.referer));
-        const n = t.counts.length;
+        // Exact contract: counted routes must send exactly one count whose decoded
+        // path equals the route, with q equal to the route query and empty r;
+        // query parameters and POST bodies (sendBeacon/fetch) are both inspected.
+        // Routes that must not count must send no count requests at all.
+        const verdict = evaluateAnalytics(route, expectCount, route, t.counts, t.loaderReqs, MARK);
         const label = route.replace(MARK, "<marker>").replace(encodeURIComponent(cardIds[0]), "<card>");
-        let status = "PASS", note = "";
-        if (leak || queryInPath || refLeak) { status = "FAIL"; note = " marker/query leaked"; }
-        else if (expectCount && n !== 1) { status = "WARN"; note = " expected one count"; }
-        else if (!expectCount && n !== 0) { status = "FAIL"; note = " expected no count under fail-closed policy, but the page sent analytics"; }
-        add(status, "browser analytics", label + ": counts=" + n + " loader=" + t.loaderReqs.length +
-          " p=" + JSON.stringify(t.counts.map((c) => c.p)) + note);
+        add(verdict.status, "browser analytics", label + ": counts=" + verdict.decoded.length + " loader=" + t.loaderReqs.length +
+          " methods=" + JSON.stringify(verdict.decoded.map((c) => c.method)) +
+          " p=" + JSON.stringify(verdict.decoded.map((c) => c.p)) +
+          " q=" + JSON.stringify(verdict.decoded.map((c) => c.q)) + verdict.note);
         await t.ctx.close();
       }
     }
