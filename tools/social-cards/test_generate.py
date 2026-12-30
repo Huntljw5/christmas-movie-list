@@ -249,9 +249,6 @@ class BatchWriteTests(unittest.TestCase):
             self.assertEqual(self.leftovers(out), [])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class RollbackLedgerTests(unittest.TestCase):
     """Fault injection for the rollback ledger (fix round 2)."""
@@ -393,3 +390,34 @@ class RollbackLedgerTests(unittest.TestCase):
                 self.run_cli(out, "--overwrite")
             written = {p.name: p.read_bytes() for p in out.iterdir() if not p.name.startswith(".social-card-")}
             self.assertEqual(written, expected)
+
+
+
+
+class DirectExecutionTests(unittest.TestCase):
+    """Fix round 3: running this file directly must run every test discovery runs."""
+
+    def count(self, output):
+        import re
+        match = re.search(r"^Ran (\d+) tests?", output, re.M)
+        self.assertIsNotNone(match, output)
+        return int(match.group(1))
+
+    def run_tests(self, *args):
+        import subprocess
+        import sys
+        proc = subprocess.run([sys.executable, "-B", *args], cwd=HERE, capture_output=True, text=True,
+                              env={**os.environ, "SOCIAL_CARDS_TEST_CHILD": "1"})
+        return proc.returncode, proc.stdout + proc.stderr
+
+    def test_direct_execution_runs_every_test(self):
+        if os.environ.get("SOCIAL_CARDS_TEST_CHILD"):
+            self.skipTest("nested run")
+        direct_code, direct = self.run_tests(str(HERE / "test_generate.py"))
+        disc_code, discovered = self.run_tests("-m", "unittest", "discover", "-s", str(HERE), "-p", "test_generate.py")
+        self.assertEqual((direct_code, disc_code), (0, 0), direct + discovered)
+        self.assertEqual(self.count(direct), self.count(discovered))
+
+
+if __name__ == "__main__":
+    unittest.main()
